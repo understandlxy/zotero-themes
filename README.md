@@ -9,6 +9,13 @@
   <a href="LICENSE">MIT</a>
 </p>
 
+> [!NOTE]
+> **Zotero Themes 只美化图标，尊重原插件作者的权益。** 它通过本地样式替换部分图标的显示，不改写原插件的代码或安装文件，不改变原有功能、菜单操作、作者署名、授权条款或付费机制。使用各插件仍需遵守原作者的授权要求。
+>
+> **停用或卸载 Zotero Themes 后，原图标会自动恢复**，无需重装原插件。如果还有其他主题在替换同一图标，则会显示其他主题的图标。
+>
+> 本项目由社区独立开发，与 Zotero 官方及所列插件的作者无隶属关系。列出插件名称仅为说明适配范围，不代表原作者参与或认可本项目。
+
 ## 界面预览
 
 在文库工具栏和条目右键菜单中，常用插件会显示各自的卡通图标。Zotero Themes 只更换图标，保留原有的三栏布局和菜单操作。
@@ -32,9 +39,7 @@
 
 图标预览展示所有支持的插件。只安装其中一款也可以使用。插件管理器、设置侧栏、文库工具栏和菜单中，已适配的入口会显示新图标。不同插件提供的入口各不相同，专用操作图标保留原样。
 
-- 1.0 版只更换插件图标。文库配色、文件夹、附件和 PDF 保持原样。
-- 图标随安装包提供。主题使用 CSS，无需改写其他插件的安装文件或读取文库内容。
-- 如果另一个主题也在更换同一处图标，关闭本主题后仍可能显示那个主题的图标。
+图标随安装包提供。主题无需读取文库内容，文库配色、文件夹、附件和 PDF 保持原样。
 
 ### 申请适配新插件图标
 
@@ -46,11 +51,18 @@
 
 ## English
 
+> [!NOTE]
+> **Zotero Themes changes only how icons look.** It applies local styles without modifying the original add-ons’ code, files, features, commands, author credits, licensing terms or payment mechanisms. Each add-on remains subject to its own license.
+>
+> **Disabling or uninstalling Zotero Themes automatically restores the original icons.** No reinstall is needed. If another active theme also replaces an icon, its version will remain visible.
+>
+> This independent community project is unaffiliated with Zotero and the listed add-on authors. Names are used to identify supported add-ons and do not imply endorsement.
+
 The library screenshot uses fictional entries. The context menu is illustrated from the commands and icons observed in Zotero. [View the original library screenshot](docs/library.png) or [see the settings gallery](docs/preferences.png).
 
 Download the XPI from [Releases](https://github.com/understandlxy/zotero-themes/releases/latest). In Zotero 10, open **Tools → Plugins → gear → Install Plugin From File**. The theme is enabled by default. Toggle it in **Settings → Zotero Themes** or disable the add-on to remove its styles.
 
-The gallery lists all supported add-ons. Only installed add-ons with matching UI elements are affected. Coverage varies by add-on across the plugin manager, settings sidebar, library toolbar and menus. Other themes may still supply their own icons. All artwork ships locally. The theme leaves add-on files, library data and document colors unchanged.
+The gallery lists all supported add-ons. Only installed add-ons with matching UI elements are affected. Coverage varies by add-on across the plugin manager, settings sidebar, library toolbar and menus. All artwork ships locally. The theme leaves library data and document colors unchanged.
 
 ### Request a new add-on icon
 
