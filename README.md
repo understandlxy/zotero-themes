@@ -35,7 +35,14 @@
 - 1.0 版只更换插件图标。文库配色、文件夹、附件和 PDF 保持原样。
 - 图标随安装包提供。主题使用 CSS，无需改写其他插件的安装文件或读取文库内容。
 - 如果另一个主题也在更换同一处图标，关闭本主题后仍可能显示那个主题的图标。
-- 这是独立维护的社区项目，按需发布更新。遇到图标失效时，欢迎在 [Issues](https://github.com/understandlxy/zotero-themes/issues) 提供操作系统、Zotero 版本、插件名称和版本、图标位置及脱敏截图。
+
+### 申请适配新插件图标
+
+想给常用的 Zotero 插件也换上卡通图标？欢迎[提交 Issue](https://github.com/understandlxy/zotero-themes/issues/new?title=%E5%9B%BE%E6%A0%87%E9%80%82%E9%85%8D%EF%BC%9A)，告诉我**插件名称、版本和项目链接**，以及你希望更换哪一处图标（例如工具栏、设置侧栏或右键菜单）。如果方便，也可以附上截图，记得遮住个人信息。
+
+如果已有的卡通图标在更新后失效，也可以在 [Issues](https://github.com/understandlxy/zotero-themes/issues) 反馈。请一并注明操作系统和 Zotero 版本，方便复现问题。
+
+这是独立维护的社区项目，按需发布更新。
 
 ## English
 
@@ -44,6 +51,10 @@ The library screenshot uses fictional entries. The context menu is illustrated f
 Download the XPI from [Releases](https://github.com/understandlxy/zotero-themes/releases/latest). In Zotero 10, open **Tools → Plugins → gear → Install Plugin From File**. The theme is enabled by default. Toggle it in **Settings → Zotero Themes** or disable the add-on to remove its styles.
 
 The gallery lists all supported add-ons. Only installed add-ons with matching UI elements are affected. Coverage varies by add-on across the plugin manager, settings sidebar, library toolbar and menus. Other themes may still supply their own icons. All artwork ships locally. The theme leaves add-on files, library data and document colors unchanged.
+
+### Request a new add-on icon
+
+Want a cartoon icon for another Zotero add-on? [Open an issue](https://github.com/understandlxy/zotero-themes/issues/new?title=Icon%20request%3A%20) with the **add-on name, version and project link**. Tell us where the icon appears, such as the toolbar, settings sidebar or context menu. A screenshot with personal details hidden is helpful. If an existing icon stopped working, please include your operating system and Zotero version too.
 
 ## Build
 
