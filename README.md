@@ -9,7 +9,20 @@
   <a href="LICENSE">MIT</a>
 </p>
 
-<p align="center"><img src="docs/preview.png" width="578" alt="Zotero Themes 设置面板与 18 个图标预览"></p>
+## 界面预览
+
+在文库工具栏和条目右键菜单中，常用插件会显示各自的卡通图标。Zotero Themes 只更换图标，保留原有的三栏布局和菜单操作。
+
+![Zotero 文库全景与条目右键菜单示意图](docs/library-menu.png)
+
+*Windows · Zotero 10.0.10 · 文献为虚构示例。右键菜单按实测内容重绘，具体选项随已安装的插件而变化。* [查看文库原始截图](docs/library.png)
+
+<details>
+<summary>查看设置侧栏和全部 18 个图标 · Settings and all 18 icons</summary>
+
+![设置侧栏中的 Zotero Themes 图标、开关和 18 个插件图标](docs/preferences.png)
+
+</details>
 
 ## 安装与使用
 
@@ -25,6 +38,8 @@
 - 这是独立维护的社区项目，按需发布更新。遇到图标失效时，欢迎在 [Issues](https://github.com/understandlxy/zotero-themes/issues) 提供操作系统、Zotero 版本、插件名称和版本、图标位置及脱敏截图。
 
 ## English
+
+The library screenshot uses fictional entries. The context menu is illustrated from the commands and icons observed in Zotero. [View the original library screenshot](docs/library.png) or [see the settings gallery](docs/preferences.png).
 
 Download the XPI from [Releases](https://github.com/understandlxy/zotero-themes/releases/latest). In Zotero 10, open **Tools → Plugins → gear → Install Plugin From File**. The theme is enabled by default. Toggle it in **Settings → Zotero Themes** or disable the add-on to remove its styles.
 
