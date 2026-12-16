@@ -1,0 +1,363 @@
+/* Low specificity lets more specific user themes take precedence. */
+
+:where([data-addon-id="zoterotag@euclpts.com"] > img) {
+  content: url("chrome://zotero-themes/content/icons/zoterotag.svg") !important;
+}
+
+:where([data-addon-id="zoterogpt@polygon.org"] > img) {
+  content: url("chrome://zotero-themes/content/icons/zoterogpt.svg") !important;
+}
+
+:where([data-addon-id="Knowledge4Zotero@windingwind.com"] > img) {
+  content: url("chrome://zotero-themes/content/icons/Knowledge4Zotero.svg") !important;
+}
+
+:where([data-addon-id="zoterocopyanything@example.com"] > img) {
+  content: url("chrome://zotero-themes/content/icons/zoterocopyanything.svg") !important;
+}
+
+:where([data-addon-id="delitemwithatt@redleaf.me"] > img) {
+  content: url("chrome://zotero-themes/content/icons/delitemwithatt.svg") !important;
+}
+
+:where([data-addon-id="zoterocitation@polygon.org"] > img) {
+  content: url("chrome://zotero-themes/content/icons/zoterocitation.svg") !important;
+}
+
+:where([data-addon-id="zoteroreference@polygon.org"] > img) {
+  content: url("chrome://zotero-themes/content/icons/zoteroreference.svg") !important;
+}
+
+:where([data-addon-id="zoterostyle@polygon.org"] > img) {
+  content: url("chrome://zotero-themes/content/icons/zoterostyle.svg") !important;
+}
+
+:where([data-addon-id="greenfrog@redleafnew.me"] > img) {
+  content: url("chrome://zotero-themes/content/icons/greenfrog.svg") !important;
+}
+
+:where([data-addon-id="jasminum@linxzh.com"] > img) {
+  content: url("chrome://zotero-themes/content/icons/jasminum.svg") !important;
+}
+
+:where([data-addon-id="zotero-format-metadata@northword.cn"] > img) {
+  content: url("chrome://zotero-themes/content/icons/zotero-format-metadata.svg") !important;
+}
+
+:where([data-addon-id="scipdf@ytshen.com"] > img) {
+  content: url("chrome://zotero-themes/content/icons/scipdf.svg") !important;
+}
+
+:where([data-addon-id="zoteropdftranslate@euclpts.com"] > img) {
+  content: url("chrome://zotero-themes/content/icons/zoteropdftranslate.svg") !important;
+}
+
+:where([data-addon-id="zoplicate@chenglongma.com"] > img) {
+  content: url("chrome://zotero-themes/content/icons/zoplicate.svg") !important;
+}
+
+:where([data-addon-id="zoteroattanger@polygon.org"] > img) {
+  content: url("chrome://zotero-themes/content/icons/zoteroattanger.svg") !important;
+}
+
+:where([data-addon-id="zoteroAddons@ytshen.com"] > img) {
+  content: url("chrome://zotero-themes/content/icons/zoteroAddons.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://greenfrog/content/icons/favicon@0.5x.png")' i],
+  [style*="url(chrome://greenfrog/content/icons/favicon@0.5x.png)" i],
+  [image="chrome://greenfrog/content/icons/favicon@0.5x.png" i],
+  [style*='url("chrome://greenfrog/content/icons/favicon.png")' i],
+  [style*="url(chrome://greenfrog/content/icons/favicon.png)" i],
+  [image="chrome://greenfrog/content/icons/favicon.png" i])) {
+  list-style-image: url("chrome://zotero-themes/content/icons/greenfrog.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://greenfrog/content/icons/favicon@0.5x.png")' i],
+  [style*="url(chrome://greenfrog/content/icons/favicon@0.5x.png)" i],
+  [image="chrome://greenfrog/content/icons/favicon@0.5x.png" i],
+  [style*='url("chrome://greenfrog/content/icons/favicon.png")' i],
+  [style*="url(chrome://greenfrog/content/icons/favicon.png)" i],
+  [image="chrome://greenfrog/content/icons/favicon.png" i]) > .menu-icon) {
+  list-style-image: url("chrome://zotero-themes/content/icons/greenfrog.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://delitemwithatt/content/icons/favicon.svg")' i],
+  [style*="url(chrome://delitemwithatt/content/icons/favicon.svg)" i],
+  [image="chrome://delitemwithatt/content/icons/favicon.svg" i])) {
+  list-style-image: url("chrome://zotero-themes/content/icons/delitemwithatt.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://delitemwithatt/content/icons/favicon.svg")' i],
+  [style*="url(chrome://delitemwithatt/content/icons/favicon.svg)" i],
+  [image="chrome://delitemwithatt/content/icons/favicon.svg" i]) > .menu-icon) {
+  list-style-image: url("chrome://zotero-themes/content/icons/delitemwithatt.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://zoterostyle/content/icons/favicon.png")' i],
+  [style*="url(chrome://zoterostyle/content/icons/favicon.png)" i],
+  [image="chrome://zoterostyle/content/icons/favicon.png" i],
+  [style*='url("chrome://zoterostyle/content/icons/favicon@16x16.png")' i],
+  [style*="url(chrome://zoterostyle/content/icons/favicon@16x16.png)" i],
+  [image="chrome://zoterostyle/content/icons/favicon@16x16.png" i],
+  [style*='url("chrome://zoterostyle/content/icons/favicon@32x32.png")' i],
+  [style*="url(chrome://zoterostyle/content/icons/favicon@32x32.png)" i],
+  [image="chrome://zoterostyle/content/icons/favicon@32x32.png" i])) {
+  list-style-image: url("chrome://zotero-themes/content/icons/zoterostyle.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://zoterostyle/content/icons/favicon.png")' i],
+  [style*="url(chrome://zoterostyle/content/icons/favicon.png)" i],
+  [image="chrome://zoterostyle/content/icons/favicon.png" i],
+  [style*='url("chrome://zoterostyle/content/icons/favicon@16x16.png")' i],
+  [style*="url(chrome://zoterostyle/content/icons/favicon@16x16.png)" i],
+  [image="chrome://zoterostyle/content/icons/favicon@16x16.png" i],
+  [style*='url("chrome://zoterostyle/content/icons/favicon@32x32.png")' i],
+  [style*="url(chrome://zoterostyle/content/icons/favicon@32x32.png)" i],
+  [image="chrome://zoterostyle/content/icons/favicon@32x32.png" i]) > .menu-icon) {
+  list-style-image: url("chrome://zotero-themes/content/icons/zoterostyle.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://zoterogpt/content/icons/favicon.png")' i],
+  [style*="url(chrome://zoterogpt/content/icons/favicon.png)" i],
+  [image="chrome://zoterogpt/content/icons/favicon.png" i])) {
+  list-style-image: url("chrome://zotero-themes/content/icons/zoterogpt.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://zoterogpt/content/icons/favicon.png")' i],
+  [style*="url(chrome://zoterogpt/content/icons/favicon.png)" i],
+  [image="chrome://zoterogpt/content/icons/favicon.png" i]) > .menu-icon) {
+  list-style-image: url("chrome://zotero-themes/content/icons/zoterogpt.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://zoteroattanger/content/icons/favicon.png")' i],
+  [style*="url(chrome://zoteroattanger/content/icons/favicon.png)" i],
+  [image="chrome://zoteroattanger/content/icons/favicon.png" i])) {
+  list-style-image: url("chrome://zotero-themes/content/icons/zoteroattanger.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://zoteroattanger/content/icons/favicon.png")' i],
+  [style*="url(chrome://zoteroattanger/content/icons/favicon.png)" i],
+  [image="chrome://zoteroattanger/content/icons/favicon.png" i]) > .menu-icon) {
+  list-style-image: url("chrome://zotero-themes/content/icons/zoteroattanger.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://zoteroaddons/content/icons/favicon.svg")' i],
+  [style*="url(chrome://zoteroaddons/content/icons/favicon.svg)" i],
+  [image="chrome://zoteroaddons/content/icons/favicon.svg" i])) {
+  list-style-image: url("chrome://zotero-themes/content/icons/zoteroAddons.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://zoteroaddons/content/icons/favicon.svg")' i],
+  [style*="url(chrome://zoteroaddons/content/icons/favicon.svg)" i],
+  [image="chrome://zoteroaddons/content/icons/favicon.svg" i]) > .menu-icon) {
+  list-style-image: url("chrome://zotero-themes/content/icons/zoteroAddons.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://zoterocopyanything/content/icons/favicon@0.5x.png")' i],
+  [style*="url(chrome://zoterocopyanything/content/icons/favicon@0.5x.png)" i],
+  [image="chrome://zoterocopyanything/content/icons/favicon@0.5x.png" i],
+  [style*='url("chrome://zoterocopyanything/content/icons/favicon.png")' i],
+  [style*="url(chrome://zoterocopyanything/content/icons/favicon.png)" i],
+  [image="chrome://zoterocopyanything/content/icons/favicon.png" i])) {
+  list-style-image: url("chrome://zotero-themes/content/icons/zoterocopyanything.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://zoterocopyanything/content/icons/favicon@0.5x.png")' i],
+  [style*="url(chrome://zoterocopyanything/content/icons/favicon@0.5x.png)" i],
+  [image="chrome://zoterocopyanything/content/icons/favicon@0.5x.png" i],
+  [style*='url("chrome://zoterocopyanything/content/icons/favicon.png")' i],
+  [style*="url(chrome://zoterocopyanything/content/icons/favicon.png)" i],
+  [image="chrome://zoterocopyanything/content/icons/favicon.png" i]) > .menu-icon) {
+  list-style-image: url("chrome://zotero-themes/content/icons/zoterocopyanything.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://zoterotag/content/icons/favicon.png")' i],
+  [style*="url(chrome://zoterotag/content/icons/favicon.png)" i],
+  [image="chrome://zoterotag/content/icons/favicon.png" i])) {
+  list-style-image: url("chrome://zotero-themes/content/icons/zoterotag.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://zoterotag/content/icons/favicon.png")' i],
+  [style*="url(chrome://zoterotag/content/icons/favicon.png)" i],
+  [image="chrome://zoterotag/content/icons/favicon.png" i]) > .menu-icon) {
+  list-style-image: url("chrome://zotero-themes/content/icons/zoterotag.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://betternotes/content/icons/favicon.png")' i],
+  [style*="url(chrome://betternotes/content/icons/favicon.png)" i],
+  [image="chrome://betternotes/content/icons/favicon.png" i])) {
+  list-style-image: url("chrome://zotero-themes/content/icons/Knowledge4Zotero.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://betternotes/content/icons/favicon.png")' i],
+  [style*="url(chrome://betternotes/content/icons/favicon.png)" i],
+  [image="chrome://betternotes/content/icons/favicon.png" i]) > .menu-icon) {
+  list-style-image: url("chrome://zotero-themes/content/icons/Knowledge4Zotero.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://jasminum/content/icons/icon.png")' i],
+  [style*="url(chrome://jasminum/content/icons/icon.png)" i],
+  [image="chrome://jasminum/content/icons/icon.png" i])) {
+  list-style-image: url("chrome://zotero-themes/content/icons/jasminum.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://jasminum/content/icons/icon.png")' i],
+  [style*="url(chrome://jasminum/content/icons/icon.png)" i],
+  [image="chrome://jasminum/content/icons/icon.png" i]) > .menu-icon) {
+  list-style-image: url("chrome://zotero-themes/content/icons/jasminum.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://zoteropdftranslate/content/icons/favicon.png")' i],
+  [style*="url(chrome://zoteropdftranslate/content/icons/favicon.png)" i],
+  [image="chrome://zoteropdftranslate/content/icons/favicon.png" i])) {
+  list-style-image: url("chrome://zotero-themes/content/icons/zoteropdftranslate.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://zoteropdftranslate/content/icons/favicon.png")' i],
+  [style*="url(chrome://zoteropdftranslate/content/icons/favicon.png)" i],
+  [image="chrome://zoteropdftranslate/content/icons/favicon.png" i]) > .menu-icon) {
+  list-style-image: url("chrome://zotero-themes/content/icons/zoteropdftranslate.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://zoteroreference/content/icons/favicon.png")' i],
+  [style*="url(chrome://zoteroreference/content/icons/favicon.png)" i],
+  [image="chrome://zoteroreference/content/icons/favicon.png" i])) {
+  list-style-image: url("chrome://zotero-themes/content/icons/zoteroreference.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://zoteroreference/content/icons/favicon.png")' i],
+  [style*="url(chrome://zoteroreference/content/icons/favicon.png)" i],
+  [image="chrome://zoteroreference/content/icons/favicon.png" i]) > .menu-icon) {
+  list-style-image: url("chrome://zotero-themes/content/icons/zoteroreference.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://scipdf/content/icons/sci-hub-logo.svg")' i],
+  [style*="url(chrome://scipdf/content/icons/sci-hub-logo.svg)" i],
+  [image="chrome://scipdf/content/icons/sci-hub-logo.svg" i])) {
+  list-style-image: url("chrome://zotero-themes/content/icons/scipdf.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://scipdf/content/icons/sci-hub-logo.svg")' i],
+  [style*="url(chrome://scipdf/content/icons/sci-hub-logo.svg)" i],
+  [image="chrome://scipdf/content/icons/sci-hub-logo.svg" i]) > .menu-icon) {
+  list-style-image: url("chrome://zotero-themes/content/icons/scipdf.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is(.zotero-custom-menu-item[class*="zotero-format-metadata"][style*="zotero-format-metadata@northword.cn.xpi!/content/icons/favicon.png)" i],
+  .zotero-custom-menu-item[class*="zotero-format-metadata"][style*="zotero-format-metadata@northword.cn.xpi!//content/icons/favicon.png)" i],
+  .zotero-custom-menu-item[class*="zotero-format-metadata"][style*="zotero-format-metadata@northword.cn.xpi!/content/icons/favicon@0.5x.png)" i],
+  .zotero-custom-menu-item[class*="zotero-format-metadata"][style*="zotero-format-metadata@northword.cn.xpi!//content/icons/favicon@0.5x.png)" i])) {
+  list-style-image: url("chrome://zotero-themes/content/icons/zotero-format-metadata.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is(.zotero-custom-menu-item[class*="zotero-format-metadata"][style*="zotero-format-metadata@northword.cn.xpi!/content/icons/favicon.png)" i],
+  .zotero-custom-menu-item[class*="zotero-format-metadata"][style*="zotero-format-metadata@northword.cn.xpi!//content/icons/favicon.png)" i],
+  .zotero-custom-menu-item[class*="zotero-format-metadata"][style*="zotero-format-metadata@northword.cn.xpi!/content/icons/favicon@0.5x.png)" i],
+  .zotero-custom-menu-item[class*="zotero-format-metadata"][style*="zotero-format-metadata@northword.cn.xpi!//content/icons/favicon@0.5x.png)" i]) > .menu-icon) {
+  list-style-image: url("chrome://zotero-themes/content/icons/zotero-format-metadata.svg") !important;
+}
+
+:where(#zotero-items-toolbar #zoterostyle > image[style*="chrome://zoterostyle/content/icons/favicon@32x32.png"]) {
+  list-style-image: url("chrome://zotero-themes/content/icons/zoterostyle.svg") !important;
+}
+
+:where(#zotero-items-toolbar #zoterogpt > image[style*="chrome://zoterogpt/content/icons/favicon.png"]) {
+  list-style-image: url("chrome://zotero-themes/content/icons/zoterogpt.svg") !important;
+}
+
+:where(#zotero-items-toolbar #zotero-toolbaritem-addons[style*="chrome://zoteroaddons/content/icons/favicon.svg"]) {
+  list-style-image: url("chrome://zotero-themes/content/icons/zoteroAddons.svg") !important;
+}
+
+:where(#zotero-collectionmenu menuitem.menuitem-iconic > .menu-icon[src="chrome://zoterostyle/content/icons/favicon@16x16.png"]) {
+  content: url("chrome://zotero-themes/content/icons/zoterostyle.svg") !important;
+}
+
+:where([data-addon-id="zoterofigure@polygon.org"] > img) {
+  content: url("chrome://zotero-themes/content/icons/zoterofigure.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://zoterofigure/content/icons/favicon.png")' i],
+  [style*="url(chrome://zoterofigure/content/icons/favicon.png)" i],
+  [image="chrome://zoterofigure/content/icons/favicon.png" i],
+  [style*='url("chrome://zoterofigure/content/icons/favicon@0.5x.png")' i],
+  [style*="url(chrome://zoterofigure/content/icons/favicon@0.5x.png)" i],
+  [image="chrome://zoterofigure/content/icons/favicon@0.5x.png" i])) {
+  list-style-image: url("chrome://zotero-themes/content/icons/zoterofigure.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://zoterofigure/content/icons/favicon.png")' i],
+  [style*="url(chrome://zoterofigure/content/icons/favicon.png)" i],
+  [image="chrome://zoterofigure/content/icons/favicon.png" i],
+  [style*='url("chrome://zoterofigure/content/icons/favicon@0.5x.png")' i],
+  [style*="url(chrome://zoterofigure/content/icons/favicon@0.5x.png)" i],
+  [image="chrome://zoterofigure/content/icons/favicon@0.5x.png" i]) > .menu-icon) {
+  list-style-image: url("chrome://zotero-themes/content/icons/zoterofigure.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]) > .menu-icon:is([src="chrome://zoterofigure/content/icons/favicon.png" i],
+  [src="chrome://zoterofigure/content/icons/favicon@0.5x.png" i])) {
+  content: url("chrome://zotero-themes/content/icons/zoterofigure.svg") !important;
+}
+
+:where([data-addon-id="pdf2zh@guaguastandup.com"] > img) {
+  content: url("chrome://zotero-themes/content/icons/pdf2zh.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://pdf2zh/content/icons/favicon@0.5x.svg")' i],
+  [style*="url(chrome://pdf2zh/content/icons/favicon@0.5x.svg)" i],
+  [image="chrome://pdf2zh/content/icons/favicon@0.5x.svg" i],
+  [style*='url("chrome://pdf2zh/content/icons/favicon.svg")' i],
+  [style*="url(chrome://pdf2zh/content/icons/favicon.svg)" i],
+  [image="chrome://pdf2zh/content/icons/favicon.svg" i])) {
+  list-style-image: url("chrome://zotero-themes/content/icons/pdf2zh.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]):is([style*='url("chrome://pdf2zh/content/icons/favicon@0.5x.svg")' i],
+  [style*="url(chrome://pdf2zh/content/icons/favicon@0.5x.svg)" i],
+  [image="chrome://pdf2zh/content/icons/favicon@0.5x.svg" i],
+  [style*='url("chrome://pdf2zh/content/icons/favicon.svg")' i],
+  [style*="url(chrome://pdf2zh/content/icons/favicon.svg)" i],
+  [image="chrome://pdf2zh/content/icons/favicon.svg" i]) > .menu-icon) {
+  list-style-image: url("chrome://zotero-themes/content/icons/pdf2zh.svg") !important;
+}
+
+:where(:is(menu.menu-iconic,menuitem.menuitem-iconic):not([type="checkbox"],
+  [type="radio"]) > .menu-icon:is([src="chrome://pdf2zh/content/icons/favicon@0.5x.svg" i],
+  [src="chrome://pdf2zh/content/icons/favicon.svg" i])) {
+  content: url("chrome://zotero-themes/content/icons/pdf2zh.svg") !important;
+}

@@ -1,0 +1,39 @@
+<linkset>
+  <html:link rel="localization" href="zotero-themes.ftl"/>
+</linkset>
+<html:style>
+  #zt-theme { padding: 8px 4px; line-height: 1.5; }
+  #zt-theme label { display: flex; gap: 6px; align-items: center; font-weight: 600; }
+  #zt-theme p { opacity: .8; margin: 6px 0 20px; }
+  #zt-icons { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; }
+  #zt-icons div { display: flex; align-items: center; gap: 10px; padding: 8px;
+    background: color-mix(in srgb, currentColor 5%, transparent); border-radius: 10px; }
+</html:style>
+<html:section id="zt-theme">
+  <html:label for="zt-enabled">
+    <html:input id="zt-enabled" type="checkbox" preference="extensions.zoterothemes.enabled"/>
+    <html:span data-l10n-id="zt-enable">Use cartoon icons</html:span>
+  </html:label>
+  <html:p data-l10n-id="zt-description">Only supported add-ons you have installed are affected.</html:p>
+  <html:h3 data-l10n-id="zt-gallery">Icon preview</html:h3>
+  <html:div id="zt-icons">
+    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoterotag.svg"/>Actions &amp; Tags</html:div>
+    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoterogpt.svg"/>Awesome GPT</html:div>
+    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/Knowledge4Zotero.svg"/>Better Notes</html:div>
+    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoterocopyanything.svg"/>Copy Everything</html:div>
+    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/delitemwithatt.svg"/>Del Item With Attachment</html:div>
+    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoterocitation.svg"/>Easier Citation</html:div>
+    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoteroreference.svg"/>Ethereal Reference</html:div>
+    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoterostyle.svg"/>Ethereal Style</html:div>
+    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/greenfrog.svg"/>Green Frog</html:div>
+    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/jasminum.svg"/>Jasminum</html:div>
+    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zotero-format-metadata.svg"/>Linter</html:div>
+    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/scipdf.svg"/>Sci-PDF</html:div>
+    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoteropdftranslate.svg"/>Translate for Zotero</html:div>
+    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoplicate.svg"/>Zoplicate</html:div>
+    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoteroattanger.svg"/>Attanger</html:div>
+    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoteroAddons.svg"/>Add-on Market</html:div>
+    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/pdf2zh.svg"/>Zotero PDF2zh</html:div>
+    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoterofigure.svg"/>PDF Figure</html:div>
+  </html:div>
+</html:section>

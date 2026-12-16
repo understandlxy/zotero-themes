@@ -1,0 +1,20 @@
+{
+  "manifest_version": 2,
+  "name": "Zotero Themes",
+  "version": "1.0.0",
+  "description": "Cartoon icons for 18 Zotero add-ons. Switch back at any time.",
+  "author": "understandlxy",
+  "homepage_url": "https://github.com/understandlxy/zotero-themes",
+  "icons": {
+    "48": "theme.svg",
+    "96": "theme.svg"
+  },
+  "applications": {
+    "zotero": {
+      "id": "zotero-themes@understandlxy.github.io",
+      "strict_min_version": "10.0",
+      "strict_max_version": "10.*",
+      "update_url": "https://raw.githubusercontent.com/understandlxy/zotero-themes/main/updates.json"
+    }
+  }
+}

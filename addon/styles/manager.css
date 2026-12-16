@@ -1,0 +1,73 @@
+/* Low specificity lets more specific user themes take precedence. */
+
+:where(addon-card[addon-id="zoterotag@euclpts.com"] img.addon-icon) {
+  content: url("chrome://zotero-themes/content/icons/zoterotag.svg") !important;
+}
+
+:where(addon-card[addon-id="zoterogpt@polygon.org"] img.addon-icon) {
+  content: url("chrome://zotero-themes/content/icons/zoterogpt.svg") !important;
+}
+
+:where(addon-card[addon-id="Knowledge4Zotero@windingwind.com"] img.addon-icon) {
+  content: url("chrome://zotero-themes/content/icons/Knowledge4Zotero.svg") !important;
+}
+
+:where(addon-card[addon-id="zoterocopyanything@example.com"] img.addon-icon) {
+  content: url("chrome://zotero-themes/content/icons/zoterocopyanything.svg") !important;
+}
+
+:where(addon-card[addon-id="delitemwithatt@redleaf.me"] img.addon-icon) {
+  content: url("chrome://zotero-themes/content/icons/delitemwithatt.svg") !important;
+}
+
+:where(addon-card[addon-id="zoterocitation@polygon.org"] img.addon-icon) {
+  content: url("chrome://zotero-themes/content/icons/zoterocitation.svg") !important;
+}
+
+:where(addon-card[addon-id="zoteroreference@polygon.org"] img.addon-icon) {
+  content: url("chrome://zotero-themes/content/icons/zoteroreference.svg") !important;
+}
+
+:where(addon-card[addon-id="zoterostyle@polygon.org"] img.addon-icon) {
+  content: url("chrome://zotero-themes/content/icons/zoterostyle.svg") !important;
+}
+
+:where(addon-card[addon-id="greenfrog@redleafnew.me"] img.addon-icon) {
+  content: url("chrome://zotero-themes/content/icons/greenfrog.svg") !important;
+}
+
+:where(addon-card[addon-id="jasminum@linxzh.com"] img.addon-icon) {
+  content: url("chrome://zotero-themes/content/icons/jasminum.svg") !important;
+}
+
+:where(addon-card[addon-id="zotero-format-metadata@northword.cn"] img.addon-icon) {
+  content: url("chrome://zotero-themes/content/icons/zotero-format-metadata.svg") !important;
+}
+
+:where(addon-card[addon-id="scipdf@ytshen.com"] img.addon-icon) {
+  content: url("chrome://zotero-themes/content/icons/scipdf.svg") !important;
+}
+
+:where(addon-card[addon-id="zoteropdftranslate@euclpts.com"] img.addon-icon) {
+  content: url("chrome://zotero-themes/content/icons/zoteropdftranslate.svg") !important;
+}
+
+:where(addon-card[addon-id="zoplicate@chenglongma.com"] img.addon-icon) {
+  content: url("chrome://zotero-themes/content/icons/zoplicate.svg") !important;
+}
+
+:where(addon-card[addon-id="zoteroattanger@polygon.org"] img.addon-icon) {
+  content: url("chrome://zotero-themes/content/icons/zoteroattanger.svg") !important;
+}
+
+:where(addon-card[addon-id="zoteroAddons@ytshen.com"] img.addon-icon) {
+  content: url("chrome://zotero-themes/content/icons/zoteroAddons.svg") !important;
+}
+
+:where(addon-card[addon-id="zoterofigure@polygon.org"] img.addon-icon) {
+  content: url("chrome://zotero-themes/content/icons/zoterofigure.svg") !important;
+}
+
+:where(addon-card[addon-id="pdf2zh@guaguastandup.com"] img.addon-icon) {
+  content: url("chrome://zotero-themes/content/icons/pdf2zh.svg") !important;
+}
