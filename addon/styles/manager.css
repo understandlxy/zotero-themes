@@ -71,3 +71,7 @@
 :where(addon-card[addon-id="pdf2zh@guaguastandup.com"] img.addon-icon) {
   content: url("chrome://zotero-themes/content/icons/pdf2zh.svg") !important;
 }
+
+:where(addon-card[addon-id="yidu@readin.cc"] img.addon-icon) {
+  content: url("chrome://zotero-themes/content/icons/readin-yidu.svg") !important;
+}

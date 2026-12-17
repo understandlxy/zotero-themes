@@ -25,7 +25,7 @@ for icon in (addon / "icons").glob("*.svg"):
 icons = {name for name in files if name.startswith("icons/")}
 for name in ("styles/manager.css", "styles/prefs.css", "preferences.xhtml"):
     refs = re.findall(r"zotero-themes/content/(icons/[\w.-]+\.svg)", files[name].read_text("utf-8"))
-    assert set(refs) == icons and len(icons) == 18, name
+    assert set(refs) == icons and len(icons) == 19, name
 assert set(re.findall(r"zotero-themes/content/(icons/[\w.-]+\.svg)", files["styles/main.css"].read_text("utf-8"))) <= icons
 
 out = root / "dist" / f"zotero-themes-{version}.xpi"

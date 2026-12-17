@@ -361,3 +361,7 @@
   [src="chrome://pdf2zh/content/icons/favicon.svg" i])) {
   content: url("chrome://zotero-themes/content/icons/pdf2zh.svg") !important;
 }
+
+:where([data-addon-id="yidu@readin.cc"] > img) {
+  content: url("chrome://zotero-themes/content/icons/readin-yidu.svg") !important;
+}
