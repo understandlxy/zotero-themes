@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-linecap="round" stroke-linejoin="round">
   <defs>
     <linearGradient id="paint" x1=".3" y1="0" x2=".64" y2="1">
-      <stop stop-color="#8eb2db"/><stop offset="1" stop-color="#7ea2cd"/>
+      <stop stop-color="#91b5de"/><stop offset="1" stop-color="#81a5d0"/>
     </linearGradient>
     <path id="piece" d="M5 30V22Q5 15 12 15H24V11C24 0 40 0 40 11V15H52Q59 15 59 22V54Q59 61 52 61H12Q5 61 5 54V46H11C22 46 22 30 11 30Z"/>
     <clipPath id="inside"><use href="#piece"/></clipPath>
   </defs>
-  <use href="#piece" fill="#5b7eac"/>
+  <use href="#piece" fill="#6184b2"/>
   <g clip-path="url(#inside)"><use href="#piece" y="-3.2" fill="url(#paint)"/></g>
-  <use href="#piece" fill="none" stroke="#374e70" stroke-width="2.6"/>
+  <use href="#piece" fill="none" stroke="#405779" stroke-width="2.6"/>
   <path d="M10 24Q10 20 14 20H17M29 10Q29 7.6 31.5 7.6" fill="none" stroke="#fff9ec" stroke-width="2.45" opacity=".7"/>
-  <path d="M31.5 21H39V27H45V34.5H39V40.5H31.5V34.5H25.5V27H31.5Z" fill="#fff9ec" stroke="#374e70" stroke-width="2.3"/>
-  <path d="M23 49H47" fill="none" stroke="#374e70" stroke-width="4.4"/>
+  <path d="M31.5 21H39V27H45V34.5H39V40.5H31.5V34.5H25.5V27H31.5Z" fill="#fff9ec" stroke="#405779" stroke-width="2.3"/>
+  <path d="M23 49H47" fill="none" stroke="#455c7e" stroke-width="4.4"/>
 </svg>
