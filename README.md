@@ -31,12 +31,9 @@
 
 *Windows · Zotero 10.0.10 · 文献为虚构示例。右键菜单按实测内容重绘，具体选项随已安装的插件而变化。* [查看文库原始截图](docs/library.png)
 
-<details>
-<summary>查看设置侧栏和全部 19 个图标 · Settings and all 19 icons</summary>
+### 设置侧栏和全部 19 个图标 · Settings and all 19 icons
 
 ![设置侧栏中的 Zotero Themes 图标、开关和 19 个插件图标](docs/preferences.png)
-
-</details>
 
 ## 安装与使用
 
