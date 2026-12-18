@@ -1,6 +1,13 @@
 <p align="center"><img src="addon/theme.svg" width="80" alt=""></p>
 
 <h1 align="center">Zotero Themes</h1>
+
+<p align="center">
+  <a href="https://zotero-chinese.com/plugins/understandlxy/zotero-themes">
+    <img src="https://zotero-chinese.com/badges/listed.svg" alt="Zotero 中文社区 · 已收录">
+  </a>
+</p>
+
 <p align="center">给 19 款 Zotero 插件换上卡通图标<br>Cartoon icons for 19 Zotero add-ons</p>
 
 <p align="center">
