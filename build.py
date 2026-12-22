@@ -20,11 +20,15 @@ assert re.fullmatch(r"\d+\.\d+\.\d+", version)
 
 files = {name: addon / name for name in (
     "bootstrap.js", "manifest.json", "prefs.js", "preferences.xhtml", "theme.svg", "previews.svg",
+    "_locales/en/messages.json", "_locales/zh_CN/messages.json", "_locales/zh_TW/messages.json",
     "locale/en-US/zotero-themes.ftl", "locale/zh-CN/zotero-themes.ftl",
+    "locale/zh-TW/zotero-themes.ftl",
+    "help/panel.js", "help/window.xhtml", "help/qq.jpg", "help/goofish.jpg", "help/xiaohongshu.jpg",
     "styles/reading.css", "styles/palette.css", "styles/windows.css",
     "styles/appearance.css", "styles/main.css", "styles/manager.css", "styles/prefs.css",
 )}
 ET.parse(addon / "previews.svg")
+ET.parse(addon / "help/window.xhtml")
 files["LICENSE"] = root / "LICENSE"
 for icon in (addon / "icons").glob("*.svg"):
     files["icons/" + icon.name] = icon
@@ -44,7 +48,7 @@ with ZipFile(out, "w") as archive:
         entry = ZipInfo(name)
         entry.create_system = 3
         entry.external_attr = 0o100644 << 16
-        archive.writestr(entry, path.read_text("utf-8").encode("utf-8"))
+        archive.writestr(entry, path.read_bytes() if path.suffix == ".jpg" else path.read_text("utf-8").encode("utf-8"))
 
 digest = sha256(out.read_bytes()).hexdigest()
 update = {

@@ -36,7 +36,8 @@
   :root[data-zt-preview] #zt-appearance:has(#zt-list-mode radio[selected="true"]) .zt-separator,
   #zt-addons:has(#zt-enabled:checked) .zt-on,
   #zt-addons:not(:has(#zt-enabled:checked)) .zt-off { display: inline; }
-  #zt-theme footer { padding: 5px 4px 0; }
+  #zt-theme footer, #zt-help { text-align: start; padding: 0; margin: 16px 0 0; }
+  #zt-theme :is(footer, #zt-help) h3 { font-size: 1em; font-weight: 600; line-height: 1.5; }
   #zt-theme footer p { margin: 3px 0 6px; }
   #zt-theme footer label { margin: 0 14px 0 0; cursor: pointer; }
   #zt-theme h3 { margin: 0 0 8px; font-size: 1em; }
@@ -99,7 +100,7 @@
     box-shadow: 0 0 0 1px var(--accent-blue); border-color: var(--accent-blue);
     background-color: color-mix(in srgb, var(--accent-blue) 10%, transparent); }
   #zt-appearance radio:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
-  #zt-list { --preview-h: clamp(52px, 10cqi, 72px); --art: url("chrome://zotero-themes/content/previews.svg"); }
+  #zt-list { --preview-h: clamp(52px, 10cqi, 72px); --art: none; }
   #zt-list radio[value="stripe"] { --row: 25%; }
   #zt-list radio[value="lines"] { --row: 50%; }
   #zt-list radio[value="solid"] { --row: 75%; }
@@ -129,6 +130,15 @@
     grid-auto-rows: 1fr; gap: 8px; }
   #zt-icons div { display: flex; align-items: center; gap: 8px; padding: 6px 8px; line-height: 1.3;
     background: color-mix(in srgb, currentColor 5%, transparent); border-radius: 6px; }
+  #zt-help button {
+    appearance: none; font: inherit; color: inherit; background: var(--zt-bg, var(--material-control, ButtonFace));
+    border: 1px solid var(--zt-border); border-radius: 5px; margin: 0; padding: 5px 12px; cursor: pointer;
+  }
+  #zt-help button:hover:enabled { background: var(--zt-focus, color-mix(in srgb, currentColor 10%, transparent)); }
+  #zt-help :is(button, a):focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+  #zt-help-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 9px;
+    font-size: .93em; color: var(--zt-sub, var(--fill-secondary)); }
+  #zt-help-links a { color: var(--zt-strong, LinkText); text-decoration: underline; cursor: pointer; }
 </html:style>
 <html:section id="zt-theme">
   <html:details id="zt-appearance">

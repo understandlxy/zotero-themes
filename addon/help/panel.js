@@ -1,0 +1,177 @@
+// Loaded only for a Chinese Zotero preferences pane. Use the built-in
+// updater so compatibility and integrity checks match the plugin manager.
+async function checkThemeUpdate(manager, id) {
+  const addon = await manager.getAddonByID(id);
+  if (!addon?.isActive || addon.id !== id) throw new Error("Inactive plugin");
+  return new Promise((resolve, reject) => {
+    let available;
+    addon.findUpdates({
+      onUpdateAvailable(target, install) {
+        if (target.id === id) available = install;
+      },
+      onNoUpdateAvailable() {},
+      onUpdateFinished(target, code) {
+        if (target.id !== id || code !== 0) reject(new Error("Update check failed"));
+        else resolve(available);
+      },
+    }, manager.UPDATE_WHEN_USER_REQUESTED);
+  });
+}
+
+function mountHelp(host, { id, version, language, AddonManager, live, openURL }) {
+  const doc = host.ownerDocument;
+  const traditional = language === "zh-TW";
+  const t = (cn, tw) => traditional ? tw : cn;
+  const title = t("Zotero插件使用答疑交流群", "Zotero 外掛使用答疑交流群");
+  const events = new doc.defaultView.AbortController();
+  const listen = (el, name, fn) => el.addEventListener(name, fn, { signal: events.signal });
+  function add(parent, tag, text = "", key = "") {
+    const el = parent.ownerDocument.createElementNS("http://www.w3.org/1999/xhtml", tag);
+    if (key) el.id = "zt-" + key;
+    if (tag === "button") el.type = "button";
+    el.textContent = text;
+    parent.appendChild(el);
+    return el;
+  }
+
+  const section = add(host, "section", "", "help");
+  section.lang = language;
+  add(section, "h3", t("帮助与交流", "說明與交流"));
+  const open = add(section, "button", title, "help-open");
+  open.setAttribute("aria-haspopup", "dialog");
+  const links = add(section, "div", "", "help-links");
+  const shop = t("闲鱼", "閒魚"), red = t("小红书", "小紅書");
+  const profiles = [
+    [shop, "阿赟远程", "https://www.goofish.com/personal?userId=3974928764"],
+    ["B站", "understandlxy", "https://b23.tv/ADZyB1p"],
+    [red, "阿赟远程", "https://www.xiaohongshu.com/user/profile/68c19e9a000000000803abbe"],
+  ];
+  for (const [site, user, url] of profiles) {
+    const line = add(links, "span", site + "ID：");
+    addLink(line, user, url);
+  }
+  function addLink(parent, name, url) {
+    const link = add(parent, "a", name);
+    link.href = url;
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      if (live()) openURL(url);
+    });
+  }
+
+
+  const url = "chrome://zotero-themes/content/help/window.xhtml";
+  let dialog, pending, disposed = false;
+  function show() {
+    if (disposed || !live()) return;
+    if (dialog && !dialog.closed) {
+      dialog.focus();
+      return;
+    }
+    const parent = doc.defaultView;
+    const width = Math.min(1024, parent.screen.availWidth - 32);
+    const height = Math.min(580, parent.screen.availHeight - 72);
+    const win = parent.openDialog(url, "_blank",
+      "chrome,centerscreen,resizable=yes,width=" + width + ",height=" + height);
+    dialog = win;
+    win.addEventListener("DOMContentLoaded", () => {
+      if (dialog !== win || disposed || win.closed || !live()) return;
+      populate(win);
+    }, { once: true });
+  }
+
+  function populate(win) {
+    const page = win.document;
+    const get = key => page.getElementById("zt-" + key);
+    const valid = () => !disposed && dialog === win && !win.closed && live() &&
+      win.document === page && host.isConnected;
+    win.addEventListener("unload", () => {
+      if (dialog === win) dialog = null;
+    }, { once: true });
+    win.addEventListener("keydown", event => {
+      if (event.key === "Escape") win.close();
+    });
+
+    page.documentElement.lang = language;
+    const heading = get("help-title");
+    const storeName = shop + t("店铺", "店鋪");
+    heading.append(title + " / ");
+    addLink(heading, storeName, profiles[0][2]);
+    heading.append(" / ");
+    addLink(heading, red, profiles[2][2]);
+    page.title = heading.textContent;
+    for (const [key, name] of [["qq", "QQ 交流群"], ["goofish", storeName], ["xiaohongshu", red]]) {
+      const card = add(get("help-grid"), "figure");
+      add(card, "figcaption", name);
+      const image = add(card, "img");
+      image.alt = name + t("二维码", " QR 碼");
+      image.src = "chrome://zotero-themes/content/help/" + key + ".jpg";
+    }
+    get("help-hint").textContent = t("从左到右扫码加入 QQ 交流群、进入闲鱼店铺或关注小红书",
+      "由左至右掃碼加入 QQ 交流群、前往閒魚店鋪或追蹤小紅書");
+
+    const bar = get("help-update");
+    const installed = get("update-version");
+    const action = get("update-action");
+    const check = get("update-check");
+    installed.textContent = "v" + version;
+    check.title = t("检查更新", "檢查更新");
+    check.setAttribute("aria-label", check.title);
+    let available;
+    function render(state, label, hint = label) {
+      bar.dataset.state = state;
+      action.textContent = label;
+      action.title = hint;
+      action.disabled = state !== "available" && state !== "error";
+      check.disabled = state === "busy";
+    }
+
+    // A reopened window can join an in-flight check. Only the live window
+    // owns its controls, and only the explicit update action starts an install.
+    async function run(install) {
+      if (!valid()) return;
+      available = null;
+      try {
+        if (!pending) {
+          const task = install ? install.install() : checkThemeUpdate(AddonManager, id);
+          pending = { install, task };
+        }
+        const job = pending;
+        render("busy", job.install ? t("正在安装…", "正在安裝…") : t("正在检查…", "正在檢查…"));
+        const result = await job.task;
+        if (!valid()) return;
+        if (job.install) {
+          installed.textContent = "v" + job.install.version;
+          render("current", "✓ 已更新");
+        } else if (result) {
+          available = result;
+          render("available", "立即更新 " + result.version);
+        } else {
+          render("current", "✓ 已是最新");
+        }
+      } catch {
+        if (valid()) {
+          const message = pending?.install ? t("安装失败", "安裝失敗") : t("检查失败", "檢查失敗");
+          render("error", message + t(" · 重试", " · 重試"), t("请检查网络后重试", "請檢查網路後重試"));
+        }
+      } finally {
+        pending = null;
+      }
+    }
+    check.addEventListener("click", () => void run());
+    action.addEventListener("click", () => void run(available));
+    void run();
+  }
+
+  listen(open, "click", show);
+  function dispose() {
+    if (disposed) return;
+    disposed = true;
+    events.abort();
+    if (dialog && !dialog.closed) dialog.close();
+    dialog = null;
+    section.remove();
+  }
+  listen(host, "unload", dispose);
+  return { host, dispose };
+}

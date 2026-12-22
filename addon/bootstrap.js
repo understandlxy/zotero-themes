@@ -15,11 +15,21 @@ const STYLES = new Map([
   ["about:addons", "manager"],
   ["chrome://zoteroaddons/content/addons.xhtml", "market"],
   ["chrome://quickpreferences/content/popup-settings.xhtml", "popup"],
+  ["chrome://zotero-themes/content/help/window.xhtml", "help"],
 ]);
 
 let session;
 
-function createTheme() {
+// Use the active Zotero UI language, never the OS locale or network location.
+function helpLanguage(tag) {
+  const parts = String(tag || "").trim().toLowerCase().replace(/_/g, "-").split("-");
+  if (parts[0] !== "zh") return null;
+  if (parts[1] === "hans") return "zh-CN";
+  if (parts[1] === "hant" || ["tw", "hk", "mo"].includes(parts[1])) return "zh-TW";
+  return "zh-CN";
+}
+
+function createTheme({ id, version }) {
   const attached = new Map();
   let active = false;
   let icons, palette, list;
@@ -81,7 +91,17 @@ function createTheme() {
     record.scheme = record.win.matchMedia("(prefers-color-scheme: dark)");
     record.onScheme = () => { if (live()) updatePreview(doc, record); };
     record.onLoad = event => {
-      if (event.target.id === "zt-theme") record.onScheme();
+      if (event.target.id !== "zt-theme" || !live()) return;
+      record.onScheme();
+      const language = helpLanguage(Zotero.locale || Services.locale.appLocaleAsBCP47);
+      if (!language || record.help?.host === event.target) return;
+      record.help?.dispose();
+      const scope = {};
+      Services.scriptloader.loadSubScript("chrome://zotero-themes/content/help/panel.js", scope);
+      const { AddonManager } = ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs");
+      record.help = scope.mountHelp(event.target, {
+        id, version, language, AddonManager, live, openURL: url => Zotero.launchURL(url),
+      });
     };
     record.onCard = event => {
       const card = event.target.closest?.("#zt-original button[data-mode]");
@@ -148,6 +168,7 @@ function createTheme() {
     attached.delete(doc);
     const { win, unload, sheets, style } = record;
     if (style === "prefs") {
+      record.help?.dispose();
       record.scheme.removeEventListener("change", record.onScheme);
       doc.removeEventListener("load", record.onLoad, true);
       doc.removeEventListener("click", record.onCard);
@@ -309,7 +330,7 @@ async function initializeUpdates(id, current) {
   }
 }
 
-async function startup({ id, rootURI, resourceURI }) {
+async function startup({ id, version, rootURI, resourceURI }) {
   const current = session = {};
   await Zotero.initializationPromise;
   if (session !== current) return;
@@ -320,7 +341,7 @@ async function startup({ id, rootURI, resourceURI }) {
   current.chrome = manager.registerChrome(Services.io.newURI(base + "manifest.json"), [
     ["content", "zotero-themes", base],
   ]);
-  current.theme = createTheme();
+  current.theme = createTheme({ id, version });
   current.theme.start();
   void initializeUpdates(id, current);
 

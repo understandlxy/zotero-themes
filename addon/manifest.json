@@ -1,8 +1,9 @@
 {
   "manifest_version": 2,
   "name": "Zotero Themes",
-  "version": "1.1.6",
-  "description": "Personalize Zotero with your choice of color themes, library list styles and add-on icons.",
+  "version": "1.1.7",
+  "description": "__MSG_description__",
+  "default_locale": "en",
   "author": "understandlxy",
   "homepage_url": "https://github.com/understandlxy/zotero-themes",
   "icons": {
