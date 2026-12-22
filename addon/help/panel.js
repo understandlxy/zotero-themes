@@ -61,7 +61,7 @@ function mountHelp(host, { id, version, language, AddonManager, live, openURL })
   // Local decorative marks. The visible site names provide the accessible labels.
   const marks = {
     fish: [
-      ["#ffda37", "M12 1a11 11 0 1 1 0 22 11 11 0 0 1 0-22"],
+      ["var(--zt-profile-gold)", "M12 1a11 11 0 1 1 0 22 11 11 0 0 1 0-22"],
       ["#392714", "M4 12c2.7-5.4 9.3-6.1 12.2-1.6L20 8v8l-3.8-2.4C13.3 18.1 6.7 17.4 4 12"],
       ["#fff", "M8 9.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3"],
     ],
