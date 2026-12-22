@@ -46,11 +46,11 @@
       border-color: var(--zt-line) !important;
     }
     & #zt-theme { --zt-border: var(--zt-line) !important; }
-    & #zt-theme summary {
+    & #zt-theme :is(summary, #zt-help-open) {
       background-color: var(--zt-rail) !important;
       color: var(--zt-strong) !important;
     }
-    & #zt-theme summary:hover { background-color: var(--zt-bar) !important; }
+    & #zt-theme :is(summary, #zt-help-open):hover { background-color: var(--zt-bar) !important; }
     & #zt-theme footer label { color: var(--zt-strong) !important; }
   }
 

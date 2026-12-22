@@ -1,11 +1,14 @@
+zt-settings = 主題設定
 zt-appearance = 文庫外觀
 zt-addons = 外掛圖示
 zt-on = 卡通圖示 · 已開啟
 zt-off = 卡通圖示 · 已關閉
 zt-about = 關於
+zt-star =
+    .value = ⭐ Zotero themes 點亮 star
 zt-note = 外掛主題會同步視窗明暗。切回系統主題或停用外掛會還原設定，手動切換明暗則保留新選擇。
 zt-request =
-    .value = 申請支援新圖示
+    .value = 🎨 申請支援新圖示
 zt-enable = 使用卡通外掛圖示
 zt-description = 僅替換支援的外掛圖示。取消勾選可還原圖示，保留配色和清單樣式。
 zt-gallery = 圖示預覽

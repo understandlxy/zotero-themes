@@ -1,11 +1,14 @@
+zt-settings = 主题设置
 zt-appearance = 文库外观
 zt-addons = 插件图标
 zt-on = 卡通图标 · 已开启
 zt-off = 卡通图标 · 已关闭
 zt-about = 关于
+zt-star =
+    .value = ⭐ Zotero themes 点亮 star
 zt-note = 插件主题会同步窗口明暗。切回系统主题或停用插件会恢复原设置，手动切换明暗则保留新选择。
 zt-request =
-    .value = 申请适配新图标
+    .value = 🎨 申请适配新图标
 zt-enable = 使用卡通插件图标
 zt-description = 仅替换受支持的插件图标。取消勾选可恢复图标，保留配色和列表样式。
 zt-gallery = 图标预览

@@ -37,8 +37,23 @@ function mountHelp(host, { id, version, language, AddonManager, live, openURL })
   const section = add(host, "section", "", "help");
   section.lang = language;
   add(section, "h3", t("帮助与交流", "說明與交流"));
-  const open = add(section, "button", title, "help-open");
+  const open = add(section, "button", "", "help-open");
   open.setAttribute("aria-haspopup", "dialog");
+  const svgNS = "http://www.w3.org/2000/svg";
+  const icon = doc.createElementNS(svgNS, "svg");
+  icon.setAttribute("width", "16");
+  icon.setAttribute("height", "16");
+  icon.setAttribute("viewBox", "0 0 24 24");
+  icon.setAttribute("aria-hidden", "true");
+  const bubble = doc.createElementNS(svgNS, "path");
+  bubble.setAttribute("d", "M7 3.5h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-6l-5 4v-4.1a4 4 0 0 1-3-3.9v-6a4 4 0 0 1 4-4Z M8 9h8 M8 12.5h5");
+  bubble.setAttribute("fill", "none");
+  bubble.setAttribute("stroke", "currentColor");
+  bubble.setAttribute("stroke-width", "1.8");
+  bubble.setAttribute("stroke-linecap", "round");
+  bubble.setAttribute("stroke-linejoin", "round");
+  icon.appendChild(bubble);
+  open.append(icon, title);
   const links = add(section, "div", "", "help-links");
   const shop = t("闲鱼", "閒魚"), red = t("小红书", "小紅書");
   const profiles = [

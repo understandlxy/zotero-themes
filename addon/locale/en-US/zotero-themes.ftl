@@ -1,11 +1,14 @@
+zt-settings = Theme settings
 zt-appearance = Library appearance
 zt-addons = Add-on icons
 zt-on = Cartoon icons · On
 zt-off = Cartoon icons · Off
 zt-about = About
+zt-star =
+    .value = ⭐ Star Zotero Themes on GitHub
 zt-note = Plugin themes temporarily match Zotero’s light or dark mode to the palette. Switching back or disabling restores the previous mode. A manual mode change takes priority.
 zt-request =
-    .value = Request an icon
+    .value = 🎨 Request an icon
 zt-enable = Use cartoon icons
 zt-description = Only affects supported add-on icons. Turn off to restore them without changing the palette or list.
 zt-gallery = Icon preview

@@ -5,12 +5,12 @@
   #zt-theme { container-type: inline-size; line-height: 1.5; padding: 0 1px 10px;
     --zt-border: color-mix(in srgb, currentColor 18%, transparent); }
   #zt-theme details { margin: 0 0 10px; border: 1px solid var(--zt-border); border-radius: 8px; }
-  #zt-theme summary { display: flex; align-items: center; gap: 10px; min-height: 40px;
+  #zt-theme :is(summary, #zt-help-open) { display: flex; align-items: center; gap: 10px; min-height: 40px;
     padding: 0 15px; list-style: none; cursor: pointer; border-radius: 7px;
     background: color-mix(in srgb, currentColor 2%, transparent); }
-  #zt-theme summary:hover { background: color-mix(in srgb, currentColor 6%, transparent); }
-  #zt-theme summary:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 1px; }
-  #zt-theme summary svg { flex: none; opacity: .72; }
+  #zt-theme :is(summary, #zt-help-open):hover { background: color-mix(in srgb, currentColor 6%, transparent); }
+  #zt-theme :is(summary, #zt-help-open):focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 1px; }
+  #zt-theme :is(summary, #zt-help-open) svg { flex: none; opacity: .72; }
   #zt-theme summary strong { font-weight: 600; white-space: nowrap; }
   #zt-theme summary::after { content: ""; flex: none; width: 5px; height: 5px;
     border: solid currentColor; border-width: 1px 1px 0 0; opacity: .55; transform: rotate(45deg); }
@@ -37,9 +37,10 @@
   #zt-addons:has(#zt-enabled:checked) .zt-on,
   #zt-addons:not(:has(#zt-enabled:checked)) .zt-off { display: inline; }
   #zt-theme footer, #zt-help { text-align: start; padding: 0; margin: 16px 0 0; }
-  #zt-theme :is(footer, #zt-help) h3 { font-size: 1em; font-weight: 600; line-height: 1.5; }
+  #zt-theme > h3, #zt-theme :is(footer, #zt-help) h3 { font-size: 1em; font-weight: 600; line-height: 1.5; }
   #zt-theme footer p { margin: 3px 0 6px; }
   #zt-theme footer label { margin: 0 14px 0 0; cursor: pointer; }
+  #zt-theme footer label:not(:hover) { text-decoration: none; }
   #zt-theme h3 { margin: 0 0 8px; font-size: 1em; }
   #zt-theme label[for="zt-enabled"] { display: flex; gap: 6px; align-items: center; font-weight: 600; }
   #zt-theme p { opacity: .8; margin: 6px 0 16px; }
@@ -130,17 +131,18 @@
     grid-auto-rows: 1fr; gap: 8px; }
   #zt-icons div { display: flex; align-items: center; gap: 8px; padding: 6px 8px; line-height: 1.3;
     background: color-mix(in srgb, currentColor 5%, transparent); border-radius: 6px; }
-  #zt-help button {
-    appearance: none; font: inherit; color: inherit; background: var(--zt-bg, var(--material-control, ButtonFace));
-    border: 1px solid var(--zt-border); border-radius: 5px; margin: 0; padding: 5px 12px; cursor: pointer;
+  #zt-theme #zt-help-open {
+    appearance: none; box-sizing: border-box; width: 100%; min-width: 0; min-height: 42px; height: auto;
+    font: inherit; font-weight: 600; color: inherit; justify-content: flex-start; text-align: start;
+    border: 1px solid var(--zt-border); border-radius: 8px; margin: 0; box-shadow: none;
   }
-  #zt-help button:hover:enabled { background: var(--zt-focus, color-mix(in srgb, currentColor 10%, transparent)); }
-  #zt-help :is(button, a):focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+  #zt-help a:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
   #zt-help-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 9px;
     font-size: .93em; color: var(--zt-sub, var(--fill-secondary)); }
   #zt-help-links a { color: var(--zt-strong, LinkText); text-decoration: underline; cursor: pointer; }
 </html:style>
 <html:section id="zt-theme">
+  <html:h3 data-l10n-id="zt-settings">Theme settings</html:h3>
   <html:details id="zt-appearance">
     <html:summary>
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -254,7 +256,7 @@
   <html:footer>
     <html:h3 data-l10n-id="zt-about">About</html:h3>
     <html:p data-l10n-id="zt-note">Plugin themes temporarily match Zotero’s light or dark mode to the palette. Switching back or disabling restores the previous mode. A manual mode change takes priority.</html:p>
-    <label is="zotero-text-link" href="https://github.com/understandlxy/zotero-themes" value="GitHub"/>
-    <label is="zotero-text-link" href="https://github.com/understandlxy/zotero-themes/issues/new" data-l10n-id="zt-request" value="Request an icon"/>
+    <label id="zt-star" is="zotero-text-link" href="https://github.com/understandlxy/zotero-themes" data-l10n-id="zt-star" value="⭐ Star Zotero Themes on GitHub"/>
+    <label is="zotero-text-link" href="https://github.com/understandlxy/zotero-themes/issues/new" data-l10n-id="zt-request" value="🎨 Request an icon"/>
   </html:footer>
 </html:section>
