@@ -58,13 +58,40 @@ function mountHelp(host, { id, version, language, AddonManager, live, openURL })
   section.appendChild(footer);
   const links = add(section, "div", "", "help-links");
   const shop = t("闲鱼", "閒魚"), red = t("小红书", "小紅書");
+  // Local decorative marks. The visible site names provide the accessible labels.
+  const marks = {
+    fish: [
+      ["#ffda37", "M12 1a11 11 0 1 1 0 22 11 11 0 0 1 0-22"],
+      ["#392714", "M4 12c2.7-5.4 9.3-6.1 12.2-1.6L20 8v8l-3.8-2.4C13.3 18.1 6.7 17.4 4 12"],
+      ["#fff", "M8 9.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3"],
+    ],
+    tv: [
+      ["#f36f9d", "M5 3l1.8-1.6L11 6h2l4.2-4.6L19 3l-3 3h3a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4h3Z"],
+      ["#fff", "M6 9h12q2 0 2 2v6q0 2-2 2H6q-2 0-2-2v-6q0-2 2-2"],
+      ["#d8487b", "M7 12h2.5v4H7zm7.5 0H17v4h-2.5z"],
+    ],
+    book: [
+      ["#ef3c54", "M6 1h12q5 0 5 5v12q0 5-5 5H6q-5 0-5-5V6q0-5 5-5"],
+      ["#fff", "M4 6q4-.8 7 1.4V18q-3-2.2-7-1.4zm16 0q-4-.8-7 1.4V18q3-2.2 7-1.4z"],
+    ],
+  };
   const profiles = [
-    [shop, "阿赟远程", "https://www.goofish.com/personal?userId=3974928764"],
-    ["B站", "understandlxy", "https://b23.tv/ADZyB1p"],
-    [red, "阿赟远程", "https://www.xiaohongshu.com/user/profile/68c19e9a000000000803abbe"],
+    ["fish", shop, "阿赟远程", "https://www.goofish.com/personal?userId=3974928764"],
+    ["tv", "B站", "understandlxy", "https://b23.tv/ADZyB1p"],
+    ["book", red, "阿赟远程", "https://www.xiaohongshu.com/user/profile/68c19e9a000000000803abbe"],
   ];
-  for (const [site, user, url] of profiles) {
+  for (const [mark, site, user, url] of profiles) {
     const line = add(links, "span", site + "ID：");
+    const badge = doc.createElementNS(svgNS, "svg");
+    badge.setAttribute("viewBox", "0 0 24 24");
+    badge.setAttribute("aria-hidden", "true");
+    for (const [fill, d] of marks[mark]) {
+      const path = doc.createElementNS(svgNS, "path");
+      path.setAttribute("fill", fill);
+      path.setAttribute("d", d);
+      badge.appendChild(path);
+    }
+    line.prepend(badge);
     addLink(line, user, url);
   }
   function addLink(parent, name, url) {
