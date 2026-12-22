@@ -3,13 +3,13 @@
     "zotero-themes@understandlxy.github.io": {
       "updates": [
         {
-          "version": "1.1.7",
-          "update_link": "https://github.com/understandlxy/zotero-themes/releases/download/v1.1.7/zotero-themes-1.1.7.xpi",
-          "update_hash": "sha256:8157342b52219e32a624aa0fd19a4eef508c663ccfcdd197e42ef546bbedf12e",
+          "version": "1.1.8",
+          "update_link": "https://github.com/understandlxy/zotero-themes/releases/download/v1.1.8/zotero-themes-1.1.8.xpi",
+          "update_hash": "sha256:19e2ad883e803ed906a612118f3c87125e8361a6a82fee4ad0fd6f47a071d590",
           "applications": {
             "zotero": {
               "strict_min_version": "10.0",
-              "strict_max_version": "10.*"
+              "strict_max_version": "11.*"
             }
           }
         }
