@@ -36,10 +36,12 @@
   :root[data-zt-preview] #zt-appearance:has(#zt-list-mode radio[selected="true"]) .zt-separator,
   #zt-addons:has(#zt-enabled:checked) .zt-on,
   #zt-addons:not(:has(#zt-enabled:checked)) .zt-off { display: inline; }
-  #zt-theme footer, #zt-help { text-align: start; padding: 0; margin: 16px 0 0; }
-  #zt-theme > h3, #zt-theme :is(footer, #zt-help) h3 { font-size: 1em; font-weight: 600; line-height: 1.5; }
-  #zt-theme footer p { margin: 3px 0 6px; }
-  #zt-theme footer label { margin: 0 14px 0 0; cursor: pointer; }
+  #zt-theme footer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px;
+    text-align: start; padding: 0; margin: 0; }
+  #zt-help { margin-top: 16px; }
+  #zt-help > footer { margin-top: 9px; }
+  #zt-theme > h3, #zt-help h3 { font-size: 1em; font-weight: 600; line-height: 1.5; }
+  #zt-theme footer label { margin: 0; cursor: pointer; }
   #zt-theme footer label:not(:hover) { text-decoration: none; }
   #zt-theme h3 { margin: 0 0 8px; font-size: 1em; }
   #zt-theme label[for="zt-enabled"] { display: flex; gap: 6px; align-items: center; font-weight: 600; }
@@ -139,7 +141,8 @@
   #zt-help a:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
   #zt-help-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 9px;
     font-size: .93em; color: var(--zt-sub, var(--fill-secondary)); }
-  #zt-help-links a { color: var(--zt-strong, LinkText); text-decoration: underline; cursor: pointer; }
+  #zt-help-links a { color: var(--zt-strong, LinkText); text-decoration: none; cursor: pointer; }
+  #zt-help-links a:hover { color: var(--zt-accent, ActiveText); }
 </html:style>
 <html:section id="zt-theme">
   <html:h3 data-l10n-id="zt-settings">Theme settings</html:h3>
@@ -254,8 +257,6 @@
     </html:div>
   </html:details>
   <html:footer>
-    <html:h3 data-l10n-id="zt-about">About</html:h3>
-    <html:p data-l10n-id="zt-note">Plugin themes temporarily match Zotero’s light or dark mode to the palette. Switching back or disabling restores the previous mode. A manual mode change takes priority.</html:p>
     <label id="zt-star" is="zotero-text-link" href="https://github.com/understandlxy/zotero-themes" data-l10n-id="zt-star" value="⭐ Star Zotero Themes on GitHub"/>
     <label is="zotero-text-link" href="https://github.com/understandlxy/zotero-themes/issues/new" data-l10n-id="zt-request" value="🎨 Request an icon"/>
   </html:footer>

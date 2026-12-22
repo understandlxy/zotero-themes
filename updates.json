@@ -3,9 +3,9 @@
     "zotero-themes@understandlxy.github.io": {
       "updates": [
         {
-          "version": "1.1.9",
-          "update_link": "https://github.com/understandlxy/zotero-themes/releases/download/v1.1.9/zotero-themes-1.1.9.xpi",
-          "update_hash": "sha256:d10e05c6c7187124df19a74ed83148bcbfe0d464481ef5a68f3b06d39d4e70ea",
+          "version": "1.1.10",
+          "update_link": "https://github.com/understandlxy/zotero-themes/releases/download/v1.1.10/zotero-themes-1.1.10.xpi",
+          "update_hash": "sha256:0112f163ec110af8fe2e43b58004492e213156476abfdf6102d1a10848ded8d5",
           "applications": {
             "zotero": {
               "strict_min_version": "10.0",

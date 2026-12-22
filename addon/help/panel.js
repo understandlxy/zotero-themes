@@ -22,7 +22,7 @@ function mountHelp(host, { id, version, language, AddonManager, live, openURL })
   const doc = host.ownerDocument;
   const traditional = language === "zh-TW";
   const t = (cn, tw) => traditional ? tw : cn;
-  const title = t("Zotero插件使用答疑交流群", "Zotero 外掛使用答疑交流群");
+  const title = t("Zotero 插件使用答疑交流群", "Zotero 外掛使用答疑交流群");
   const events = new doc.defaultView.AbortController();
   const listen = (el, name, fn) => el.addEventListener(name, fn, { signal: events.signal });
   function add(parent, tag, text = "", key = "") {
@@ -34,6 +34,7 @@ function mountHelp(host, { id, version, language, AddonManager, live, openURL })
     return el;
   }
 
+  const footer = host.querySelector("footer");
   const section = add(host, "section", "", "help");
   section.lang = language;
   add(section, "h3", t("帮助与交流", "說明與交流"));
@@ -54,6 +55,7 @@ function mountHelp(host, { id, version, language, AddonManager, live, openURL })
   bubble.setAttribute("stroke-linejoin", "round");
   icon.appendChild(bubble);
   open.append(icon, title);
+  section.appendChild(footer);
   const links = add(section, "div", "", "help-links");
   const shop = t("闲鱼", "閒魚"), red = t("小红书", "小紅書");
   const profiles = [
@@ -185,6 +187,7 @@ function mountHelp(host, { id, version, language, AddonManager, live, openURL })
     events.abort();
     if (dialog && !dialog.closed) dialog.close();
     dialog = null;
+    host.appendChild(footer);
     section.remove();
   }
   listen(host, "unload", dispose);
