@@ -1,0 +1,119 @@
+/* Reuse one palette across the library and supported secondary windows. */
+@media not (forced-colors: active) {
+  :root[data-zt-palette="blue"] {
+    --zt-bar: #d6e6f9;
+    --zt-rail: #e9f2fc;
+    --zt-toolbar: #f1f7ff;
+    --zt-bg: #ffffff;
+    --zt-stripe: #f2f7fd;
+    --zt-line: #c9daed;
+    --zt-focus: #cce3ff;
+    --zt-accent: #346db5;
+    --zt-ink: #20344b;
+    --zt-sub: #536b86;
+    --zt-strong: #154a8c;
+    --zt-tile: #f8fbff;
+    --zt-mode: light;
+  }
+
+  :root[data-zt-palette="mint"] {
+    --zt-bar: #cde8df;
+    --zt-rail: #e5f3eb;
+    --zt-toolbar: #eef9f4;
+    --zt-bg: #fefffd;
+    --zt-stripe: #f0f8f3;
+    --zt-line: #c5dfd5;
+    --zt-focus: #bde7d8;
+    --zt-accent: #258067;
+    --zt-ink: #1d3a36;
+    --zt-sub: #496c64;
+    --zt-strong: #125742;
+    --zt-tile: #f7fcf9;
+    --zt-mode: light;
+  }
+
+  :root[data-zt-palette="cream"] {
+    --zt-bar: #efdec3;
+    --zt-rail: #f7efdf;
+    --zt-toolbar: #fbf5e9;
+    --zt-bg: #fffdf6;
+    --zt-stripe: #faf4e8;
+    --zt-line: #e3d3b9;
+    --zt-focus: #f5deae;
+    --zt-accent: #a76221;
+    --zt-ink: #403328;
+    --zt-sub: #78634c;
+    --zt-strong: #79400d;
+    --zt-tile: #fffbf1;
+    --zt-mode: light;
+  }
+
+  :root[data-zt-palette="iris"] {
+    --zt-bar: #dfdcfa;
+    --zt-rail: #f0eefb;
+    --zt-toolbar: #f6f4ff;
+    --zt-bg: #ffffff;
+    --zt-stripe: #f6f5fd;
+    --zt-line: #dbd7ee;
+    --zt-focus: #ded6ff;
+    --zt-accent: #7259c1;
+    --zt-ink: #322f4b;
+    --zt-sub: #686083;
+    --zt-strong: #503a9b;
+    --zt-tile: #fcfaff;
+    --zt-mode: light;
+  }
+
+  :root[data-zt-palette="rose"] {
+    --zt-bar: #f6dce3;
+    --zt-rail: #fcedf0;
+    --zt-toolbar: #fff4f5;
+    --zt-bg: #fffdfd;
+    --zt-stripe: #fdf3f5;
+    --zt-line: #efd2da;
+    --zt-focus: #f8cfdb;
+    --zt-accent: #b64f74;
+    --zt-ink: #482d3b;
+    --zt-sub: #805868;
+    --zt-strong: #8a3053;
+    --zt-tile: #fffbfc;
+    --zt-mode: light;
+  }
+
+  :root[data-zt-palette="dark"] {
+    --zt-bar: #182130;
+    --zt-rail: #202b3c;
+    --zt-toolbar: #253245;
+    --zt-bg: #17202e;
+    --zt-stripe: #1e293a;
+    --zt-line: #354357;
+    --zt-focus: #274c69;
+    --zt-accent: #80ccfc;
+    --zt-ink: #e1eaf6;
+    --zt-sub: #a8bbd2;
+    --zt-strong: #bbe3ff;
+    --zt-tile: #253346;
+    --zt-mode: dark;
+  }
+
+  /* XUL menus use the popup panel for the background and shadow. */
+  :root[data-zt-palette] {
+    & menupopup {
+      --panel-background: var(--zt-tile) !important;
+      --panel-color: var(--zt-ink) !important;
+      --panel-border-color: var(--zt-line) !important;
+      color: var(--zt-ink) !important;
+    }
+    & menupopup menuseparator { --panel-separator-color: var(--zt-line) !important; }
+    & menupopup > :is(menuitem, menu):not([disabled="true"]) {
+      color: var(--zt-ink) !important;
+    }
+    & menupopup > :is(menuitem, menu)[disabled="true"] {
+      color: color-mix(in srgb, var(--zt-sub) 76%, transparent) !important;
+    }
+    & :is(menupopup, #main-menubar) > :is(menuitem, menu)[_moz-menuactive="true"]:not([disabled="true"]) {
+      color: var(--zt-strong) !important;
+      background-color: var(--zt-focus) !important;
+    }
+  }
+}

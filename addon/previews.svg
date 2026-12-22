@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 360" preserveAspectRatio="none">
+  <style>
+    .sheets { --bar:#dce1e8; --rail:#eef0f3; --tools:#f8f9fb; --bg:white; --stripe:#f3f5f8;
+      --line:#c6cdd6; --focus:#d6e5fe; --accent:#4072e5; --ink:#343f53; --sub:#66758b; --strong:#244c90; }
+    @media (prefers-color-scheme: dark) {
+      .sheets { --bg:#25272a; --stripe:#35383e; --line:#525965; --focus:#374d72;
+        --accent:#5182df; --ink:#f3f5fa; --sub:#bcc3cf; --strong:#d3e3ff; }
+    }
+    #original-light:target ~ .sheets { --bar:#e8e8e8; --rail:#f2f2f2; --bg:#fff; --stripe:#f5f5f5; --focus:#d6e5fe; --accent:#4072e5; --line:#ddd; --sub:#66758b; }
+    #original-dark:target ~ .sheets { --bar:#242424; --rail:#303030; --bg:#202020; --stripe:#292929; --focus:#374d72; --accent:#85afff; --line:#494949; --sub:#bcc3cf; }
+    #blue:target ~ .sheets { --bar:#d6e6f9; --rail:#e9f2fc; --tools:#f1f7ff; --bg:#ffffff; --stripe:#f2f7fd; --line:#c9daed; --focus:#cce3ff; --accent:#346db5; --ink:#20344b; --sub:#536b86; --strong:#154a8c; }
+    #mint:target ~ .sheets { --bar:#cde8df; --rail:#e5f3eb; --tools:#eef9f4; --bg:#fefffd; --stripe:#f0f8f3; --line:#c5dfd5; --focus:#bde7d8; --accent:#258067; --ink:#1d3a36; --sub:#496c64; --strong:#125742; }
+    #cream:target ~ .sheets { --bar:#efdec3; --rail:#f7efdf; --tools:#fbf5e9; --bg:#fffdf6; --stripe:#faf4e8; --line:#e3d3b9; --focus:#f5deae; --accent:#a76221; --ink:#403328; --sub:#78634c; --strong:#79400d; }
+    #iris:target ~ .sheets { --bar:#dfdcfa; --rail:#f0eefb; --tools:#f6f4ff; --bg:#ffffff; --stripe:#f6f5fd; --line:#dbd7ee; --focus:#ded6ff; --accent:#7259c1; --ink:#322f4b; --sub:#686083; --strong:#503a9b; }
+    #rose:target ~ .sheets { --bar:#f6dce3; --rail:#fcedf0; --tools:#fff4f5; --bg:#fffdfd; --stripe:#fdf3f5; --line:#efd2da; --focus:#f8cfdb; --accent:#b64f74; --ink:#482d3b; --sub:#805868; --strong:#8a3053; }
+    #dark:target ~ .sheets { --bar:#182130; --rail:#202b3c; --tools:#253245; --bg:#17202e; --stripe:#1e293a; --line:#354357; --focus:#274c69; --accent:#80ccfc; --ink:#e1eaf6; --sub:#a8bbd2; --strong:#bbe3ff; }
+    .bar { fill:var(--bar) } .focus { fill:var(--focus) } .ink { fill:var(--ink) }
+    .rail { fill:var(--rail) } .paper { fill:var(--bg) } .accent { fill:var(--accent) }
+    .stripe { fill:var(--stripe) } .edge { fill:var(--line) } .sub { fill:var(--sub) }
+    .rule { fill:none; stroke:var(--line); stroke-width:1 }
+    .text { stroke:var(--ink); opacity:.47; fill:none; stroke-width:2.4; stroke-linecap:round }
+    .file { fill:var(--sub); opacity:.72 }
+  </style>
+  <defs>
+    <path id="folder" d="M0 1Q0 0 1 0H4L5.5 1.5H10Q11 1.5 11 2.5V7.5Q11 8.5 10 8.5H1Q0 8.5 0 7.5Z"/>
+    <path id="file" d="M1 0H5L8 3V10Q8 11 7 11H1Q0 11 0 10V1Q0 0 1 0Z"/>
+  </defs>
+  <g id="original-light"/><g id="original-dark"/>
+  <g id="blue"/><g id="mint"/><g id="cream"/><g id="iris"/><g id="rose"/><g id="dark"/>
+  <g class="sheets">
+    <!-- The upper quarter represents the library window. -->
+    <rect class="rail" width="180" height="72"/>
+    <rect class="bar" width="180" height="15"/>
+    <g class="accent"><circle cx="8" cy="7.5" r="2"/><circle cx="15" cy="7.5" r="2" opacity=".66"/><circle cx="22" cy="7.5" r="2" opacity=".4"/></g>
+    <rect class="paper" x="130" y="4" width="42" height="7" rx="3.5" opacity=".78"/>
+    <rect class="paper" x="47" y="15" width="89" height="57"/>
+    <path class="rule" d="M46.5 15V72M136.5 15V72"/>
+    <rect class="focus" x="4" y="23" width="38" height="18" rx="4"/>
+    <use href="#folder" x="8" y="28" class="accent"/>
+    <use href="#folder" x="8" y="49" class="accent" opacity=".66"/>
+    <rect x="23" y="30" width="15" height="4" rx="2" class="accent"/>
+    <rect x="23" y="51" width="11" height="4" rx="2" class="sub" opacity=".53"/>
+    <rect class="focus" x="52" y="23" width="79" height="18" rx="4"/>
+    <rect class="accent" x="52" y="23" width="3" height="18" rx="1.5"/>
+    <use href="#file" x="60" y="26.5" class="accent"/>
+    <rect class="accent" x="73" y="30" width="46" height="4" rx="2"/>
+    <g class="sub" opacity=".56">
+      <use href="#file" x="60" y="47.5"/>
+      <rect x="73" y="51" width="35" height="4" rx="2"/>
+    </g>
+    <rect class="accent" x="145" y="29" width="26" height="4.5" rx="2.25" opacity=".88"/>
+    <rect class="sub" x="145" y="41" width="19" height="3.5" rx="1.75" opacity=".42"/>
+    <!-- Four rows of the sprite illustrate the same list using different treatments. -->
+    <g transform="translate(0 72)">
+      <rect class="paper" width="180" height="72"/>
+      <g class="focus" opacity=".55"><rect x="4" y="26" width="172" height="20" rx="3"/></g>
+      <rect class="focus" x="4" y="4" width="172" height="19" rx="3"/>
+      <rect class="accent" x="4" y="4" width="3" height="19" rx="1.5"/>
+      <g transform="translate(13 13.5)" class="accent" opacity="1">
+        <use href="#file" y="-5.5"/>
+        <rect x="15" y="-2.25" width="97" height="4.5" rx="2.25"/>
+      </g>
+      <g transform="translate(13 36.0)" class="sub" opacity="0.67">
+        <use href="#file" y="-5.5"/>
+        <rect x="15" y="-2.25" width="67" height="4.5" rx="2.25"/>
+      </g>
+      <g transform="translate(13 58.5)" class="sub" opacity="0.67">
+        <use href="#file" y="-5.5"/>
+        <rect x="15" y="-2.25" width="84" height="4.5" rx="2.25"/>
+      </g>
+    </g>
+    <g transform="translate(0 144)">
+      <rect class="paper" width="180" height="72"/>
+      <path fill="none" stroke="var(--sub)" stroke-opacity=".45" stroke-width="1.1" d="M6 24.5H174M6 47.5H174"/>
+      <rect class="focus" x="4" y="4" width="172" height="19" rx="3"/>
+      <rect class="accent" x="4" y="4" width="3" height="19" rx="1.5"/>
+      <g transform="translate(13 13.5)" class="accent" opacity="1">
+        <use href="#file" y="-5.5"/>
+        <rect x="15" y="-2.25" width="97" height="4.5" rx="2.25"/>
+      </g>
+      <g transform="translate(13 36.0)" class="sub" opacity="0.67">
+        <use href="#file" y="-5.5"/>
+        <rect x="15" y="-2.25" width="67" height="4.5" rx="2.25"/>
+      </g>
+      <g transform="translate(13 58.5)" class="sub" opacity="0.67">
+        <use href="#file" y="-5.5"/>
+        <rect x="15" y="-2.25" width="84" height="4.5" rx="2.25"/>
+      </g>
+    </g>
+    <g transform="translate(0 216)">
+      <rect class="paper" width="180" height="72"/>
+      <rect class="accent" x="4" y="4" width="172" height="19" rx="3"/>
+      <g transform="translate(13 13.5)" class="paper" opacity="1">
+        <use href="#file" y="-5.5"/>
+        <rect x="15" y="-2.25" width="97" height="4.5" rx="2.25"/>
+      </g>
+      <g transform="translate(13 36.0)" class="sub" opacity="0.67">
+        <use href="#file" y="-5.5"/>
+        <rect x="15" y="-2.25" width="67" height="4.5" rx="2.25"/>
+      </g>
+      <g transform="translate(13 58.5)" class="sub" opacity="0.67">
+        <use href="#file" y="-5.5"/>
+        <rect x="15" y="-2.25" width="84" height="4.5" rx="2.25"/>
+      </g>
+    </g>
+    <g transform="translate(0 288)">
+      <rect class="paper" width="180" height="72"/>
+      <g class="stripe"><rect x="4" y="26" width="172" height="20" rx="3"/></g>
+      <rect class="focus" x="4" y="4" width="172" height="19" rx="3"/>
+      <g transform="translate(13 13.5)" class="ink" opacity=".78">
+        <use href="#file" y="-5.5"/>
+        <rect x="15" y="-1.75" width="97" height="3.5" rx="2.25"/>
+      </g>
+      <g transform="translate(13 36.0)" class="sub" opacity="0.67">
+        <use href="#file" y="-5.5"/>
+        <rect x="15" y="-2.25" width="67" height="4.5" rx="2.25"/>
+      </g>
+      <g transform="translate(13 58.5)" class="sub" opacity="0.67">
+        <use href="#file" y="-5.5"/>
+        <rect x="15" y="-2.25" width="84" height="4.5" rx="2.25"/>
+      </g>
+    </g>
+  </g>
+</svg>

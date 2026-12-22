@@ -1,0 +1,50 @@
+/* Scope color variables to chrome around the content. Do not change the
+   editable document, PDF canvas, text/annotation layers or thumbnail pages. */
+@media not (forced-colors: active) {
+  :root:is([data-zt-window="reader"], [data-zt-window="note"]) .toolbar,
+  :root[data-zt-window="reader"] #sidebarContainer {
+    --material-toolbar: var(--zt-toolbar) !important;
+    --material-background: var(--zt-bg) !important;
+    --material-sidepane: var(--zt-rail) !important;
+    --material-border: 1px solid var(--zt-line) !important;
+    --fill-primary: var(--zt-ink) !important;
+    --fill-secondary: var(--zt-sub) !important;
+    --fill-quinary: var(--zt-line) !important;
+    --fill-quarternary: var(--zt-focus) !important;
+    --accent-blue: var(--zt-accent) !important;
+    --accent-blue50: color-mix(in srgb, var(--zt-accent) 45%, transparent) !important;
+    border-color: var(--zt-line) !important;
+    color: var(--zt-ink) !important;
+  }
+
+  :root:is([data-zt-window="reader"], [data-zt-window="note"]) .toolbar {
+    background-color: var(--zt-toolbar) !important;
+  }
+  :root[data-zt-window="reader"] {
+    & :is(#sidebarContainer, #sidebarContent) { background-color: var(--zt-rail) !important; }
+    & .sidebar-toolbar { background-color: var(--zt-rail) !important; }
+    & .outline-view .item .title { color: var(--zt-ink) !important; }
+    & .outline-view .item.active .title {
+      color: var(--zt-strong) !important;
+      background-color: var(--zt-focus) !important;
+    }
+  }
+
+  /* Only the empty area behind the paper. */
+  :root[data-zt-window="pdf"] #viewerContainer {
+    background-color: color-mix(in srgb, var(--zt-rail) 78%, var(--zt-bar)) !important;
+  }
+
+  :root[data-zt-window="outline"] {
+    &, & :is(body, #treeview, .dx-treeview, .dx-treeview-node-container) {
+      background-color: var(--zt-rail) !important;
+      color: var(--zt-ink) !important;
+    }
+    & .dx-treeview-item { color: var(--zt-ink) !important; }
+    & .dx-treeview-item.dx-state-hover { background-color: var(--zt-bar) !important; }
+    & .dx-state-selected > .dx-treeview-item {
+      background-color: var(--zt-focus) !important;
+      color: var(--zt-strong) !important;
+    }
+  }
+}

@@ -1,0 +1,164 @@
+/* Scoped to the library window. Zotero retains control in forced-colors mode. */
+@media not (forced-colors: active) {
+  :root[data-zt-palette] {
+    color-scheme: var(--zt-mode) !important;
+    --color-tabbar: var(--zt-bar) !important;
+    --material-tabbar: var(--zt-bar) !important;
+    --color-sidepane: var(--zt-rail) !important;
+    --material-sidepane: var(--zt-rail) !important;
+    --color-background: var(--zt-bg) !important;
+    --material-background: var(--zt-bg) !important;
+    --color-toolbar: var(--zt-toolbar) !important;
+    --material-toolbar: var(--zt-toolbar) !important;
+    --color-panedivider: var(--zt-line) !important;
+    --material-panedivider: 1px solid var(--zt-line) !important;
+    --material-stripe: var(--zt-stripe) !important;
+    --color-stripe-on-background: var(--zt-stripe) !important;
+    --color-accent: var(--zt-accent) !important;
+    --color-accent-text: var(--zt-bg) !important;
+    --accent-blue: var(--zt-accent) !important;
+    --fill-primary: var(--zt-ink) !important;
+    --fill-secondary: var(--zt-sub) !important;
+    --material-border: 1px solid var(--zt-line) !important;
+    --material-button: var(--zt-tile) !important;
+    --material-background70: var(--zt-tile) !important;
+    --material-control: var(--zt-tile) !important;
+    --color-control: var(--zt-tile) !important;
+    color: var(--zt-ink) !important;
+
+    & :is(#titlebar, #zotero-title-bar, #tab-bar-container, #zotero-tabs-toolbar) {
+      background-color: var(--zt-bar) !important;
+      border-color: transparent !important;
+    }
+    & :is(#toolbar-menubar > menu, #zotero-tb-search-textbox input, .zotero-toolbar,
+      #zotero-view-item, #zotero-view-item .meta-data .input, #zotero-tag-selector-container,
+      #zotero-items-tree, #collection-tree, #zotero-item-pane-content, #zotero-collections-pane) {
+      color: var(--zt-ink) !important;
+    }
+    & #tab-bar-container .tab.selected {
+      background: var(--zt-tile) !important;
+      color: var(--zt-strong) !important;
+      border-radius: 7px !important;
+      box-shadow: inset 0 -2px var(--zt-accent), 0 1px 4px #17294320 !important;
+    }
+    & :is(#zotero-toolbar-item-tree, #zotero-collections-toolbar, #zotero-item-pane-header,
+      #zotero-view-item-sidenav, #zotero-items-tree .virtualized-table-header) {
+      background-color: var(--zt-toolbar) !important;
+      border-color: var(--zt-line) !important;
+    }
+    /* Use the same colors on header cells and their extended edge hit areas. */
+    & #zotero-items-tree .virtualized-table-header {
+      --material-mix-quinary: color-mix(in srgb, var(--zt-focus) 68%, var(--zt-toolbar)) !important;
+      --material-mix-quarternary: var(--zt-focus) !important;
+      --fill-quarternary: var(--zt-line) !important;
+    }
+    & :is(#zotero-collections-pane, #zotero-tag-selector-container, #zotero-item-pane-content,
+      .zotero-view-item-main) {
+      background-color: var(--zt-rail) !important;
+    }
+    & :is(#zotero-items-tree, #collection-tree) .row:not(.selected):not(.highlighted) {
+      color: var(--zt-ink) !important;
+    }
+    & :is(#zotero-items-tree .virtualized-table-header, #zotero-item-pane-header .input,
+      #zotero-view-item .head .title-box .title) {
+      color: var(--zt-strong) !important;
+    }
+    & #collection-tree .row.selected {
+      background-color: var(--zt-focus) !important;
+      color: var(--zt-strong) !important;
+      border-radius: 7px !important;
+      box-shadow: inset 3px 0 var(--zt-accent) !important;
+    }
+    & :is(#collection-tree, #tab-bar-container) .icon-collection {
+      background: var(--zt-accent) !important;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 5V3q0-1 1-1h4l1.8 2H14q1 0 1 1v8q0 1-1 1H2q-1 0-1-1ZM1 6h14' fill='none' stroke='black' stroke-width='1.25' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px 16px no-repeat !important;
+      &::before { display: none !important; }
+    }
+    /* Keep section geometry and Zotero's expansion transitions intact. */
+    & #zotero-view-item collapsible-section > .head {
+      color: var(--zt-strong) !important;
+      background-color: transparent !important;
+    }
+    & #zotero-view-item collapsible-section > .head:hover {
+      background-color: color-mix(in srgb, var(--zt-focus) 40%, transparent) !important;
+    }
+    & #bn-outline-container { background-color: var(--zt-rail) !important; }
+    & #BetterNotes-left-toolbar {
+      background-color: var(--zt-toolbar) !important;
+      color: var(--zt-sub) !important;
+      border-color: var(--zt-line) !important;
+    }
+    & #zotero-view-item .meta-row:hover { background: var(--zt-stripe) !important; }
+    & #zotero-view-item-sidenav .btn.selected { background: var(--zt-focus) !important; }
+    & :is(#zotero-tag-selector-container input, #zotero-tb-search-textbox) {
+      border-radius: 7px !important;
+      background: var(--zt-bg) !important;
+      color: var(--zt-ink) !important;
+      border-color: var(--zt-line) !important;
+    }
+    & #zotero-tb-search-textbox input::placeholder { color: var(--zt-sub) !important; }
+  }
+
+  /* Zotero selects white file glyphs by OS preference, even on a light palette. */
+  @media (prefers-color-scheme: dark) {
+    :root[data-zt-palette]:not([data-zt-palette="dark"]) #zotero-items-tree .row .item-icon {
+      filter: brightness(.52) !important;
+    }
+    :root[data-zt-list="solid"]:not([data-zt-palette="dark"]) #zotero-items-tree .row.selected .item-icon {
+      filter: none !important;
+    }
+  }
+
+  /* The native list retains its geometry. Match the host light/dark selection
+     colors to the palette even if Zotero itself is in the opposite mode. */
+  :root[data-zt-palette]:not([data-zt-list]) #zotero-items-tree {
+    & .row.selected {
+      background-color: var(--zt-focus) !important;
+      color: var(--zt-strong) !important;
+    }
+    & .row.odd:not(.selected):not(.highlighted) { background-color: var(--zt-stripe) !important; }
+    & .row.even:not(.selected):not(.highlighted) { background-color: var(--zt-bg) !important; }
+  }
+
+  /* List-only mode uses Zotero's own light or dark system colors. */
+  :root[data-zt-list]:not([data-zt-palette]) {
+    --zt-bg: var(--color-background);
+    --zt-line: color-mix(in srgb, var(--fill-primary) 22%, transparent);
+    --zt-accent: var(--color-accent);
+    --zt-focus: color-mix(in srgb, var(--zt-accent) 22%, var(--zt-bg));
+    --zt-strong: var(--fill-primary);
+    --zt-stripe: color-mix(in srgb, var(--zt-accent) 6%, var(--zt-bg));
+  }
+  :root[data-zt-list] #zotero-items-tree .row:not(.selected):not(.highlighted) {
+    background-color: var(--zt-bg) !important;
+  }
+  :root[data-zt-list="stripe"] #zotero-items-tree .row.odd:not(.selected):not(.highlighted) {
+    background-color: var(--zt-stripe) !important;
+  }
+  :root[data-zt-list="lines"] #zotero-items-tree .row:not(.selected):not(.highlighted) {
+    border-radius: 0 !important;
+    box-shadow: inset 0 -1px color-mix(in srgb, var(--zt-line) 62%, transparent) !important;
+  }
+  :root[data-zt-list] #zotero-items-tree .row.selected {
+    color: var(--zt-strong) !important;
+    background-color: var(--zt-focus) !important;
+    box-shadow: inset 3px 0 var(--zt-accent) !important;
+    border-radius: 7px !important;
+  }
+  :root[data-zt-list="lines"] #zotero-items-tree .row.selected {
+    border-radius: 3px !important;
+  }
+  :root[data-zt-list="solid"] #zotero-items-tree .row.selected {
+    color: var(--color-accent-text) !important;
+    background-color: var(--zt-accent) !important;
+    box-shadow: none !important;
+  }
+  :root:is([data-zt-palette], [data-zt-list]) #zotero-items-tree .row.selected .cell-text,
+  :root[data-zt-palette] #collection-tree .row.selected .cell-text {
+    color: inherit !important;
+  }
+  :root[data-zt-list] #zotero-items-tree .row.selected .cell-text,
+  :root[data-zt-palette] #collection-tree .row.selected .cell-text {
+    font-weight: 600 !important;
+  }
+}

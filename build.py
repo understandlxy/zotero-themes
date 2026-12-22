@@ -2,9 +2,14 @@
 from hashlib import sha256
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
+import argparse
 import json
 import re
 import xml.etree.ElementTree as ET
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--local", action="store_true", help="Build a test package without updating the release feed")
+args = parser.parse_args()
 
 root = Path(__file__).resolve().parent
 addon = root / "addon"
@@ -14,10 +19,12 @@ target = manifest["applications"]["zotero"]
 assert re.fullmatch(r"\d+\.\d+\.\d+", version)
 
 files = {name: addon / name for name in (
-    "bootstrap.js", "manifest.json", "prefs.js", "preferences.xhtml", "theme.svg",
+    "bootstrap.js", "manifest.json", "prefs.js", "preferences.xhtml", "theme.svg", "previews.svg",
     "locale/en-US/zotero-themes.ftl", "locale/zh-CN/zotero-themes.ftl",
-    "styles/main.css", "styles/manager.css", "styles/prefs.css",
+    "styles/reading.css", "styles/palette.css", "styles/windows.css",
+    "styles/appearance.css", "styles/main.css", "styles/manager.css", "styles/prefs.css",
 )}
+ET.parse(addon / "previews.svg")
 files["LICENSE"] = root / "LICENSE"
 for icon in (addon / "icons").glob("*.svg"):
     files["icons/" + icon.name] = icon
@@ -47,5 +54,6 @@ update = {
     "applications": {"zotero": {k: v for k, v in target.items() if k.startswith("strict_")}},
 }
 feed = {"addons": {target["id"]: {"updates": [update]}}}
-(root / "updates.json").write_bytes((json.dumps(feed, indent=2) + "\n").encode())
+if not args.local:
+    (root / "updates.json").write_bytes((json.dumps(feed, indent=2) + "\n").encode())
 print(out.name, digest)

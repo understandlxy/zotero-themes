@@ -1,0 +1,92 @@
+/* Apply only to supported chrome documents. Keep native high contrast and
+   the add-ons’ own status colors, icons, tag colors and disabled controls. */
+@media not (forced-colors: active) {
+  :root[data-zt-window] {
+    --fill-primary: var(--zt-ink) !important;
+    --fill-secondary: var(--zt-sub) !important;
+    --color-sidepane: var(--zt-rail) !important;
+    --color-border: var(--zt-line) !important;
+    --color-background: var(--zt-bg) !important;
+    --material-sidepane: var(--zt-rail) !important;
+    --material-background: var(--zt-bg) !important;
+    --material-control: var(--zt-tile) !important;
+    --color-accent: var(--zt-accent) !important;
+    --accent-blue: var(--zt-accent) !important;
+    --color-accent-text: var(--zt-bg) !important;
+    --material-stripe: var(--zt-stripe) !important;
+    color: var(--zt-ink) !important;
+    background-color: var(--zt-rail) !important;
+
+    & body {
+      color: var(--zt-ink) !important;
+      background-color: var(--zt-rail) !important;
+    }
+  }
+
+  :root[data-zt-window="prefs"] {
+    & :is(#prefs-outer-container, #prefs-navigation) {
+      background-color: var(--zt-rail) !important;
+      color: var(--zt-ink) !important;
+    }
+    & :is(#prefs-inner-container, #prefs-content, #prefs-search-container) {
+      background-color: var(--zt-toolbar) !important;
+      color: var(--zt-ink) !important;
+    }
+    & #prefs-navigation richlistitem[selected="true"] {
+      background-color: var(--zt-focus) !important;
+      color: var(--zt-strong) !important;
+      box-shadow: inset 3px 0 var(--zt-accent) !important;
+    }
+    & #prefs-navigation richlistitem:not([selected="true"]):hover {
+      background-color: var(--zt-bar) !important;
+    }
+    & :is(#prefs-search, #zt-theme details) {
+      background-color: var(--zt-bg) !important;
+      color: var(--zt-ink) !important;
+      border-color: var(--zt-line) !important;
+    }
+    & #zt-theme { --zt-border: var(--zt-line) !important; }
+    & #zt-theme summary {
+      background-color: var(--zt-rail) !important;
+      color: var(--zt-strong) !important;
+    }
+    & #zt-theme summary:hover { background-color: var(--zt-bar) !important; }
+    & #zt-theme footer label { color: var(--zt-strong) !important; }
+  }
+
+  :root[data-zt-window="market"] {
+    & .virtualized-table-header {
+      background-color: var(--zt-bar) !important;
+      color: var(--zt-strong) !important;
+      border-color: var(--zt-line) !important;
+      --material-mix-quinary: var(--zt-focus) !important;
+    }
+    & :is(.viewport-container, .virtualized-table, .virtualized-table-body, #table-container) {
+      background-color: var(--zt-toolbar) !important;
+    }
+    & .virtualized-table-body .row:not(.is-recommended, .selected, [selected], [aria-selected="true"]) {
+      background-color: var(--zt-bg) !important;
+      &.odd { background-color: var(--zt-stripe) !important; }
+      &:hover { background-color: var(--zt-rail) !important; }
+    }
+    & .virtualized-table-body .row:is(.selected, [selected="true"], [aria-selected="true"]) {
+      background-color: var(--zt-focus) !important;
+      color: var(--zt-strong) !important;
+    }
+    & .footer-container {
+      background-color: var(--zt-rail) !important;
+      box-shadow: inset 0 1px var(--zt-line) !important;
+    }
+  }
+
+  :root[data-zt-window="popup"] {
+    & h1 { color: var(--zt-strong) !important; }
+    & input { accent-color: var(--zt-accent) !important; }
+    & button:enabled {
+      color: var(--zt-strong) !important;
+      background-color: var(--zt-tile) !important;
+      border-color: var(--zt-line) !important;
+      &:hover { background-color: var(--zt-focus) !important; }
+    }
+  }
+}

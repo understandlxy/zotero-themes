@@ -1,81 +1,290 @@
-const ENABLED = "extensions.zoterothemes.enabled";
+const BRANCH = "extensions.zoterothemes.";
+const NATIVE_SCHEME = "browser.theme.toolbar-theme";
+const PALETTES = ["blue", "mint", "cream", "iris", "rose", "dark"];
+const LIST_STYLES = ["stripe", "lines", "solid"];
+const READING_FRAMES = new Map([
+  ["resource://zotero/reader/reader.html", "reader"],
+  ["resource://zotero/reader/pdf/web/viewer.html", "pdf"],
+  ["resource://zotero/note-editor/editor.html", "note"],
+]);
 const STYLES = new Map([
+  ["chrome://betternotes/content/treeView.html", "outline"],
   ["chrome://zotero/content/zoteroPane.xhtml", "main"],
   ["chrome://zotero/content/preferences/preferences.xhtml", "prefs"],
   ["chrome://mozapps/content/extensions/aboutaddons.html", "manager"],
   ["about:addons", "manager"],
+  ["chrome://zoteroaddons/content/addons.xhtml", "market"],
+  ["chrome://quickpreferences/content/popup-settings.xhtml", "popup"],
 ]);
 
 let session;
 
 function createTheme() {
   const attached = new Map();
-  let enabled = false;
+  let active = false;
+  let icons, palette, list;
+
+  function choice(key, options, fallback = "native") {
+    const value = Services.prefs.getStringPref(BRANCH + key, fallback);
+    return options.includes(value) ? value : null;
+  }
+
+  // Keep the currently visible palette on upgrade, without changing Zotero's
+  // own scheme or overwriting the two legacy light/dark preferences.
+  function migrate() {
+    const prefs = Services.prefs;
+    // Split the old list setting independently of the theme migration.
+    if (!prefs.getBoolPref(BRANCH + "migratedList", false) && prefs.prefHasUserValue(BRANCH + "listStyle")) {
+      const previousList = choice("listStyle", LIST_STYLES);
+      if (previousList) {
+        prefs.setStringPref(BRANCH + "pluginList", previousList);
+        prefs.setStringPref(BRANCH + "listFamily", "plugin");
+      }
+      prefs.setBoolPref(BRANCH + "migratedList", true);
+    }
+    if (prefs.getBoolPref(BRANCH + "migratedFamily", false)) return;
+    if (!prefs.prefHasUserValue(BRANCH + "palette") && !prefs.prefHasUserValue(BRANCH + "mode")) return;
+    let previous = choice("palette", PALETTES);
+    if (prefs.getStringPref(BRANCH + "mode", "fixed") === "follow") {
+      const win = Zotero.getMainWindow();
+      const dark = win ? win.matchMedia("(prefers-color-scheme: dark)").matches
+        : prefs.getIntPref(NATIVE_SCHEME, 2) === 0;
+      previous = dark ? choice("darkPalette", PALETTES, "dark") : choice("lightPalette", PALETTES, "blue");
+    }
+    if (previous) prefs.setStringPref(BRANCH + "commonPalette", previous);
+    prefs.setStringPref(BRANCH + "family", previous ? "common" : "zotero");
+    prefs.setBoolPref(BRANCH + "migratedFamily", true);
+  }
+
+  function useZotero(dark) {
+    if (!active) return;
+    // Only explicit selection of a native card writes the host setting.
+    const value = dark ? 0 : 1;
+    if (Services.prefs.getIntPref(NATIVE_SCHEME, 2) !== value) {
+      Services.prefs.setIntPref(NATIVE_SCHEME, value);
+    }
+    if (palette) Services.prefs.setStringPref(BRANCH + "family", "zotero");
+  }
+
+  function updatePreview(doc, record) {
+    const native = record.scheme.matches ? "dark" : "light";
+    setAttribute(doc.documentElement, "data-zt-preview", palette || "original-" + native);
+    for (const side of ["light", "dark"]) {
+      const card = doc.getElementById("zt-" + side);
+      if (card) setAttribute(card, "aria-pressed", String(side === native));
+    }
+  }
+
+  function bindPreferences(doc, record) {
+    const live = () => active && attached.get(doc) === record &&
+      !record.win.closed && record.win.document === doc;
+    record.scheme = record.win.matchMedia("(prefers-color-scheme: dark)");
+    record.onScheme = () => { if (live()) updatePreview(doc, record); };
+    record.onLoad = event => {
+      if (event.target.id === "zt-theme") record.onScheme();
+    };
+    record.onCard = event => {
+      const card = event.target.closest?.("#zt-original button[data-mode]");
+      if (card && event.button === 0 && live()) useZotero(card.dataset.mode === "dark");
+    };
+    record.scheme.addEventListener("change", record.onScheme);
+    doc.addEventListener("load", record.onLoad, true);
+    doc.addEventListener("click", record.onCard);
+  }
+
+  function setAttribute(root, name, value) {
+    if (root.getAttribute(name) === value) return;
+    if (value) root.setAttribute(name, value);
+    else root.removeAttribute(name);
+  }
+
+  function sheet(record, name, wanted) {
+    const { win, sheets } = record;
+    if (sheets.has(name) === wanted) return;
+    const url = "chrome://zotero-themes/content/styles/" + name + ".css";
+    const utils = win.windowUtils;
+    try {
+      if (wanted) {
+        utils.loadSheetUsingURIString(url, utils.USER_SHEET);
+        sheets.add(name);
+      } else {
+        utils.removeSheetUsingURIString(url, utils.USER_SHEET);
+        sheets.delete(name);
+      }
+    } catch (error) {
+      Zotero.logError(error);
+    }
+  }
+
+  function update(doc, record) {
+    const { win, style } = record;
+    if (win.closed || win.document !== doc || !doc.documentElement) {
+      remove(doc);
+      return;
+    }
+    if (style === "main" || style === "prefs" || style === "manager") {
+      sheet(record, style, icons);
+    }
+    if (style === "manager") return;
+    const root = doc.documentElement;
+    setAttribute(root, "data-zt-palette", palette);
+    sheet(record, "palette", Boolean(palette));
+    if (style === "main") {
+      setAttribute(root, "data-zt-list", list);
+      sheet(record, "appearance", Boolean(palette || list));
+    } else if (style === "outline" || READING_FRAMES.has(doc.documentURI)) {
+      setAttribute(root, "data-zt-window", palette ? style : null);
+      sheet(record, "reading", Boolean(palette));
+    } else {
+      setAttribute(root, "data-zt-window", palette ? style : null);
+      sheet(record, "windows", Boolean(palette));
+      if (style === "prefs") updatePreview(doc, record);
+    }
+  }
 
   function remove(doc) {
     const record = attached.get(doc);
     if (!record) return;
     attached.delete(doc);
-    const { win, url, unload } = record;
+    const { win, unload, sheets, style } = record;
+    if (style === "prefs") {
+      record.scheme.removeEventListener("change", record.onScheme);
+      doc.removeEventListener("load", record.onLoad, true);
+      doc.removeEventListener("click", record.onCard);
+    }
     win.removeEventListener("unload", unload);
     if (win.closed || win.document !== doc) return;
-    try {
-      win.windowUtils.removeSheetUsingURIString(url, win.windowUtils.USER_SHEET);
-    } catch (error) {
-      Zotero.logError(error);
+    if (style === "prefs") doc.documentElement?.removeAttribute("data-zt-preview");
+    if (style !== "manager") {
+      doc.documentElement?.removeAttribute("data-zt-palette");
+      doc.documentElement?.removeAttribute(style === "main" ? "data-zt-list" : "data-zt-window");
     }
+    for (const name of sheets) sheet(record, name, false);
   }
 
   function apply(doc) {
-    if (!enabled || !doc || attached.has(doc)) return;
-    const style = STYLES.get(doc.documentURI);
-    if (!style || !doc.nodePrincipal.isSystemPrincipal) return;
+    if (!active || !doc || attached.has(doc)) return;
+    // Zotero uses a restricted resource principal for its own editor/reader.
+    // Match only exact packaged documents. Never style arbitrary reader content.
+    const frame = READING_FRAMES.get(doc.documentURI);
+    const style = frame || STYLES.get(doc.documentURI);
+    if (!style) return;
+    if (frame) {
+      if (doc.nodePrincipal.originNoSuffix !== "resource://zotero") return;
+    } else if (!doc.nodePrincipal.isSystemPrincipal) return;
     const win = doc.defaultView;
     if (!win || win.closed || win.document !== doc) return;
-    const url = "chrome://zotero-themes/content/styles/" + style + ".css";
     const unload = () => remove(doc);
-    try {
-      // A user sheet can override inline icons without touching menu commands.
-      win.windowUtils.loadSheetUsingURIString(url, win.windowUtils.USER_SHEET);
-      attached.set(doc, { win, url, unload });
-      win.addEventListener("unload", unload, { once: true });
-    } catch (error) {
-      Zotero.logError(error);
-    }
+    const record = { win, style, unload, sheets: new Set() };
+    attached.set(doc, record);
+    win.addEventListener("unload", unload, { once: true });
+    if (style === "prefs") bindPreferences(doc, record);
+    update(doc, record);
   }
 
-  const documents = { observe: apply };
-
-  function setEnabled(value) {
-    if (enabled === value) return;
-    enabled = value;
-    if (!enabled) {
-      Services.obs.removeObserver(documents, "document-element-inserted");
-      for (const doc of attached.keys()) remove(doc);
-      return;
-    }
-    Services.obs.addObserver(documents, "document-element-inserted");
-    for (const win of Services.wm.getEnumerator(null)) {
-      const doc = win.document;
-      apply(doc);
-      // Zotero displays the add-on manager in an embedded browser.
-      if (doc.documentURI === "chrome://zotero/content/standalone/basicViewer.xhtml") {
-        apply(doc.querySelector("browser")?.contentDocument);
+  // Also cover existing tabs on enable/upgrade, including the nested PDF viewer.
+  function applyExisting(doc) {
+    if (!doc) return;
+    apply(doc);
+    if (!doc.nodePrincipal.isSystemPrincipal && !READING_FRAMES.has(doc.documentURI)) return;
+    for (const frame of doc.querySelectorAll("browser, iframe")) {
+      const child = frame.contentDocument;
+      if (child && (READING_FRAMES.has(child.documentURI) || STYLES.has(child.documentURI))) {
+        applyExisting(child);
       }
     }
   }
 
-  const settings = {
-    observe() { setEnabled(Services.prefs.getBoolPref(ENABLED, true)); },
+  const documents = { observe: apply };
+  // A temporary override belongs to Themes only until the next native
+  // command. Keep the original value across palette changes and restarts.
+  const backupKey = BRANCH + "schemeOverride";
+  const prefs = Services.prefs;
+  let writingScheme = false;
+  function hostScheme() {
+    return prefs.getIntPref(NATIVE_SCHEME, 2);
+  }
+
+  function forgetScheme() {
+    if (prefs.prefHasUserValue(backupKey)) prefs.clearUserPref(backupKey);
+  }
+
+  function writeScheme(value) {
+    writingScheme = true;
+    try {
+      if (value === "default") prefs.clearUserPref(NATIVE_SCHEME);
+      else prefs.setIntPref(NATIVE_SCHEME, Number(value));
+    } finally {
+      writingScheme = false;
+    }
+  }
+
+  function syncScheme(selected) {
+    const saved = /^(default|[012]):([01])$/.exec(prefs.getStringPref(backupKey, ""));
+    const current = hostScheme();
+    if (saved && Number(saved[2]) !== current) {
+      // A different setting won while Themes was not running.
+      forgetScheme();
+      if (selected) prefs.setStringPref(BRANCH + "family", "zotero");
+      return;
+    }
+    if (prefs.prefIsLocked(NATIVE_SCHEME)) return;
+    if (!selected) {
+      if (saved) {
+        writeScheme(saved[1]);
+        forgetScheme();
+      }
+      return;
+    }
+    const target = selected === "dark" ? 0 : 1;
+    if (current === target || ![0, 1, 2].includes(current)) return;
+    const original = saved ? saved[1] : prefs.prefHasUserValue(NATIVE_SCHEME) ? current : "default";
+    prefs.setStringPref(backupKey, original + ":" + target);
+    writeScheme(target);
+  }
+
+  // Observe Zotero, without intercepting or replacing any add-on button.
+  const nativeScheme = {
+    observe(subject, topic, key) {
+      if (!active || writingScheme || key !== NATIVE_SCHEME || !palette) return;
+      forgetScheme();
+      prefs.setStringPref(BRANCH + "family", "zotero");
+    },
   };
+
+  const settings = {
+    observe(subject, topic, key) {
+      if (!active || key === backupKey) return;
+      const previousPalette = palette;
+      icons = Services.prefs.getBoolPref(BRANCH + "enabled", true);
+      palette = Services.prefs.getStringPref(BRANCH + "family", "zotero") === "common"
+        ? choice("commonPalette", PALETTES, "blue") : null;
+      list = Services.prefs.getStringPref(BRANCH + "listFamily", "zotero") === "plugin"
+        ? choice("pluginList", LIST_STYLES, "stripe") : null;
+      if (previousPalette !== palette) syncScheme(palette);
+      for (const [doc, record] of attached) update(doc, record);
+    },
+  };
+
   return {
     start() {
-      Services.prefs.addObserver(ENABLED, settings);
+      migrate();
+      active = true;
+      prefs.addObserver(NATIVE_SCHEME, nativeScheme);
+      prefs.addObserver(BRANCH, settings);
       settings.observe();
+      Services.obs.addObserver(documents, "document-element-inserted");
+      for (const win of Services.wm.getEnumerator(null)) {
+        applyExisting(win.document);
+      }
     },
     stop() {
-      Services.prefs.removeObserver(ENABLED, settings);
-      setEnabled(false);
+      active = false;
+      prefs.removeObserver(NATIVE_SCHEME, nativeScheme);
+      prefs.removeObserver(BRANCH, settings);
+      Services.obs.removeObserver(documents, "document-element-inserted");
+      for (const doc of attached.keys()) remove(doc);
+      syncScheme(null);
     },
   };
 }

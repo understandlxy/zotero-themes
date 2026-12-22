@@ -2,39 +2,249 @@
   <html:link rel="localization" href="zotero-themes.ftl"/>
 </linkset>
 <html:style>
-  #zt-theme { padding: 8px 4px; line-height: 1.5; }
-  #zt-theme label { display: flex; gap: 6px; align-items: center; font-weight: 600; }
-  #zt-theme p { opacity: .8; margin: 6px 0 20px; }
-  #zt-icons { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; }
-  #zt-icons div { display: flex; align-items: center; gap: 10px; padding: 8px;
-    background: color-mix(in srgb, currentColor 5%, transparent); border-radius: 10px; }
+  #zt-theme { container-type: inline-size; line-height: 1.5; padding: 0 1px 10px;
+    --zt-border: color-mix(in srgb, currentColor 18%, transparent); }
+  #zt-theme details { margin: 0 0 10px; border: 1px solid var(--zt-border); border-radius: 8px; }
+  #zt-theme summary { display: flex; align-items: center; gap: 10px; min-height: 40px;
+    padding: 0 15px; list-style: none; cursor: pointer; border-radius: 7px;
+    background: color-mix(in srgb, currentColor 2%, transparent); }
+  #zt-theme summary:hover { background: color-mix(in srgb, currentColor 6%, transparent); }
+  #zt-theme summary:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 1px; }
+  #zt-theme summary svg { flex: none; opacity: .72; }
+  #zt-theme summary strong { font-weight: 600; white-space: nowrap; }
+  #zt-theme summary::after { content: ""; flex: none; width: 5px; height: 5px;
+    border: solid currentColor; border-width: 1px 1px 0 0; opacity: .55; transform: rotate(45deg); }
+  #zt-theme details[open] > summary::after { transform: rotate(135deg); }
+  #zt-theme details[open] > summary { border-radius: 7px 7px 0 0; }
+  #zt-theme .zt-body { border-top: 1px solid var(--zt-border); padding: 14px; }
+  #zt-theme .zt-status { margin-inline-start: auto; font-size: .93em; opacity: .76;
+    text-align: end; overflow-wrap: anywhere; }
+  #zt-theme .zt-status span { display: none; }
+  /* Summaries follow Zotero's own bound controls, including external preference changes. */
+  :root[data-zt-preview="blue"] #zt-appearance .zt-blue,
+  :root[data-zt-preview="mint"] #zt-appearance .zt-mint,
+  :root[data-zt-preview="cream"] #zt-appearance .zt-cream,
+  :root[data-zt-preview="iris"] #zt-appearance .zt-iris,
+  :root[data-zt-preview="rose"] #zt-appearance .zt-rose,
+  :root[data-zt-preview="dark"] #zt-appearance .zt-dark,
+  #zt-appearance:has(#zt-list-mode radio[value="plugin"][selected="true"]):has(#zt-list radio[value="stripe"][selected="true"]) .zt-stripe,
+  #zt-appearance:has(#zt-list-mode radio[value="plugin"][selected="true"]):has(#zt-list radio[value="lines"][selected="true"]) .zt-lines,
+  #zt-appearance:has(#zt-list-mode radio[value="plugin"][selected="true"]):has(#zt-list radio[value="solid"][selected="true"]) .zt-solid,
+  :root[data-zt-preview="original-light"] #zt-appearance .zt-light-summary,
+  :root[data-zt-preview="original-dark"] #zt-appearance .zt-dark-summary,
+  #zt-appearance:has(#zt-list-mode radio[value="zotero"][selected="true"]) .zt-native,
+  :root[data-zt-preview] #zt-appearance:has(#zt-list-mode radio[selected="true"]) .zt-separator,
+  #zt-addons:has(#zt-enabled:checked) .zt-on,
+  #zt-addons:not(:has(#zt-enabled:checked)) .zt-off { display: inline; }
+  #zt-theme footer { padding: 5px 4px 0; }
+  #zt-theme footer p { margin: 3px 0 6px; }
+  #zt-theme footer label { margin: 0 14px 0 0; cursor: pointer; }
+  #zt-theme h3 { margin: 0 0 8px; font-size: 1em; }
+  #zt-theme label[for="zt-enabled"] { display: flex; gap: 6px; align-items: center; font-weight: 600; }
+  #zt-theme p { opacity: .8; margin: 6px 0 16px; }
+  #zt-appearance .zt-body { padding: 10px 14px 14px; }
+  #zt-appearance .zt-grid { display: grid; position: relative; gap: 9px;
+    grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
+  #zt-appearance .zt-switch { display: flex; flex-flow: row wrap; gap: 8px 22px; margin: 0 0 12px;
+    padding: 0 0 9px; border-bottom: 1px solid var(--zt-border); }
+  #zt-appearance .zt-switch radio { min-height: 27px; padding: 0; }
+  #zt-appearance #zt-palette, #zt-appearance #zt-original {
+    --preview-h: clamp(62px, 12cqi, 86px); margin-bottom: 12px; }
+  #zt-appearance #zt-original { display: none; }
+  #zt-appearance:has(#zt-list-mode radio[value="zotero"][selected="true"]) #zt-plugin-list,
+  #zt-appearance:has(#zt-list-mode radio[value="plugin"][selected="true"]) #zt-system-list { display: none; }
+  #zt-appearance:has(#zt-mode radio[value="zotero"][selected="true"]) #zt-common { display: none; }
+  #zt-appearance:has(#zt-mode radio[value="zotero"][selected="true"]) #zt-original { display: grid; }
+  #zt-original button {
+    height: auto; max-height: none; min-height: calc(var(--preview-h) + 30px);
+    box-sizing: border-box; appearance: none; display: flex; flex-direction: column; cursor: pointer;
+    padding: 0; margin: 0; min-width: 0; font: inherit; color: inherit; background: transparent;
+    border: 1px solid var(--zt-border); border-radius: 7px; overflow: hidden;
+  }
+  #zt-original button::before { content: ""; flex: none; width: 100%; height: var(--preview-h);
+    background: var(--art) center top / 100% 500% no-repeat;
+    box-shadow: inset 0 -1px color-mix(in srgb, currentColor 9%, transparent); }
+  #zt-original button:hover { border-color: var(--accent-blue); }
+  #zt-original button:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+  #zt-original button[aria-pressed="true"] { border-color: var(--accent-blue);
+    box-shadow: 0 0 0 1px var(--accent-blue); background: color-mix(in srgb, var(--accent-blue) 10%, transparent); }
+  #zt-original .zt-caption { display: flex; width: 100%; justify-content: center; min-height: 28px; font-size: .94em;
+    position: relative; gap: 7px; align-items: center; }
+  #zt-original button[aria-pressed="true"] .zt-caption::after { content: "";
+    position: absolute; inset-inline-end: 11px; width: 9px; height: 5px; transform: rotate(-45deg);
+    border: solid var(--accent-blue); border-width: 0 0 2px 2px; }
+  #zt-light, :root[data-zt-preview="original-light"] #zt-list {
+    --art: url("chrome://zotero-themes/content/previews.svg#original-light"); }
+  #zt-dark, :root[data-zt-preview="original-dark"] #zt-list {
+    --art: url("chrome://zotero-themes/content/previews.svg#original-dark"); }
+  #zt-appearance radio { margin: 0; cursor: pointer; border-radius: 7px; }
+  #zt-appearance .zt-grid radio { position: relative; min-width: 0; height: auto;
+    justify-content: center; align-items: center; padding: calc(var(--preview-h) + 4px) 2px 4px;
+    border: 1px solid var(--zt-border); background-color: color-mix(in srgb, currentColor 2%, transparent); }
+  #zt-appearance .zt-grid radio::after { position: absolute; pointer-events: none;
+    content: ""; inset: 0 0 auto 0; height: var(--preview-h); border-radius: 6px 6px 0 0;
+    background: var(--art) center var(--row, 0%) / 100% 500% no-repeat;
+    box-shadow: inset 0 -1px color-mix(in srgb, currentColor 9%, transparent); }
+  #zt-appearance .zt-grid radio .radio-label-box { justify-content: center; }
+  #zt-appearance .zt-grid radio .radio-label {
+    text-align: center; font-size: .94em; line-height: 20px; margin: 0; }
+  @media not (forced-colors: active) {
+    #zt-appearance .zt-grid radio .radio-check { display: none; }
+    #zt-appearance .zt-grid radio[selected="true"]::before {
+      content: ""; position: absolute; inset-inline-end: 11px; bottom: 12px; width: 9px; height: 5px;
+      transform: rotate(-45deg); border: solid var(--accent-blue); border-width: 0 0 2px 2px; }
+  }
+  #zt-appearance .zt-grid radio:hover { border-color: var(--accent-blue); }
+  #zt-appearance .zt-grid radio[selected="true"] {
+    box-shadow: 0 0 0 1px var(--accent-blue); border-color: var(--accent-blue);
+    background-color: color-mix(in srgb, var(--accent-blue) 10%, transparent); }
+  #zt-appearance radio:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+  #zt-list { --preview-h: clamp(52px, 10cqi, 72px); --art: url("chrome://zotero-themes/content/previews.svg"); }
+  #zt-list radio[value="stripe"] { --row: 25%; }
+  #zt-list radio[value="lines"] { --row: 50%; }
+  #zt-list radio[value="solid"] { --row: 75%; }
+  #zt-list radio[value="native"] { --row: 100%; }
+  @container (max-width: 440px) {
+    #zt-appearance .zt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  #zt-palette radio[value="blue"],
+  :root[data-zt-preview="blue"] #zt-list {
+    --art: url("chrome://zotero-themes/content/previews.svg#blue"); }
+  #zt-palette radio[value="mint"],
+  :root[data-zt-preview="mint"] #zt-list {
+    --art: url("chrome://zotero-themes/content/previews.svg#mint"); }
+  #zt-palette radio[value="cream"],
+  :root[data-zt-preview="cream"] #zt-list {
+    --art: url("chrome://zotero-themes/content/previews.svg#cream"); }
+  #zt-palette radio[value="iris"],
+  :root[data-zt-preview="iris"] #zt-list {
+    --art: url("chrome://zotero-themes/content/previews.svg#iris"); }
+  #zt-palette radio[value="rose"],
+  :root[data-zt-preview="rose"] #zt-list {
+    --art: url("chrome://zotero-themes/content/previews.svg#rose"); }
+  #zt-palette radio[value="dark"],
+  :root[data-zt-preview="dark"] #zt-list {
+    --art: url("chrome://zotero-themes/content/previews.svg#dark"); }
+  #zt-icons { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr));
+    grid-auto-rows: 1fr; gap: 8px; }
+  #zt-icons div { display: flex; align-items: center; gap: 8px; padding: 6px 8px; line-height: 1.3;
+    background: color-mix(in srgb, currentColor 5%, transparent); border-radius: 6px; }
 </html:style>
 <html:section id="zt-theme">
-  <html:label for="zt-enabled">
-    <html:input id="zt-enabled" type="checkbox" preference="extensions.zoterothemes.enabled"/>
-    <html:span data-l10n-id="zt-enable">Use cartoon icons</html:span>
-  </html:label>
-  <html:p data-l10n-id="zt-description">Only supported add-ons you have installed are affected.</html:p>
-  <html:h3 data-l10n-id="zt-gallery">Icon preview</html:h3>
-  <html:div id="zt-icons">
-    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoterotag.svg"/>Actions &amp; Tags</html:div>
-    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoterogpt.svg"/>Awesome GPT</html:div>
-    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/Knowledge4Zotero.svg"/>Better Notes</html:div>
-    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoterocopyanything.svg"/>Copy Everything</html:div>
-    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/delitemwithatt.svg"/>Del Item With Attachment</html:div>
-    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoterocitation.svg"/>Easier Citation</html:div>
-    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoteroreference.svg"/>Ethereal Reference</html:div>
-    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoterostyle.svg"/>Ethereal Style</html:div>
-    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/greenfrog.svg"/>Green Frog</html:div>
-    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/jasminum.svg"/>Jasminum</html:div>
-    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zotero-format-metadata.svg"/>Linter</html:div>
-    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/scipdf.svg"/>Sci-PDF</html:div>
-    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoteropdftranslate.svg"/>Translate for Zotero</html:div>
-    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoplicate.svg"/>Zoplicate</html:div>
-    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoteroattanger.svg"/>Attanger</html:div>
-    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoteroAddons.svg"/>Add-on Market</html:div>
-    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/pdf2zh.svg"/>Zotero PDF2zh</html:div>
-    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoterofigure.svg"/>PDF Figure</html:div>
-    <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/readin-yidu.svg"/>ReadIN 译读</html:div>
-  </html:div>
+  <html:details id="zt-appearance">
+    <html:summary>
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M12 22a10 10 0 1 1 10-10c0 3-2 4-4 4h-3c-2 0-2.5 1.6-1.6 3S14 22 12 22Z"/>
+        <g fill="currentColor" stroke="none"><circle cx="6.7" cy="12" r="1.55"/><circle cx="9" cy="7.5" r="1.55"/><circle cx="14" cy="7" r="1.55"/><circle cx="17.6" cy="10.6" r="1.55"/></g>
+      </svg>
+      <html:strong id="zt-appearance-heading" data-l10n-id="zt-appearance">Library appearance</html:strong>
+      <html:span class="zt-status">
+        <html:span class="zt-light-summary" data-l10n-id="zt-light-summary"/>
+        <html:span class="zt-dark-summary" data-l10n-id="zt-dark-summary"/>
+        <html:span class="zt-blue" data-l10n-id="zt-name-blue"/>
+        <html:span class="zt-mint" data-l10n-id="zt-name-mint"/>
+        <html:span class="zt-cream" data-l10n-id="zt-name-cream"/>
+        <html:span class="zt-iris" data-l10n-id="zt-name-iris"/>
+        <html:span class="zt-rose" data-l10n-id="zt-name-rose"/>
+        <html:span class="zt-dark" data-l10n-id="zt-name-dark"/>
+        <html:span class="zt-separator">&#160;·&#160;</html:span>
+        <html:span class="zt-native" data-l10n-id="zt-name-native"/>
+        <html:span class="zt-stripe" data-l10n-id="zt-name-stripe"/>
+        <html:span class="zt-lines" data-l10n-id="zt-name-lines"/>
+        <html:span class="zt-solid" data-l10n-id="zt-name-solid"/>
+      </html:span>
+    </html:summary>
+    <html:div class="zt-body">
+      <radiogroup id="zt-mode" class="zt-switch" orient="horizontal" aria-labelledby="zt-appearance-heading" preference="extensions.zoterothemes.family">
+        <radio id="zt-common-name" value="common" label="Plugin themes" data-l10n-id="zt-mode-common"/>
+        <radio value="zotero" label="System themes" data-l10n-id="zt-mode-zotero"/>
+      </radiogroup>
+      <html:div id="zt-common">
+        <radiogroup class="zt-grid" id="zt-palette" aria-labelledby="zt-common-name" preference="extensions.zoterothemes.commonPalette">
+          <radio value="blue" label="Ocean blue" data-l10n-id="zt-blue"/>
+          <radio value="mint" label="Mint" data-l10n-id="zt-mint"/>
+          <radio value="cream" label="Cream" data-l10n-id="zt-cream"/>
+          <radio value="iris" label="Misty violet" data-l10n-id="zt-iris"/>
+          <radio value="rose" label="Cherry pink" data-l10n-id="zt-rose"/>
+          <radio value="dark" label="Graphite blue" data-l10n-id="zt-dark"/>
+        </radiogroup>
+      </html:div>
+      <html:div id="zt-original" class="zt-grid">
+        <html:button type="button" id="zt-light" data-mode="light" aria-pressed="false">
+          <html:span class="zt-caption">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.3 4.3l2.1 2.1m11.2 11.2 2.1 2.1M4.3 19.7l2.1-2.1M17.6 6.4l2.1-2.1"/></svg>
+            <html:span data-l10n-id="zt-light-title">Light mode</html:span>
+          </html:span>
+        </html:button>
+        <html:button type="button" id="zt-dark" data-mode="dark" aria-pressed="false">
+          <html:span class="zt-caption">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 14.2A9.1 9.1 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"/></svg>
+            <html:span data-l10n-id="zt-dark-title">Dark mode</html:span>
+          </html:span>
+        </html:button>
+      </html:div>
+      <radiogroup id="zt-list-mode" class="zt-switch" orient="horizontal" aria-labelledby="zt-appearance-heading" preference="extensions.zoterothemes.listFamily">
+        <radio id="zt-plugin-list-name" value="plugin" label="Plugin list styles" data-l10n-id="zt-list-plugin"/>
+        <radio id="zt-system-list-name" value="zotero" label="System list style" data-l10n-id="zt-list-system"/>
+      </radiogroup>
+      <html:div id="zt-list">
+        <radiogroup class="zt-grid" id="zt-plugin-list" aria-labelledby="zt-plugin-list-name" preference="extensions.zoterothemes.pluginList">
+          <radio value="stripe" label="Striped" data-l10n-id="zt-stripe"/>
+          <radio value="lines" label="Fine dividers" data-l10n-id="zt-lines"/>
+          <radio value="solid" label="Solid selection" data-l10n-id="zt-solid"/>
+        </radiogroup>
+        <radiogroup class="zt-grid" id="zt-system-list" aria-labelledby="zt-system-list-name" value="native">
+          <radio value="native" selected="true" label="Zotero default" data-l10n-id="zt-native"/>
+        </radiogroup>
+      </html:div>
+    </html:div>
+  </html:details>
+  <html:details id="zt-addons">
+    <html:summary>
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/>
+        <rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>
+      </svg>
+      <html:strong data-l10n-id="zt-addons">Add-on icons</html:strong>
+      <html:span class="zt-status">
+        <html:span class="zt-on" data-l10n-id="zt-on">Cartoon icons · On</html:span>
+        <html:span class="zt-off" data-l10n-id="zt-off">Cartoon icons · Off</html:span>
+      </html:span>
+    </html:summary>
+    <html:div class="zt-body">
+      <html:label for="zt-enabled">
+        <html:input id="zt-enabled" type="checkbox" preference="extensions.zoterothemes.enabled"/>
+        <html:span data-l10n-id="zt-enable">Use cartoon icons</html:span>
+      </html:label>
+      <html:p data-l10n-id="zt-description">Only affects supported add-on icons. Turn off to restore them without changing the palette or list.</html:p>
+      <html:h3 data-l10n-id="zt-gallery">Icon preview</html:h3>
+      <html:div id="zt-icons">
+        <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoterotag.svg"/>Actions &amp; Tags</html:div>
+        <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoterogpt.svg"/>Awesome GPT</html:div>
+        <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/Knowledge4Zotero.svg"/>Better Notes</html:div>
+        <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoterocopyanything.svg"/>Copy Everything</html:div>
+        <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/delitemwithatt.svg"/>Del Item With Attachment</html:div>
+        <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoterocitation.svg"/>Easier Citation</html:div>
+        <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoteroreference.svg"/>Ethereal Reference</html:div>
+        <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoterostyle.svg"/>Ethereal Style</html:div>
+        <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/greenfrog.svg"/>Green Frog</html:div>
+        <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/jasminum.svg"/>Jasminum</html:div>
+        <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zotero-format-metadata.svg"/>Linter</html:div>
+        <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/scipdf.svg"/>Sci-PDF</html:div>
+        <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoteropdftranslate.svg"/>Translate for Zotero</html:div>
+        <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoplicate.svg"/>Zoplicate</html:div>
+        <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoteroattanger.svg"/>Attanger</html:div>
+        <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoteroAddons.svg"/>Add-on Market</html:div>
+        <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/pdf2zh.svg"/>Zotero PDF2zh</html:div>
+        <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/zoterofigure.svg"/>PDF Figure</html:div>
+        <html:div><html:img width="32" height="32" alt="" src="chrome://zotero-themes/content/icons/readin-yidu.svg"/>ReadIN 译读</html:div>
+      </html:div>
+    </html:div>
+  </html:details>
+  <html:footer>
+    <html:h3 data-l10n-id="zt-about">About</html:h3>
+    <html:p data-l10n-id="zt-note">Plugin themes temporarily match Zotero’s light or dark mode to the palette. Switching back or disabling restores the previous mode. A manual mode change takes priority.</html:p>
+    <label is="zotero-text-link" href="https://github.com/understandlxy/zotero-themes" value="GitHub"/>
+    <label is="zotero-text-link" href="https://github.com/understandlxy/zotero-themes/issues/new" data-l10n-id="zt-request" value="Request an icon"/>
+  </html:footer>
 </html:section>
