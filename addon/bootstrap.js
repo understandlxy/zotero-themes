@@ -289,6 +289,26 @@ function createTheme() {
   };
 }
 
+// Initialize the add-on's own default once per installation. Explicit Off
+// and any later changes in the plugin manager belong to the user.
+async function initializeUpdates(id, current) {
+  try {
+    const { AddonManager } = ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs");
+    const addon = await AddonManager.getAddonByID(id);
+    if (session !== current || !addon || addon.id !== id) return;
+    const key = BRANCH + "updatesInitializedFor";
+    const installed = String(addon.installDate?.getTime() || "installed");
+    if (Services.prefs.getStringPref(key, "") === installed) return;
+    if (addon.applyBackgroundUpdates === AddonManager.AUTOUPDATE_DEFAULT) {
+      addon.applyBackgroundUpdates = AddonManager.AUTOUPDATE_ENABLE;
+      if (addon.applyBackgroundUpdates !== AddonManager.AUTOUPDATE_ENABLE) return;
+    }
+    Services.prefs.setStringPref(key, installed);
+  } catch (error) {
+    Zotero.debug("[Zotero Themes] Could not initialize automatic updates. " + error);
+  }
+}
+
 async function startup({ id, rootURI, resourceURI }) {
   const current = session = {};
   await Zotero.initializationPromise;
@@ -302,6 +322,7 @@ async function startup({ id, rootURI, resourceURI }) {
   ]);
   current.theme = createTheme();
   current.theme.start();
+  void initializeUpdates(id, current);
 
   // Zotero owns the preference pane and unregisters it on plugin shutdown.
   const pane = await Zotero.PreferencePanes.register({

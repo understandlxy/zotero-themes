@@ -27,6 +27,8 @@
 2. 在 Zotero 10 打开「工具 → 插件」，点击齿轮，选择「从文件安装插件」，选中下载的 XPI。已安装的用户也可以在齿轮菜单里选择「检查更新」。
 3. 打开「设置 → Zotero Themes」。展开「文库外观」调整主题和列表，展开「插件图标」查看或关闭卡通图标。设置立即生效。
 
+从 1.1.6 起，首次安装或从旧版升级时，如果插件的自动更新为「默认」，会将其设为「开启」。已选「关闭」的用户保留原选择。可在插件管理器中随时更改。
+
 **新安装时只默认开启卡通图标。** 文库沿用 Zotero 当前的明暗模式和原生列表样式。升级会保留已有选择。想只换图标，保持下图的「系统主题」和「系统列表样式」即可。
 
 ![系统主题、原生列表和已开启的卡通图标，示例为浅色模式](docs/system-light.png)
@@ -90,6 +92,8 @@
 1. Download the `.xpi` file from the [latest release](https://github.com/understandlxy/zotero-themes/releases/latest).
 2. In Zotero 10, open **Tools → Plugins → gear → Install Plugin From File**. Select the XPI. To upgrade, choose **Check for Updates** in the same menu.
 3. Open **Settings → Zotero Themes**. Expand **Library appearance** or **Add-on icons**. Changes take effect immediately.
+
+Starting with 1.1.6, the first installation or upgrade switches this add-on’s automatic updates from Default to On. An explicit Off is preserved. You can change this later in the Plugins Manager.
 
 **Only cartoon icons are enabled on a fresh install.** Zotero keeps its current appearance and native list style. Upgrades preserve your choices.
 

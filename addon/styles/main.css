@@ -365,3 +365,17 @@
 :where([data-addon-id="yidu@readin.cc"] > img) {
   content: url("chrome://zotero-themes/content/icons/readin-yidu.svg") !important;
 }
+
+/* Quick Preferences provides its own gear. Keep the original toolbar image
+   and button handlers intact so turning the icon theme off restores both. */
+:where(#zotero-items-toolbar #zotero-quick-prefs-button[image^="chrome://quickpreferences/content/icons/gear-toolbar.svg"]) {
+  list-style-image: var(--quickprefs-gear-image, url("chrome://quickpreferences/content/icons/gear.svg")) !important;
+}
+
+:where(#zotero-items-toolbar #zotero-quick-prefs-button > .toolbarbutton-icon[src^="chrome://quickpreferences/content/icons/gear-toolbar.svg"]) {
+  content: var(--quickprefs-gear-image, url("chrome://quickpreferences/content/icons/gear.svg")) !important;
+}
+
+:where(:is(#quickprefs-gpt-sidebar-button-library, #quickprefs-gpt-sidebar-button-reader) > img[src="chrome://quickpreferences/content/icons/gpt.png"]) {
+  content: url("chrome://zotero-themes/content/icons/zoterogpt.svg") !important;
+}
