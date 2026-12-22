@@ -3,9 +3,12 @@
 <h1 align="center">Zotero Themes</h1>
 
 <p align="center">
-  <a href="https://zotero-chinese.com/plugins/understandlxy/zotero-themes">
-    <img src="https://zotero-chinese.com/badges/listed.svg" alt="Zotero 中文社区 · 已收录">
-  </a>
+  <a href="https://github.com/understandlxy/zotero-themes/releases"><img src="https://img.shields.io/github/v/release/understandlxy/zotero-themes" alt="最新正式版"></a>
+  <a href="https://github.com/understandlxy/zotero-themes/releases"><img src="https://img.shields.io/github/release-date/understandlxy/zotero-themes" alt="最新正式版发布日期"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/understandlxy/zotero-themes" alt="MIT 许可证"></a>
+  <a href="https://github.com/understandlxy/zotero-themes/releases"><img src="https://img.shields.io/github/downloads/understandlxy/zotero-themes/total" alt="GitHub 累计下载量" title="GitHub 累计下载量"></a>
+  <a href="https://zotero-chinese.com/plugins/understandlxy/zotero-themes"><img src="https://zotero-chinese.com/badges/listed.svg" alt="Zotero 中文社区 · 已收录"></a>
+  <a href="addon/manifest.json"><img src="https://img.shields.io/badge/Zotero-10%E2%80%9311-CC2936" alt="兼容 Zotero 10–11" title="声明兼容 Zotero 10–11，已在 Windows 上测试 Zotero 10.0.11 和 11 Beta 15"></a>
 </p>
 
 <p align="center">个性化 Zotero 的界面外观，自由搭配主题配色、文献列表样式和插件图标。<br>Personalize Zotero with your choice of color themes, library list styles and add-on icons.</p>
