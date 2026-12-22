@@ -68,7 +68,7 @@ function createTheme({ id, version }) {
 
   function useZotero(dark) {
     if (!active) return;
-    // Only explicit selection of a native card writes the host setting.
+    // A native card takes precedence over any temporary scheme.
     const value = dark ? 0 : 1;
     if (Services.prefs.getIntPref(NATIVE_SCHEME, 2) !== value) {
       Services.prefs.setIntPref(NATIVE_SCHEME, value);
@@ -85,12 +85,69 @@ function createTheme({ id, version }) {
     }
   }
 
+  // General is lazy-loaded. Keep Zotero's three radios and their original
+  // preference binding. The extra radio is UI-only, never a fourth pref value.
+  function bindGeneral(doc, record, live) {
+    const group = doc.getElementById("color-scheme");
+    if (!group || group.getAttribute("preference") !== NATIVE_SCHEME ||
+        record.general?.group === group || prefs.prefIsLocked(NATIVE_SCHEME)) return;
+    record.general?.dispose();
+    if (Array.from(group.children, node => node.getAttribute("value")).join() !== "2,1,0") return;
+    const radio = doc.createXULElement("radio");
+    radio.id = "zt-plugin-scheme";
+    radio.setAttribute("value", "plugin");
+    const language = helpLanguage(Zotero.locale || Services.locale.appLocaleAsBCP47);
+    radio.setAttribute("label", language === "zh-CN" ? "插件主题" :
+      language === "zh-TW" ? "外掛主題" : "Plugin theme");
+
+    function refresh() {
+      const value = palette ? "plugin" : String(hostScheme());
+      if (group.value !== value) group.value = value;
+    }
+    function onChoice(event) {
+      if (group.value === "plugin") {
+        // Intercept before Zotero's command/input/change listeners read the
+        // group. Native selections still use Zotero's own preference writer.
+        event.stopImmediatePropagation();
+        if (live() && !palette) {
+          if (!choice("commonPalette", PALETTES, "blue")) {
+            prefs.setStringPref(BRANCH + "commonPalette", "blue");
+          }
+          prefs.setStringPref(BRANCH + "family", "common");
+        }
+      } else if (live() && palette && group.value === String(hostScheme())) {
+        // Mint -> Light and Graphite -> Dark won't notify a pref observer.
+        // This explicit selection supersedes the backed-up native scheme.
+        forgetScheme();
+        prefs.setStringPref(BRANCH + "family", "zotero");
+      }
+    }
+    const events = ["command", "input", "change"];
+    for (const type of events) group.addEventListener(type, onChoice, true);
+    group.addEventListener("syncfrompreference", refresh);
+    group.appendChild(radio);
+    record.general = {
+      group, refresh,
+      dispose() {
+        group.removeEventListener("syncfrompreference", refresh);
+        for (const type of events) group.removeEventListener(type, onChoice, true);
+        if (group.selectedItem === radio) group.value = String(hostScheme());
+        radio.remove();
+      },
+    };
+    refresh();
+  }
+
   function bindPreferences(doc, record) {
     const live = () => active && attached.get(doc) === record &&
       !record.win.closed && record.win.document === doc;
     record.scheme = record.win.matchMedia("(prefers-color-scheme: dark)");
     record.onScheme = () => { if (live()) updatePreview(doc, record); };
     record.onLoad = event => {
+      if (event.target.id === "zotero-prefpane-general" && live()) {
+        bindGeneral(doc, record, live);
+        return;
+      }
       if (event.target.id !== "zt-theme" || !live()) return;
       record.onScheme();
       const language = helpLanguage(Zotero.locale || Services.locale.appLocaleAsBCP47);
@@ -110,6 +167,7 @@ function createTheme({ id, version }) {
     record.scheme.addEventListener("change", record.onScheme);
     doc.addEventListener("load", record.onLoad, true);
     doc.addEventListener("click", record.onCard);
+    bindGeneral(doc, record, live);
   }
 
   function setAttribute(root, name, value) {
@@ -158,7 +216,10 @@ function createTheme({ id, version }) {
     } else {
       setAttribute(root, "data-zt-window", palette ? style : null);
       sheet(record, "windows", Boolean(palette));
-      if (style === "prefs") updatePreview(doc, record);
+      if (style === "prefs") {
+        record.general?.refresh();
+        updatePreview(doc, record);
+      }
     }
   }
 
@@ -168,6 +229,7 @@ function createTheme({ id, version }) {
     attached.delete(doc);
     const { win, unload, sheets, style } = record;
     if (style === "prefs") {
+      record.general?.dispose();
       record.help?.dispose();
       record.scheme.removeEventListener("change", record.onScheme);
       doc.removeEventListener("load", record.onLoad, true);
