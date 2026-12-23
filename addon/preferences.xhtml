@@ -38,12 +38,12 @@
   #zt-addons:not(:has(#zt-enabled:checked)) .zt-off { display: inline; }
   #zt-theme footer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px;
     text-align: start; padding: 0; margin: 0; }
-  #zt-help { margin-top: 16px; --zt-profile-gold: #f5c635; }
+  #zt-help { margin-top: 16px; }
   #zt-help #zt-star { position: relative; padding-inline-start: 20px; }
   #zt-help #zt-star::after {
     content: ""; position: absolute; inset-inline-start: 0; top: calc(50% - 8px);
-    width: 16px; height: 16px; background: var(--zt-profile-gold);
-    clip-path: polygon(50% 2%, 65% 33%, 99% 38%, 74% 62%, 80% 96%, 50% 80%, 20% 96%, 26% 62%, 1% 38%, 35% 33%);
+    width: 16px; height: 16px;
+    background: url("chrome://zotero-themes/content/help/star.svg") center / contain no-repeat;
   }
   #zt-help > footer { margin-top: 9px; }
   #zt-theme > h3, #zt-help h3 { font-size: 1em; font-weight: 600; line-height: 1.5; }
@@ -148,7 +148,7 @@
   #zt-help-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 9px;
     font-size: .93em; color: var(--zt-sub, var(--fill-secondary)); }
   #zt-help-links > span { display: inline-flex; align-items: center; white-space: nowrap; }
-  #zt-help-links svg { width: 16px; height: 16px; flex: none; margin-inline-end: 4px; }
+  #zt-help-links :is(svg, img) { width: 16px; height: 16px; flex: none; margin-inline-end: 4px; }
   #zt-help-links a { color: var(--zt-strong, LinkText); text-decoration: none; cursor: pointer; }
   #zt-help-links a:hover { color: var(--zt-accent, ActiveText); }
 </html:style>

@@ -29,6 +29,9 @@ files = {name: addon / name for name in (
 )}
 ET.parse(addon / "previews.svg")
 ET.parse(addon / "help/window.xhtml")
+for name in ("help/star.svg", "help/fish.svg"):
+    files[name] = addon / name
+    ET.parse(files[name])
 files["LICENSE"] = root / "LICENSE"
 for icon in (addon / "icons").glob("*.svg"):
     files["icons/" + icon.name] = icon
