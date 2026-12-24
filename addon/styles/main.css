@@ -286,15 +286,18 @@
   list-style-image: url("chrome://zotero-themes/content/icons/zotero-format-metadata.svg") !important;
 }
 
-:where(#zotero-items-toolbar #zoterostyle > image[style*="chrome://zoterostyle/content/icons/favicon@32x32.png"]) {
+:where(:is(#zotero-items-toolbar, library-view .zotero-items-toolbar)
+  #zoterostyle > image[style*="chrome://zoterostyle/content/icons/favicon@32x32.png"]) {
   list-style-image: url("chrome://zotero-themes/content/icons/zoterostyle.svg") !important;
 }
 
-:where(#zotero-items-toolbar #zoterogpt > image[style*="chrome://zoterogpt/content/icons/favicon.png"]) {
+:where(:is(#zotero-items-toolbar, library-view .zotero-items-toolbar)
+  #zoterogpt > image[style*="chrome://zoterogpt/content/icons/favicon.png"]) {
   list-style-image: url("chrome://zotero-themes/content/icons/zoterogpt.svg") !important;
 }
 
-:where(#zotero-items-toolbar #zotero-toolbaritem-addons[style*="chrome://zoteroaddons/content/icons/favicon.svg"]) {
+:where(:is(#zotero-items-toolbar, library-view .zotero-items-toolbar)
+  #zotero-toolbaritem-addons[style*="chrome://zoteroaddons/content/icons/favicon.svg"]) {
   list-style-image: url("chrome://zotero-themes/content/icons/zoteroAddons.svg") !important;
 }
 
@@ -368,11 +371,13 @@
 
 /* Quick Preferences provides its own gear. Keep the original toolbar image
    and button handlers intact so turning the icon theme off restores both. */
-:where(#zotero-items-toolbar #zotero-quick-prefs-button[image^="chrome://quickpreferences/content/icons/gear-toolbar.svg"]) {
+:where(:is(#zotero-items-toolbar, library-view .zotero-items-toolbar)
+  #zotero-quick-prefs-button[image^="chrome://quickpreferences/content/icons/gear-toolbar.svg"]) {
   list-style-image: var(--quickprefs-gear-image, url("chrome://quickpreferences/content/icons/gear.svg")) !important;
 }
 
-:where(#zotero-items-toolbar #zotero-quick-prefs-button > .toolbarbutton-icon[src^="chrome://quickpreferences/content/icons/gear-toolbar.svg"]) {
+:where(:is(#zotero-items-toolbar, library-view .zotero-items-toolbar)
+  #zotero-quick-prefs-button > .toolbarbutton-icon[src^="chrome://quickpreferences/content/icons/gear-toolbar.svg"]) {
   content: var(--quickprefs-gear-image, url("chrome://quickpreferences/content/icons/gear.svg")) !important;
 }
 
