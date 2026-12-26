@@ -74,7 +74,8 @@
       #zotero-view-item .head .title-box .title) {
       color: var(--zt-strong) !important;
     }
-    & :is(#collection-tree, library-view .zotero-collections-tree > .virtualized-table) .row.selected {
+    /* Let Zotero highlight every containing collection, including the current one. */
+    & :is(#collection-tree, library-view .zotero-collections-tree > .virtualized-table) .row.selected:not(.highlighted) {
       background-color: var(--zt-focus) !important;
       color: var(--zt-strong) !important;
       border-radius: 7px !important;
