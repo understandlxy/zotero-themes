@@ -33,7 +33,7 @@
   #zt-update-check { width: 32px; }
   #zt-update-check:disabled { opacity: .55; }
   #zt-theme details { margin: 0 0 10px; border: 1px solid var(--zt-border); border-radius: var(--zt-card-radius); }
-  #zt-theme :is(summary, #zt-help-open) { display: flex; align-items: center; gap: 10px; min-height: 40px;
+  #zt-theme summary, #zt-theme #zt-help-open { display: flex; align-items: center; gap: 10px; min-height: 40px;
     padding: 0 15px; list-style: none; cursor: pointer; border-radius: 7px; }
   #zt-theme summary { background: color-mix(in srgb, currentColor 2%, transparent); }
   #zt-theme :is(summary, #zt-help-open):hover { background: color-mix(in srgb, currentColor 6%, transparent); }
@@ -44,7 +44,7 @@
     border: solid currentColor; border-width: 1px 1px 0 0; opacity: .55; transform: rotate(45deg); }
   #zt-theme details[open] > summary::after { transform: rotate(135deg); }
   #zt-theme details[open] > summary { border-radius: 7px 7px 0 0; }
-  #zt-theme .zt-body { border-top: 1px solid var(--zt-border); padding: 14px; }
+  #zt-theme .zt-body { padding: 14px; }
   #zt-theme .zt-status { margin-inline-start: auto; font-size: .93em; opacity: .76;
     text-align: end; overflow-wrap: anywhere; }
   #zt-theme .zt-status span { display: none; }
@@ -76,7 +76,8 @@
   #zt-help > footer { margin-top: 9px; }
   #zt-theme > h3, #zt-help h3 { font-size: 1em; font-weight: 600; line-height: 1.5; }
   #zt-theme footer label { margin: 0; cursor: pointer; }
-  #zt-theme footer label:not(:hover) { text-decoration: none; }
+  #zt-theme :is(footer label[href], #zt-help-links a) { text-decoration: none; }
+  #zt-theme :is(footer label[href], #zt-help-links a):hover { text-decoration: underline; text-underline-offset: 2px; }
   #zt-theme h3 { margin: 0 0 8px; font-size: 1em; }
   #zt-theme label[for="zt-enabled"] { display: flex; gap: 6px; align-items: center; font-weight: 600; }
   #zt-theme p { opacity: .8; margin: 6px 0 16px; }
@@ -178,7 +179,7 @@
     font-size: .93em; color: var(--zt-sub, var(--fill-secondary)); }
   #zt-help-links > span { display: inline-flex; align-items: center; white-space: nowrap; }
   #zt-help-links :is(svg, img) { width: 16px; height: 16px; flex: none; margin-inline-end: 4px; }
-  #zt-help-links a { color: var(--zt-strong, LinkText); text-decoration: none; cursor: pointer; }
+  #zt-help-links a { color: var(--zt-strong, LinkText); cursor: pointer; }
   #zt-help-links a:hover { color: var(--zt-accent, ActiveText); }
 </html:style>
 <html:section id="zt-theme">
