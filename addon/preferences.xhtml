@@ -90,10 +90,147 @@
   #zt-appearance #zt-palette, #zt-appearance #zt-original {
     --preview-h: clamp(62px, 12cqi, 86px); margin-bottom: 12px; }
   #zt-appearance #zt-original { display: none; }
+  /* Separate grids keep native range events out of the XUL radiogroup. */
+  #zt-common { display: grid; }
+  #zt-common > .zt-grid { grid-area: 1 / 1; min-width: 0; }
+  #zt-appearance #zt-strengths { pointer-events: none; margin-bottom: 12px;
+    grid-auto-rows: 1fr; z-index: 1; }
+  :is(#zt-strengths, #zt-custom-grid) .zt-strip { align-self: end; pointer-events: auto; margin: 1px;
+    height: 28px; border-radius: 0 0 6px 6px; padding: 0 7px;
+    display: flex; align-items: center; gap: 5px; opacity: 0;
+    background: var(--zt-bg, Canvas); color: var(--zt-ink, CanvasText); direction: ltr; }
+  :is(#zt-strengths, #zt-custom-grid) .zt-strip:is(:hover, :has(input:focus-visible), :has(input:active)) { opacity: 1; }
+  :is(#zt-strengths, #zt-custom-grid) input[type="range"] { width: 0; min-width: 0; flex: 1;
+    height: 100%; margin: 0; padding: 0; border: 0; box-shadow: none;
+    background: transparent; cursor: ew-resize; accent-color: var(--zt-accent, AccentColor); }
+  :is(#zt-strengths, #zt-custom-grid) .zt-number { font-size: 12px; font-variant-numeric: tabular-nums;
+    min-width: 4.6ch; text-align: right; pointer-events: none; }
+  @media not (forced-colors: active) {
+    :is(#zt-strengths, #zt-custom-grid) input[type="range"] { appearance: none; }
+    :is(#zt-strengths, #zt-custom-grid) input::-moz-range-track { height: 5px; border-radius: 3px;
+      background: color-mix(in srgb, var(--zt-ink) 22%, var(--zt-bg)); }
+    :is(#zt-strengths, #zt-custom-grid) input::-moz-range-progress { height: 5px; border-radius: 3px;
+      background: var(--zt-accent); }
+    :is(#zt-strengths, #zt-custom-grid) input::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%;
+      background: var(--zt-accent); border: 2px solid var(--zt-bg);
+      box-shadow: 0 1px 4px color-mix(in srgb, var(--zt-ink) 30%, transparent); }
+    :is(#zt-strengths, #zt-custom-grid) input:focus-visible { outline: 2px solid var(--zt-accent); outline-offset: -2px; }
+  }
   #zt-appearance:has(#zt-list-mode radio[value="zotero"][selected="true"]) #zt-plugin-list,
   #zt-appearance:has(#zt-list-mode radio[value="plugin"][selected="true"]) #zt-system-list { display: none; }
-  #zt-appearance:has(#zt-mode radio[value="zotero"][selected="true"]) #zt-common { display: none; }
+  #zt-appearance:has(#zt-mode radio:not([value="common"])[selected="true"]) #zt-common { display: none; }
+  #zt-appearance:not(:has(#zt-mode radio[value="custom"][selected="true"])) #zt-custom { display: none; }
   #zt-appearance:has(#zt-mode radio[value="zotero"][selected="true"]) #zt-original { display: grid; }
+  :root[data-zt-preview="custom"] #zt-appearance .zt-custom-summary { display: inline; }
+  #zt-custom { --preview-h: clamp(62px, 12cqi, 86px); margin-bottom: 12px; }
+  #zt-custom [hidden] { display: none !important; }
+  #zt-custom button { appearance: none; cursor: pointer; margin: 0; font: inherit; color: inherit;
+    background: transparent; box-sizing: border-box; border: 1px solid var(--zt-border);
+    padding: 4px 12px; min-width: 0; min-height: 28px; border-radius: 6px; }
+  #zt-custom button:enabled:hover { border-color: var(--accent-blue); background-color: color-mix(in srgb, var(--accent-blue) 8%, transparent); }
+  #zt-custom button:focus-visible, #zt-custom #zt-pad:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 1px; }
+  #zt-custom #zt-new, #zt-custom .zt-item { height: calc(var(--preview-h) + 30px); min-width: 0; }
+  #zt-custom #zt-new { display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3px; border: 1px dashed color-mix(in srgb, currentColor 42%, transparent); }
+  #zt-new::before { content: "+"; font-size: 25px; line-height: 1; color: var(--accent-blue); }
+  #zt-custom .zt-item { position: relative; }
+  #zt-custom .zt-pick { width: 100%; height: 100%; padding: 0; display: block; overflow: hidden; }
+  #zt-custom .zt-pick[aria-pressed="true"] { border-color: var(--accent-blue);
+    box-shadow: 0 0 0 1px var(--accent-blue); background-color: color-mix(in srgb, var(--accent-blue) 10%, transparent); }
+  #zt-custom .zt-art, #zt-custom .zt-art::before { display: block; width: 100%; height: var(--preview-h);
+    background: var(--neutral) center top / 100% 500% no-repeat; }
+  #zt-custom .zt-art::before { content: ""; background-image: var(--art);
+    opacity: var(--zt-strength, 100%); box-shadow: inset 0 -1px color-mix(in srgb, currentColor 10%, transparent); }
+  #zt-custom .zt-pick { --zt-strength: 100%; --neutral: url("chrome://zotero-themes/content/previews.svg#neutral-light"); }
+  #zt-custom .zt-pick[data-dark] { --neutral: url("chrome://zotero-themes/content/previews.svg#neutral-dark"); }
+  #zt-custom .zt-title { display: block; padding: 0 23px; overflow: hidden; white-space: nowrap;
+    text-overflow: ellipsis; line-height: 28px; font-size: .94em; text-align: center; }
+  #zt-custom .zt-title::before { content: ""; position: absolute; inset-inline-start: 10px;
+    bottom: 10px; width: 9px; height: 9px; border-radius: 50%; background: var(--zt-sample);
+    box-shadow: 0 0 0 1px var(--zt-border); }
+  #zt-custom .zt-pick[aria-pressed="true"]::after { content: ""; position: absolute; bottom: 13px;
+    inset-inline-end: 11px; width: 9px; height: 5px; transform: rotate(-45deg);
+    border: solid var(--accent-blue); border-width: 0 0 2px 2px; }
+  #zt-custom .zt-strip { position: absolute; inset: auto 0 0; }
+  #zt-custom :is(.zt-edit, .zt-remove) { position: absolute; top: 4px; inset-inline-end: 4px; width: 22px;
+    display: grid; place-items: center; padding: 0; height: 22px; min-height: 22px;
+    border-radius: 50%; font-size: 16px; line-height: 1;
+    background: var(--zt-bg, Canvas); opacity: 0; }
+  #zt-custom .zt-edit { inset-inline-end: 30px; }
+  #zt-custom .zt-item:is(:hover,:has(:focus-visible)) :is(.zt-edit,.zt-remove) { opacity: 1; }
+  #zt-custom .zt-item:has(.zt-strip:hover, .zt-strip input:focus-visible) :is(.zt-edit,.zt-remove):not(:hover,:focus-visible) { opacity: 0; }
+  #zt-custom .zt-item .zt-edit:hover { color: var(--zt-strong, LinkText); background: var(--zt-focus, Canvas); }
+  #zt-custom .zt-item .zt-remove:hover { color: #b52a31; background: #fff1f1; border-color: currentColor; }
+  #zt-custom :is(#zt-editor, #zt-confirm) { padding: 12px; border: 1px solid var(--zt-border);
+    border-radius: 7px; background-color: color-mix(in srgb, currentColor 2%, transparent); }
+  /* The fields and the three actions share the same column in both modes. */
+  #zt-custom #zt-editor { --zt-field-height: 29px; margin-top: 10px; display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(min-content, 1.1fr); gap: 10px 16px; }
+  #zt-editor #zt-ai { display: flex; flex-direction: column; gap: 7px; min-width: 0; min-height: 129px; }
+  /* Anchor the copy button and name field to the same edge even when the status wraps. */
+  #zt-editor[data-ai] label[for="zt-name"] { margin-block-start: auto; }
+  #zt-editor .zt-ai-footer { display: flex; align-items: flex-end; gap: 4px; justify-content: space-between; flex-wrap: wrap; }
+  #zt-editor #zt-ai-status { flex: 1 1 126px; min-width: 0; min-height: var(--zt-field-height); font-size: .93em;
+    display: grid; align-items: center; line-height: 1.3;
+    overflow-wrap: anywhere; text-wrap: balance; }
+  #zt-editor #zt-ai-copied { display: block; border-radius: 4px; }
+  #zt-editor #zt-ai-copy { display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    margin-inline-start: auto; height: var(--zt-field-height); padding: 4px 5px; white-space: nowrap; font-size: .93em;
+    color: var(--zt-strong, color-mix(in srgb, var(--accent-blue) 72%, var(--fill-primary)));
+    border-color: color-mix(in srgb, var(--accent-blue) 32%, transparent);
+    background-color: color-mix(in srgb, var(--accent-blue) 7%, transparent); }
+  #zt-editor #zt-ai-copy:hover { border-color: var(--accent-blue);
+    background-color: color-mix(in srgb, var(--accent-blue) 14%, transparent); }
+  #zt-editor #zt-ai-copy:active { background-color: color-mix(in srgb, var(--accent-blue) 23%, transparent); }
+  #zt-editor textarea { box-sizing: border-box; width: 100%; min-width: 0; margin: 0; padding: 8px 10px;
+    background: var(--zt-bg, Canvas); color: inherit; font: inherit; line-height: 1.55;
+    border: 1px solid var(--zt-border); border-radius: 5px; resize: vertical; min-height: 68px; }
+  #zt-editor textarea:focus { outline: 1px solid var(--accent-blue); outline-offset: -1px; }
+  #zt-editor #zt-ai-fallback { grid-column: 1 / -1; font-size: .94em; }
+  #zt-editor:not([data-ai]) #zt-ai-fallback { display: none; }
+  #zt-editor #zt-ai-input { flex: 1; }
+  #zt-ai-copied, #zt-ai-ready { color: var(--zt-strong, var(--fill-primary)); }
+  #zt-editor[data-ai] #zt-hex:disabled, #zt-editor[data-ai] #zt-name:disabled { opacity: .65; }
+  #zt-ai-error, #zt-ai-failed { color: light-dark(#aa2626,#ffabab); }
+  #zt-editor .zt-editor-buttons { display: grid; grid-template-columns: minmax(max-content, 1fr) max-content max-content; gap: 8px; }
+  #zt-editor #zt-ai-toggle { display: grid; place-items: center; padding-inline: 9px; }
+  #zt-ai-toggle > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 5px; }
+  #zt-ai-toggle svg { color: var(--zt-strong, var(--accent-blue)); }
+  #zt-editor[data-ai] .zt-ai-start, #zt-editor:not([data-ai]) .zt-ai-back { visibility: hidden; }
+  #zt-editor .zt-picker, #zt-editor .zt-fields { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  #zt-editor .zt-picker { direction: ltr; }
+  #zt-editor #zt-pad { position: relative; padding: 0; width: 100%; min-height: 102px; flex: 1; cursor: crosshair;
+    border-radius: 5px; border: 0; touch-action: none; user-select: none;
+    background: linear-gradient(transparent, #000), linear-gradient(to right, #fff, transparent), var(--hue); }
+  #zt-pad::after { content: ""; position: absolute; left: var(--s); top: var(--v); transform: translate(-50%,-50%);
+    width: 10px; height: 10px; border: 2px solid white; box-shadow: 0 0 0 1px #0007; border-radius: 50%; pointer-events: none; }
+  #zt-editor #zt-hue { width: 100%; height: 20px; appearance: none; background: transparent;
+    margin: 0; padding: 0; border: 0; cursor: ew-resize; }
+  #zt-hue::-moz-range-track { height: 12px; border-radius: 6px;
+    background: linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00); }
+  #zt-hue::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%;
+    background: var(--hue); border: 2px solid white; box-shadow: 0 0 0 1px #0005; }
+  #zt-editor label { display: flex; align-items: center; gap: 6px; }
+  #zt-editor input[type="text"] { box-sizing: border-box; width: 100%; min-width: 0; padding: 4px 7px;
+    height: var(--zt-field-height); border-radius: 5px; margin: 0; border: 1px solid var(--zt-border);
+    font: inherit; background: var(--zt-bg, Canvas); color: inherit; }
+  #zt-editor #zt-swatch { width: 32px; height: 27px; border-radius: 5px; flex: none; border: 1px solid var(--zt-border); }
+  #zt-editor #zt-hex { direction: ltr; font-family: monospace; }
+  #zt-editor #zt-invalid { color: light-dark(#aa2626,#ffabab); font-size: 12px; }
+  #zt-custom #zt-confirm { margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  #zt-editor .zt-actions { display: contents; }
+  #zt-appearance #zt-tone { margin: 0; align-self: center; padding: 0; border: 0; }
+  #zt-confirm > span { margin-inline-end: auto; overflow-wrap: anywhere; }
+  #zt-custom #zt-add:enabled { background: var(--accent-blue); color: var(--color-accent-text, white); }
+  #zt-custom #zt-add:disabled { opacity: .5; cursor: default; }
+  #zt-custom #zt-delete { color: light-dark(#ae2323,#ffa5a5); }
+  @container (max-width: 520px) {
+    #zt-custom #zt-editor { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #zt-editor .zt-actions { display: flex; grid-column: 1 / -1; align-items: center; gap: 8px; flex-wrap: wrap; }
+    #zt-editor .zt-editor-buttons { display: flex; flex: 1 1 auto; flex-wrap: wrap; justify-content: flex-end; }
+    #zt-editor #zt-ai-toggle { flex: 1 0 auto; }
+  }
+  @container (max-width: 355px) { #zt-custom #zt-editor { grid-template-columns: minmax(0, 1fr); } }
   #zt-original button {
     height: auto; max-height: none; min-height: calc(var(--preview-h) + 30px);
     box-sizing: border-box; appearance: none; display: flex; flex-direction: column; cursor: pointer;
@@ -124,6 +261,15 @@
     content: ""; inset: 0 0 auto 0; height: var(--preview-h); border-radius: 6px 6px 0 0;
     background: var(--art) center var(--row, 0%) / 100% 500% no-repeat;
     box-shadow: inset 0 -1px color-mix(in srgb, currentColor 9%, transparent); }
+  #zt-palette radio, :root[data-zt-palette] #zt-list {
+    --neutral: url("chrome://zotero-themes/content/previews.svg#neutral-light"); }
+  #zt-palette radio { --zt-strength: 100%; }
+  #zt-palette radio[value="dark"], :root[data-zt-palette="dark"] #zt-list {
+    --neutral: url("chrome://zotero-themes/content/previews.svg#neutral-dark"); }
+  #zt-appearance .zt-grid radio::after { opacity: var(--zt-strength, 100%); }
+  #zt-palette radio .radio-label-box::before, :root[data-zt-palette] #zt-list radio .radio-label-box::before {
+    content: ""; pointer-events: none; position: absolute; inset: 0 0 auto; height: var(--preview-h);
+    border-radius: 6px 6px 0 0; background: var(--neutral) center var(--row, 0%) / 100% 500% no-repeat; }
   #zt-appearance .zt-grid radio .radio-label-box { justify-content: center; }
   #zt-appearance .zt-grid radio .radio-label {
     text-align: center; font-size: .94em; line-height: 20px; margin: 0; }
@@ -200,6 +346,7 @@
         <html:span class="zt-iris" data-l10n-id="zt-name-iris"/>
         <html:span class="zt-rose" data-l10n-id="zt-name-rose"/>
         <html:span class="zt-dark" data-l10n-id="zt-name-dark"/>
+        <html:span class="zt-custom-summary"/>
         <html:span class="zt-separator">&#160;·&#160;</html:span>
         <html:span class="zt-native" data-l10n-id="zt-name-native"/>
         <html:span class="zt-stripe" data-l10n-id="zt-name-stripe"/>
@@ -211,6 +358,7 @@
       <radiogroup id="zt-mode" class="zt-switch" orient="horizontal" aria-labelledby="zt-appearance-heading" preference="extensions.zoterothemes.family">
         <radio id="zt-common-name" value="common" label="Plugin themes" data-l10n-id="zt-mode-common"/>
         <radio value="zotero" label="System themes" data-l10n-id="zt-mode-zotero"/>
+        <radio value="custom" label="Custom themes" data-l10n-id="zt-mode-custom"/>
       </radiogroup>
       <html:div id="zt-common">
         <radiogroup class="zt-grid" id="zt-palette" aria-labelledby="zt-common-name" preference="extensions.zoterothemes.commonPalette">
@@ -221,6 +369,77 @@
           <radio value="rose" label="Cherry pink" data-l10n-id="zt-rose"/>
           <radio value="dark" label="Graphite blue" data-l10n-id="zt-dark"/>
         </radiogroup>
+      </html:div>
+      <html:div id="zt-custom">
+        <html:div id="zt-confirm" hidden="hidden">
+          <html:span><html:span data-l10n-id="zt-custom-confirm"/>&#160;&#160;<html:strong id="zt-target"/></html:span>
+          <html:button type="button" id="zt-keep" data-l10n-id="zt-custom-cancel"/>
+          <html:button type="button" id="zt-delete" data-l10n-id="zt-custom-delete"/>
+        </html:div>
+        <html:div class="zt-grid" id="zt-custom-grid">
+          <html:button type="button" id="zt-new" data-l10n-id="zt-custom-new"/>
+        </html:div>
+        <html:div id="zt-editor" hidden="hidden">
+          <html:div class="zt-picker" id="zt-picker">
+            <html:button type="button" id="zt-pad" aria-labelledby="zt-pad-label"/>
+            <html:span hidden="hidden" id="zt-pad-label" data-l10n-id="zt-custom-pad"/>
+            <html:input id="zt-hue" type="range" min="0" max="360" step="any" aria-labelledby="zt-hue-label"/>
+            <html:span hidden="hidden" id="zt-hue-label" data-l10n-id="zt-custom-hue"/>
+          </html:div>
+          <html:div id="zt-ai" hidden="hidden">
+            <html:textarea id="zt-ai-input" rows="2" spellcheck="false" autocomplete="off" data-l10n-id="zt-ai-input" aria-describedby="zt-ai-status"/>
+            <html:div class="zt-ai-footer">
+              <html:div id="zt-ai-status" role="status" aria-atomic="true">
+                <html:span id="zt-ai-copied" hidden="hidden"/>
+                <html:span id="zt-ai-changed" hidden="hidden" data-l10n-id="zt-ai-changed"/>
+                <html:span id="zt-ai-failed" hidden="hidden" data-l10n-id="zt-ai-failed"/>
+                <html:span id="zt-ai-error" hidden="hidden" data-l10n-id="zt-ai-error"/>
+                <html:span id="zt-ai-ready" hidden="hidden" data-l10n-id="zt-ai-ready"/>
+              </html:div>
+              <html:button type="button" id="zt-ai-copy">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 10a9 9 0 0 1 15-5l3 3m0-5v5h-5M21 14a9 9 0 0 1-15 5l-3-3m0 5v-5h5"/>
+                </svg>
+                <html:span data-l10n-id="zt-ai-copy"/>
+              </html:button>
+            </html:div>
+            <html:span id="zt-ai-light" hidden="hidden" data-l10n-id="zt-ai-light"/>
+            <html:span id="zt-ai-dark" hidden="hidden" data-l10n-id="zt-ai-dark"/>
+            <html:span id="zt-ai-hues" hidden="hidden" data-l10n-id="zt-ai-hues"/>
+            <html:span id="zt-ai-scenes" hidden="hidden" data-l10n-id="zt-ai-scenes"/>
+            <html:span id="zt-ai-prompt" hidden="hidden" data-l10n-id="zt-ai-prompt"/>
+          </html:div>
+          <html:div class="zt-fields">
+            <html:label for="zt-hex" data-l10n-id="zt-custom-hex"/>
+            <html:div style="display:flex;align-items:center;gap:7px">
+              <html:span id="zt-swatch"/><html:input type="text" id="zt-hex" spellcheck="false" placeholder="#258067" aria-describedby="zt-invalid"/>
+            </html:div>
+            <html:span id="zt-invalid" role="alert" hidden="hidden" data-l10n-id="zt-custom-invalid"/>
+            <html:label for="zt-name" data-l10n-id="zt-custom-name"/>
+            <html:input type="text" id="zt-name" maxlength="32" placeholder="#258067"/>
+          </html:div>
+          <html:textarea id="zt-ai-fallback" rows="4" readonly="readonly" hidden="hidden" aria-labelledby="zt-ai-failed"/>
+          <html:div class="zt-actions">
+            <radiogroup id="zt-tone" class="zt-switch" orient="horizontal" value="light">
+              <radio value="light" selected="true" label="Light" data-l10n-id="zt-custom-light"/>
+              <radio value="dark" label="Dark" data-l10n-id="zt-custom-dark"/>
+            </radiogroup>
+            <html:div class="zt-editor-buttons">
+              <html:button type="button" id="zt-ai-toggle" aria-controls="zt-ai" aria-expanded="false">
+                <html:span class="zt-ai-start">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 4Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 1Q19.5 5 23 5.5Q19.5 6 19 10Q18.5 6 15 5.5Q18.5 5 19 1Z"/>
+                  </svg>
+                  <html:span data-l10n-id="zt-ai-start"/>
+                </html:span>
+                <html:span class="zt-ai-back" data-l10n-id="zt-ai-back"/>
+              </html:button>
+              <html:button type="button" id="zt-cancel" data-l10n-id="zt-custom-cancel"/>
+              <html:button type="button" id="zt-add" data-l10n-id="zt-custom-add"/>
+            </html:div>
+          </html:div>
+        </html:div>
       </html:div>
       <html:div id="zt-original" class="zt-grid">
         <html:button type="button" id="zt-light" data-mode="light" aria-pressed="false">

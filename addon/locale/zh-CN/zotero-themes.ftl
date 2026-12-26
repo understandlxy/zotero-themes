@@ -52,3 +52,45 @@ zt-light-title = 浅色模式
 zt-dark-title = 深色模式
 zt-light-summary = Zotero 浅色
 zt-dark-summary = Zotero 深色
+zt-mode-custom =
+    .label = 自定义主题
+zt-custom-new = 新建主题
+zt-custom-name = 主题名称（选填）
+zt-custom-hex = 颜色代码
+zt-custom-pad = 拖动选择饱和度和明度
+zt-custom-hue = 色相
+zt-custom-light =
+    .label = 浅色
+zt-custom-dark =
+    .label = 深色
+zt-custom-add = 添加主题
+zt-custom-cancel = 取消
+zt-custom-delete = 删除
+zt-custom-edit =
+    .title = 编辑主题
+    .aria-label = 编辑主题「{ $name }」
+zt-custom-save = 保存修改
+zt-custom-confirm = 确认删除此主题？
+zt-custom-invalid = 请输入三位或六位十六进制色码，例如 #258067
+
+zt-ai-start = 让AI设计一个
+zt-ai-back = 手动选色
+zt-ai-copy = 换灵感并复制
+zt-ai-copied = 已复制{ $hue }系提示词，请发给 AI 并粘贴回复。
+zt-ai-changed = 深浅已切换，请再复制
+zt-ai-failed = 请手动复制下方提示词
+zt-ai-input =
+    .placeholder = 在这里粘贴 AI 的回复
+    .aria-label = AI 主题设计回复
+zt-ai-ready = 已识别名称和颜色，可继续修改。
+zt-ai-error = 请按两行粘贴，第一行“名称：松间雾”，第二行“颜色：#397562”。
+zt-ai-light = 请为 Zotero 文献管理软件设计一款浅色主题。主色将用于白色背景上的按钮和选中标记，请选择有足够对比度的中深色。
+zt-ai-dark = 请为 Zotero 文献管理软件设计一款深色主题。主色将用于深灰背景上的按钮和选中标记，请选择柔和清晰的中浅色。
+zt-ai-hues = 朱红|暖橙|金黄|黄绿|草绿|翠绿|青碧|湖蓝|靛蓝|紫罗兰|品红|玫红
+zt-ai-scenes = 老剧院开幕前的十分钟|潮水退去后的礁滩|陶器出窑的瞬间|清晨的露天果市|末班电车的车窗|翻开一本老地图册|雨后初晴的屋顶|玻璃工坊的午后|山间天文台的夜班|裁缝铺的线轴架|河面上划过的第一艘船|暗房里逐渐显影的相片|面包店开门前的街角|植物园温室的弧顶|爵士乐队排练的地下室|沙丘上风吹出的纹路|旋转木马熄灯时
+zt-ai-prompt =
+    本次主色限定在%HUE%色系，灵感来自“%SCENE%”。从这个场景里挑一个容易被忽略的细节，自由调整色偏和饱和度，让主色耐看，适合长时间阅读。
+    在心里构思三个不同的名字，选一个最有画面感的，用 2 到 6 个汉字。避免照抄场景或简单拼接景物名和颜色名。若前文已有方案，避开相近的名字和色码。
+    只回复两行纯文本。将第一行的“主题名”替换为实际名称，将第二行的 RRGGBB 替换为六位十六进制色码，保留 #。不要加解释、序号、引号或代码框。
+    名称：主题名
+    颜色：#RRGGBB

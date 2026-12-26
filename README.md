@@ -8,33 +8,64 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/understandlxy/zotero-themes" alt="MIT 许可证"></a>
   <a href="https://github.com/understandlxy/zotero-themes/releases"><img src="https://img.shields.io/github/downloads/understandlxy/zotero-themes/total" alt="GitHub 累计下载量" title="GitHub 累计下载量"></a>
   <a href="https://zotero-chinese.com/plugins/understandlxy/zotero-themes"><img src="https://zotero-chinese.com/badges/listed.svg" alt="Zotero 中文社区 · 已收录"></a>
-  <a href="addon/manifest.json"><img src="https://img.shields.io/badge/Zotero-10%E2%80%9311-CC2936" alt="兼容 Zotero 10–11" title="声明兼容 Zotero 10–11，已在 Windows 上测试 Zotero 10.0.11 和 11 Beta 15"></a>
+  <a href="addon/manifest.json"><img src="https://img.shields.io/badge/Zotero-10%E2%80%9311-CC2936" alt="兼容 Zotero 10–11" title="声明兼容 Zotero 10–11，已在 Windows 上测试 Zotero 10.0.11 和 11.0"></a>
 </p>
 
-<p align="center">个性化 Zotero 的界面外观，自由搭配主题配色、文献列表样式和插件图标。<br>Personalize Zotero with your choice of color themes, library list styles and add-on icons.</p>
+<p align="center">从六款内置主题中挑选，或用喜欢的颜色创建自己的 Zotero 主题。<br>Choose from six built-in themes or turn a favorite color into your own Zotero theme.</p>
 
 <p align="center">
   <a href="https://github.com/understandlxy/zotero-themes/releases/latest">下载 XPI · Download</a> ·
   <a href="#安装与使用">安装与使用</a> ·
+  <a href="#创建自己的主题">自定义主题</a> ·
   <a href="#english">English</a> ·
   <a href="LICENSE">MIT</a>
 </p>
 
 ![浅海蓝主题和隔行浅色列表在 Zotero 文库中的效果](docs/library-blue.png)
 
-*浅海蓝 · 隔行浅色。以下截图来自 Windows 上的 Zotero 10.0.11，文献、PDF 和笔记均为演示内容。*
+*浅海蓝 · 隔行浅色。文库、阅读器和笔记截图来自 Windows 版 Zotero 10.0.11，使用演示资料。设置截图来自 Zotero 11.0 和 Zotero Themes 1.1.29。*
 
 ## 安装与使用
 
 1. 从 [最新版本](https://github.com/understandlxy/zotero-themes/releases/latest) 下载以 `.xpi` 结尾的文件。
-2. 在 Zotero 10 打开「工具 → 插件」，点击齿轮，选择「从文件安装插件」，选中下载的 XPI。已安装的用户也可以在齿轮菜单里选择「检查更新」。
+2. 在 Zotero 10 或 11 中打开「工具 → 插件」，点击齿轮，选择「从文件安装插件」，选中下载的 XPI。已安装的用户也可以在齿轮菜单里选择「检查更新」。
 3. 打开「设置 → Zotero Themes」。展开「文库外观」调整主题和列表，展开「插件图标」查看或关闭卡通图标。设置立即生效。
 
 从 1.1.6 起，首次安装或从旧版升级时，如果插件的自动更新为「默认」，会将其设为「开启」。已选「关闭」的用户保留原选择。可在插件管理器中随时更改。
 
-**新安装时只默认开启卡通图标。** 文库沿用 Zotero 当前的明暗模式和原生列表样式。升级会保留已有选择。想只换图标，保持下图的「系统主题」和「系统列表样式」即可。
+**新安装时只默认开启卡通图标。** 文库沿用 Zotero 当前的明暗模式和原生列表样式。升级会保留已有选择。想只换图标，保持「系统主题」和「系统列表样式」即可。
 
-![系统主题、原生列表和已开启的卡通图标，示例为浅色模式](docs/system-light.png)
+[查看默认设置与图标预览](docs/system-light.png)
+
+### 调节主题浓度
+
+将鼠标移到主题卡片底部的名称上，拖动滑块即可预览效果。向左拖，浅色主题逐渐接近白色，深色主题逐渐接近深灰色。拖到最右端的 **100%** 可恢复原配色。移开鼠标后，滑块会收起。
+
+![将薄荷绿的浓度调到 66%，保留系统列表样式](docs/theme-opacity.png)
+
+六款内置主题和每张自定义卡片都单独记住浓度。可以把白天用的薄荷绿调淡，同时保留石墨夜蓝的原配色。
+
+### 创建自己的主题
+
+在「设置 → Zotero Themes → 文库外观」选择 **自定义主题**，点击 **新建主题**。已有卡片保留在上方，选色面板在下方展开。
+
+1. 拖动彩虹条选择色相，在色块中调整明暗和饱和度。也可以输入色码，如 `#346CB1`。
+2. 选择「浅色」或「深色」，新主题默认为浅色。名称可留空，卡片会显示色码。
+3. 点击「添加主题」保存并应用。插件会根据主色生成工具栏、侧栏和选中项的配色。
+
+![手动选色创建远山蓝，已有的雨后青竹和暮光紫保留在上方](docs/theme-custom.png)
+
+将鼠标移到卡片上，点击铅笔即可从原来的颜色继续编辑。点击「保存修改」会保留卡片顺序和浓度。要删除卡片，点击右上角的 × 并确认。[查看深色主题编辑示例](docs/theme-dark.png)
+
+### 让 AI 帮你选色
+
+1. 在新建或编辑面板中选好浅色或深色，点击 **让AI设计一个**，插件会把提示词复制到剪贴板。
+2. 把提示词发给你常用的 AI，再将回复粘贴回左侧文本框。右侧会显示色块、色码和名称，可以继续微调。
+3. 满意后点击「添加主题」或「保存修改」。想试其他配色，点击 **换灵感并复制**，把新提示词发给 AI。
+
+![将名称和六位色码分两行粘贴，右侧预览远山蓝](docs/theme-ai.png)
+
+插件只在本地生成提示词和识别回复，无需配置 API 密钥。你决定把提示词发给谁。提示词会轮换 12 个色系和 17 个场景，AI 的实际回答可能相似。
 
 ### 搭配主题、列表和图标
 
@@ -42,7 +73,7 @@
 
 | 设置 | 插件提供的选项 | 恢复原样 |
 | --- | --- | --- |
-| 主题配色 | 浅海蓝、薄荷绿、奶油白、雾霭紫、樱花粉、石墨夜蓝 | 切回「系统主题」 |
+| 主题配色 | 浅海蓝、薄荷绿、奶油白、雾霭紫、樱花粉、石墨夜蓝，也可自定义 | 切回「系统主题」 |
 | 文献列表 | 隔行浅色、细分隔线、纯色选中 | 切回「系统列表样式」 |
 | 插件图标 | 为 19 款插件提供卡通图标，只需安装自己用到的插件 | 取消勾选「使用卡通插件图标」 |
 
@@ -63,7 +94,7 @@
 ### 明暗模式与恢复
 
 - 从 1.1.13 起，在「设置 → 常规 → 配色方案」中选择「插件主题」，可以恢复上次使用的插件配色。首次使用默认选中浅海蓝。选择「自动」「浅色」或「深色」会退出插件配色，保留列表样式和图标设置。
-- 浅色插件主题会暂时将 Zotero 切至浅色，石墨夜蓝会切至深色。设置窗口、支持的菜单、插件市场主窗口和快捷设置的「弹窗管理」也会使用主题配色。系统绘制的菜单和标题栏可能保留原色。
+- 浅色主题会暂时将 Zotero 切至浅色，石墨夜蓝和深色自定义主题会切至深色。设置窗口、支持的菜单、插件市场主窗口和快捷设置的「弹窗管理」也会使用主题配色。系统绘制的菜单和标题栏可能保留原色。
 - 直接切回「系统主题」可恢复之前的浅色、深色或自动设置。点击系统主题卡片、使用日月按钮或在 Zotero 设置中手动切换明暗时，插件会尊重新的选择。要重新跟随操作系统，请在 Zotero 常规设置中选择「自动」。
 - 切换主题不会重置列表样式和图标开关。图标随安装包提供，插件不会改写文献、分类、附件、PDF 或笔记。
 
@@ -94,7 +125,7 @@
 ### Install and customize
 
 1. Download the `.xpi` file from the [latest release](https://github.com/understandlxy/zotero-themes/releases/latest).
-2. In Zotero 10, open **Tools → Plugins → gear → Install Plugin From File**. Select the XPI. To upgrade, choose **Check for Updates** in the same menu.
+2. In Zotero 10 or 11, open **Tools → Plugins → gear → Install Plugin From File**. Select the XPI. To upgrade, choose **Check for Updates** in the same menu.
 3. Open **Settings → Zotero Themes**. Expand **Library appearance** or **Add-on icons**. Changes take effect immediately.
 
 Starting with 1.1.6, the first installation or upgrade switches this add-on’s automatic updates from Default to On. An explicit Off is preserved. You can change this later in the Plugins Manager.
@@ -102,7 +133,10 @@ Starting with 1.1.6, the first installation or upgrade switches this add-on’s 
 **Only cartoon icons are enabled on a fresh install.** Zotero keeps its current appearance and native list style. Upgrades preserve your choices.
 
 - **Plugin themes** offers Ocean blue, Mint, Cream, Misty violet, Cherry pink and Graphite blue. The palette also applies to supported menus, settings, the PDF reader controls, note toolbar and Better Notes outline. Zotero controls the colors of PDF pages and note content.
-- **System themes** restores the previous light, dark or automatic setting. Graphite blue temporarily switches Zotero to dark mode and the other palettes use light mode. Manually switching modes exits the plugin palette and keeps your new choice. Select Automatic in Zotero’s General settings to follow your operating system again.
+- **[Theme intensity](docs/theme-opacity.png)** is saved separately for each built-in and custom card. Hover over its name and drag left to fade toward white or dark gray. Drag right to 100% for the original colors.
+- **[Custom themes](docs/theme-custom.png)** → **New theme** opens the color picker. Drag to choose a color or enter a hex code, choose Light or Dark and optionally add a name. Click **Add theme** to apply it. The pencil lets you edit an existing card without losing its intensity. Click × and confirm to delete it.
+- **[Design with AI](docs/theme-ai.png)** copies a prompt for the selected mode. Send it to an AI of your choice and paste its two-line reply into the left box. Review the name and color on the right before saving. **Copy new idea** changes the color family and scene. The add-on handles prompts and replies locally and requires no API key.
+- **System themes** restores the previous light, dark or automatic setting. Graphite blue and [dark custom themes](docs/theme-dark.png) temporarily switch Zotero to dark mode. Manually switching modes exits the plugin palette and keeps your new choice. Select Automatic in Zotero’s General settings to follow your operating system again.
 - **Plugin list styles** offers Striped, Fine dividers and Solid selection. Choose **System list style** to keep the native layout with any theme.
 - **Add-on icons** shows [all 19 supported add-ons](docs/appearance-settings.png). Icons appear only at supported entry points for installed add-ons. Turn them off independently of the theme and list style.
 

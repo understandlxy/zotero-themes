@@ -52,3 +52,45 @@ zt-light-title = Light mode
 zt-dark-title = Dark mode
 zt-light-summary = Zotero light
 zt-dark-summary = Zotero dark
+zt-mode-custom =
+    .label = Custom themes
+zt-custom-new = New theme
+zt-custom-name = Theme name (optional)
+zt-custom-hex = Hex color
+zt-custom-pad = Drag to choose saturation and brightness
+zt-custom-hue = Hue
+zt-custom-light =
+    .label = Light
+zt-custom-dark =
+    .label = Dark
+zt-custom-add = Add theme
+zt-custom-cancel = Cancel
+zt-custom-delete = Delete
+zt-custom-edit =
+    .title = Edit theme
+    .aria-label = Edit theme { $name }
+zt-custom-save = Save changes
+zt-custom-confirm = Delete this theme?
+zt-custom-invalid = Enter a 3- or 6-digit hex color, e.g. #258067
+
+zt-ai-start = Design with AI
+zt-ai-back = Pick manually
+zt-ai-copy = Copy new idea
+zt-ai-copied = Send the copied { $hue } prompt to AI and paste its reply.
+zt-ai-changed = Mode changed. Copy the new prompt.
+zt-ai-failed = Copy the prompt below manually
+zt-ai-input =
+    .placeholder = Paste the AI reply here
+    .aria-label = AI theme reply
+zt-ai-ready = Name and color filled in. You can edit both.
+zt-ai-error = Paste two lines, e.g. “Name: Pine Mist” followed by “Color: #397562”.
+zt-ai-light = Design one light theme for Zotero. Choose a medium-dark accent for buttons and selections that stands out against white.
+zt-ai-dark = Design one dark theme for Zotero. Choose a soft medium-light accent for buttons and selections that stands out against dark gray.
+zt-ai-hues = vermilion|warm orange|golden yellow|yellow-green|grass green|emerald|teal|lake blue|indigo|violet|magenta|rose
+zt-ai-scenes = ten minutes before curtain rise at an old theater|a rocky shore at low tide|pottery emerging from the kiln|an outdoor fruit market at dawn|the window of the last tram|opening an antique atlas|rooftops after the rain|an afternoon in a glass studio|the night shift at a mountain observatory|a tailor's rack of thread spools|the first boat crossing a river|a photograph emerging in a darkroom|a street corner before the bakery opens|the dome of a botanical greenhouse|a basement jazz rehearsal|wind patterns on sand dunes|a carousel as the lights go out
+zt-ai-prompt =
+    Stay in the %HUE% color family. Draw inspiration from a small, easily missed detail in this scene: %SCENE%. Vary the undertone and saturation for comfortable long reading sessions.
+    Consider three distinct names and return only the most evocative one, in English, up to three words and 32 characters. Avoid copying the scene or simply pairing an object with a color word. Avoid names and colors similar to earlier suggestions in this conversation.
+    Return only two plain text lines. Replace Theme name with your name for the theme and RRGGBB with six hexadecimal digits, keeping the #. Omit explanations, numbering, quotes and code fences.
+    Name: Theme name
+    Color: #RRGGBB

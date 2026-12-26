@@ -19,7 +19,7 @@ target = manifest["applications"]["zotero"]
 assert re.fullmatch(r"\d+\.\d+\.\d+", version)
 
 files = {name: addon / name for name in (
-    "bootstrap.js", "manifest.json", "prefs.js", "preferences.xhtml", "theme.svg", "previews.svg",
+    "bootstrap.js", "custom.js", "manifest.json", "prefs.js", "preferences.xhtml", "theme.svg", "previews.svg",
     "_locales/en/messages.json", "_locales/zh_CN/messages.json", "_locales/zh_TW/messages.json",
     "locale/en-US/zotero-themes.ftl", "locale/zh-CN/zotero-themes.ftl",
     "locale/zh-TW/zotero-themes.ftl",

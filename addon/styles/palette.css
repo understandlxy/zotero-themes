@@ -1,99 +1,129 @@
 /* Reuse one palette across the library and supported secondary windows. */
 @media not (forced-colors: active) {
+  :root[data-zt-palette="custom"] { --zt-mode: light; }
   :root[data-zt-palette="blue"] {
-    --zt-bar: #d6e6f9;
-    --zt-rail: #e9f2fc;
-    --zt-toolbar: #f1f7ff;
-    --zt-bg: #ffffff;
-    --zt-stripe: #f2f7fd;
-    --zt-line: #c9daed;
-    --zt-focus: #cce3ff;
-    --zt-accent: #346db5;
-    --zt-ink: #20344b;
-    --zt-sub: #536b86;
-    --zt-strong: #154a8c;
-    --zt-tile: #f8fbff;
+    --zt-src-bar: #d6e6f9;
+    --zt-src-rail: #e9f2fc;
+    --zt-src-toolbar: #f1f7ff;
+    --zt-src-bg: #ffffff;
+    --zt-src-stripe: #f2f7fd;
+    --zt-src-line: #c9daed;
+    --zt-src-focus: #cce3ff;
+    --zt-src-accent: #346db5;
+    --zt-src-ink: #20344b;
+    --zt-src-sub: #536b86;
+    --zt-src-strong: #154a8c;
+    --zt-src-tile: #f8fbff;
     --zt-mode: light;
   }
 
   :root[data-zt-palette="mint"] {
-    --zt-bar: #cde8df;
-    --zt-rail: #e5f3eb;
-    --zt-toolbar: #eef9f4;
-    --zt-bg: #fefffd;
-    --zt-stripe: #f0f8f3;
-    --zt-line: #c5dfd5;
-    --zt-focus: #bde7d8;
-    --zt-accent: #258067;
-    --zt-ink: #1d3a36;
-    --zt-sub: #496c64;
-    --zt-strong: #125742;
-    --zt-tile: #f7fcf9;
+    --zt-src-bar: #cde8df;
+    --zt-src-rail: #e5f3eb;
+    --zt-src-toolbar: #eef9f4;
+    --zt-src-bg: #fefffd;
+    --zt-src-stripe: #f0f8f3;
+    --zt-src-line: #c5dfd5;
+    --zt-src-focus: #bde7d8;
+    --zt-src-accent: #258067;
+    --zt-src-ink: #1d3a36;
+    --zt-src-sub: #496c64;
+    --zt-src-strong: #125742;
+    --zt-src-tile: #f7fcf9;
     --zt-mode: light;
   }
 
   :root[data-zt-palette="cream"] {
-    --zt-bar: #efdec3;
-    --zt-rail: #f7efdf;
-    --zt-toolbar: #fbf5e9;
-    --zt-bg: #fffdf6;
-    --zt-stripe: #faf4e8;
-    --zt-line: #e3d3b9;
-    --zt-focus: #f5deae;
-    --zt-accent: #a76221;
-    --zt-ink: #403328;
-    --zt-sub: #78634c;
-    --zt-strong: #79400d;
-    --zt-tile: #fffbf1;
+    --zt-src-bar: #efdec3;
+    --zt-src-rail: #f7efdf;
+    --zt-src-toolbar: #fbf5e9;
+    --zt-src-bg: #fffdf6;
+    --zt-src-stripe: #faf4e8;
+    --zt-src-line: #e3d3b9;
+    --zt-src-focus: #f5deae;
+    --zt-src-accent: #a76221;
+    --zt-src-ink: #403328;
+    --zt-src-sub: #78634c;
+    --zt-src-strong: #79400d;
+    --zt-src-tile: #fffbf1;
     --zt-mode: light;
   }
 
   :root[data-zt-palette="iris"] {
-    --zt-bar: #dfdcfa;
-    --zt-rail: #f0eefb;
-    --zt-toolbar: #f6f4ff;
-    --zt-bg: #ffffff;
-    --zt-stripe: #f6f5fd;
-    --zt-line: #dbd7ee;
-    --zt-focus: #ded6ff;
-    --zt-accent: #7259c1;
-    --zt-ink: #322f4b;
-    --zt-sub: #686083;
-    --zt-strong: #503a9b;
-    --zt-tile: #fcfaff;
+    --zt-src-bar: #dfdcfa;
+    --zt-src-rail: #f0eefb;
+    --zt-src-toolbar: #f6f4ff;
+    --zt-src-bg: #ffffff;
+    --zt-src-stripe: #f6f5fd;
+    --zt-src-line: #dbd7ee;
+    --zt-src-focus: #ded6ff;
+    --zt-src-accent: #7259c1;
+    --zt-src-ink: #322f4b;
+    --zt-src-sub: #686083;
+    --zt-src-strong: #503a9b;
+    --zt-src-tile: #fcfaff;
     --zt-mode: light;
   }
 
   :root[data-zt-palette="rose"] {
-    --zt-bar: #f6dce3;
-    --zt-rail: #fcedf0;
-    --zt-toolbar: #fff4f5;
-    --zt-bg: #fffdfd;
-    --zt-stripe: #fdf3f5;
-    --zt-line: #efd2da;
-    --zt-focus: #f8cfdb;
-    --zt-accent: #b64f74;
-    --zt-ink: #482d3b;
-    --zt-sub: #805868;
-    --zt-strong: #8a3053;
-    --zt-tile: #fffbfc;
+    --zt-src-bar: #f6dce3;
+    --zt-src-rail: #fcedf0;
+    --zt-src-toolbar: #fff4f5;
+    --zt-src-bg: #fffdfd;
+    --zt-src-stripe: #fdf3f5;
+    --zt-src-line: #efd2da;
+    --zt-src-focus: #f8cfdb;
+    --zt-src-accent: #b64f74;
+    --zt-src-ink: #482d3b;
+    --zt-src-sub: #805868;
+    --zt-src-strong: #8a3053;
+    --zt-src-tile: #fffbfc;
     --zt-mode: light;
   }
 
   :root[data-zt-palette="dark"] {
-    --zt-bar: #182130;
-    --zt-rail: #202b3c;
-    --zt-toolbar: #253245;
-    --zt-bg: #17202e;
-    --zt-stripe: #1e293a;
-    --zt-line: #354357;
-    --zt-focus: #274c69;
-    --zt-accent: #80ccfc;
-    --zt-ink: #e1eaf6;
-    --zt-sub: #a8bbd2;
-    --zt-strong: #bbe3ff;
-    --zt-tile: #253346;
+    --zt-src-bar: #182130;
+    --zt-src-rail: #202b3c;
+    --zt-src-toolbar: #253245;
+    --zt-src-bg: #17202e;
+    --zt-src-stripe: #1e293a;
+    --zt-src-line: #354357;
+    --zt-src-focus: #274c69;
+    --zt-src-accent: #80ccfc;
+    --zt-src-ink: #e1eaf6;
+    --zt-src-sub: #a8bbd2;
+    --zt-src-strong: #bbe3ff;
+    --zt-src-tile: #253346;
     --zt-mode: dark;
+    --zt-base-bar: #242424;
+    --zt-base-rail: #303030;
+    --zt-base-toolbar: #292929;
+    --zt-base-bg: #202020;
+    --zt-base-stripe: #292929;
+    --zt-base-line: #494949;
+    --zt-base-focus: #374d72;
+    --zt-base-accent: #85afff;
+    --zt-base-ink: #f3f5fa;
+    --zt-base-sub: #bcc3cf;
+    --zt-base-strong: #d3e3ff;
+    --zt-base-tile: #303030;
+  }
+
+  /* Blend opaque surfaces, text and selection colors independently. Never
+     fade an entire window or its contents. The native scheme remains fixed. */
+  :root[data-zt-palette] {
+    --zt-bar: color-mix(in srgb, var(--zt-src-bar) var(--zt-strength, 100%), var(--zt-base-bar, #ffffff));
+    --zt-rail: color-mix(in srgb, var(--zt-src-rail) var(--zt-strength, 100%), var(--zt-base-rail, #ffffff));
+    --zt-toolbar: color-mix(in srgb, var(--zt-src-toolbar) var(--zt-strength, 100%), var(--zt-base-toolbar, #ffffff));
+    --zt-bg: color-mix(in srgb, var(--zt-src-bg) var(--zt-strength, 100%), var(--zt-base-bg, #ffffff));
+    --zt-stripe: color-mix(in srgb, var(--zt-src-stripe) var(--zt-strength, 100%), var(--zt-base-stripe, #f5f5f5));
+    --zt-line: color-mix(in srgb, var(--zt-src-line) var(--zt-strength, 100%), var(--zt-base-line, #d9d9d9));
+    --zt-focus: color-mix(in srgb, var(--zt-src-focus) var(--zt-strength, 100%), var(--zt-base-focus, #e7e9ed));
+    --zt-accent: color-mix(in srgb, var(--zt-src-accent) var(--zt-strength, 100%), var(--zt-base-accent, #526071));
+    --zt-ink: color-mix(in srgb, var(--zt-src-ink) var(--zt-strength, 100%), var(--zt-base-ink, #262626));
+    --zt-sub: color-mix(in srgb, var(--zt-src-sub) var(--zt-strength, 100%), var(--zt-base-sub, #60646a));
+    --zt-strong: color-mix(in srgb, var(--zt-src-strong) var(--zt-strength, 100%), var(--zt-base-strong, #303946));
+    --zt-tile: color-mix(in srgb, var(--zt-src-tile) var(--zt-strength, 100%), var(--zt-base-tile, #ffffff));
   }
 
   /* XUL menus use the popup panel for the background and shadow. */

@@ -1,6 +1,9 @@
 const BRANCH = "extensions.zoterothemes.";
 const NATIVE_SCHEME = "browser.theme.toolbar-theme";
 const PALETTES = ["blue", "mint", "cream", "iris", "rose", "dark"];
+const STRENGTH = BRANCH + "strength.";
+const CUSTOM_CARDS = BRANCH + "customCards";
+const CUSTOM_SELECTION = BRANCH + "customPalette";
 const LIST_STYLES = ["stripe", "lines", "solid"];
 const READING_FRAMES = new Map([
   ["resource://zotero/reader/reader.html", "reader"],
@@ -32,7 +35,168 @@ function helpLanguage(tag) {
 function createTheme({ id, version }) {
   const attached = new Map();
   let active = false;
-  let icons, palette, list;
+  let icons, palette, list, customMode;
+  const custom = {};
+  Services.scriptloader.loadSubScript("chrome://zotero-themes/content/custom.js", custom);
+  let cards = new Map();
+  const darkPalette = name => name === "dark" || cards.get(name)?.dark;
+  function selectCard(name) {
+    if (customMode && cards.has(name)) prefs.setStringPref(CUSTOM_SELECTION, name);
+    else if (!customMode && PALETTES.includes(name)) prefs.setStringPref(BRANCH + "commonPalette", name);
+  }
+  function storeCards(values, next) {
+    if (!customMode) return;
+    const saved = values.map(({ id, name, hex, dark }) => ({ id, name, hex, dark }));
+    const previous = cards;
+    prefs.setStringPref(CUSTOM_CARDS, JSON.stringify(saved));
+    if (next) selectCard(next);
+    else prefs.clearUserPref(CUSTOM_SELECTION);
+    for (const id of previous.keys()) {
+      if (!cards.has(id)) prefs.clearUserPref(STRENGTH + id);
+    }
+  }
+  function loadCards() {
+    const next = custom.readCards(prefs.getStringPref(CUSTOM_CARDS, "[]"));
+    for (const record of attached.values()) record.sliders?.invalidate(palette);
+    for (const id of cards.keys()) if (!next.has(id)) strengths.delete(id);
+    for (const id of next.keys()) if (!strengths.has(id)) strengths.set(id, readStrength(id));
+    cards = next;
+  }
+  function applyCustom(root, record, card) {
+    if (record.customCard === card || !root) return;
+    if (card) {
+      for (const [name, color] of Object.entries(card.colors)) root.style.setProperty("--zt-src-" + name, color);
+    } else if (record.customCard) {
+      for (const name of Object.keys(record.customCard.colors)) root.style.removeProperty("--zt-src-" + name);
+    }
+    record.customCard = card;
+  }
+  // Store hundredths of a percent. A missing value preserves the original theme.
+  const strengths = new Map();
+  function readStrength(name) {
+    const value = prefs.getIntPref(STRENGTH + name, 10000);
+    return value >= 0 && value <= 10000 ? value : 10000;
+  }
+
+  function paintStrength(node, value) {
+    const css = value === 10000 ? "" : value / 100 + "%";
+    if (node.style.getPropertyValue("--zt-strength") !== css) {
+      node.style.setProperty("--zt-strength", css);
+    }
+  }
+
+  function refreshStrength(name) {
+    for (const [doc, record] of attached) {
+      if (record.win.closed || record.win.document !== doc || !doc.documentElement) continue;
+      if (name === palette && record.style !== "manager") {
+        paintStrength(doc.documentElement, strengths.get(name));
+      }
+      record.sliders?.refresh(name);
+    }
+  }
+
+  function bindStrengths(host, record, live) {
+    if (record.sliders?.host === host) return;
+    record.sliders?.dispose();
+    const group = host.querySelector("#zt-palette");
+    if (!group) return;
+    const win = record.win;
+    const create = tag => host.ownerDocument.createElementNS("http://www.w3.org/1999/xhtml", tag);
+    const grid = create("div");
+    grid.id = "zt-strengths";
+    grid.className = "zt-grid";
+    const controls = new Map();
+    const language = helpLanguage(Zotero.locale || Services.locale.appLocaleAsBCP47);
+    const suffix = language === "zh-CN" ? "主题色浓度" : language === "zh-TW" ? "主題色濃度" : " theme strength";
+    function makeStrip(name, card, label) {
+      const strip = create("div"), input = create("input"), number = create("span");
+      strip.className = "zt-strip";
+      input.type = "range";
+      input.min = "0";
+      input.max = "100";
+      input.step = "any";
+      input.dataset.palette = name;
+      input.setAttribute("aria-label", label + suffix);
+      number.className = "zt-number";
+      number.setAttribute("aria-hidden", "true");
+      controls.set(name, { card, input, number });
+      strip.append(input, number);
+      refresh(name);
+      return strip;
+    }
+    for (const name of PALETTES) {
+      const card = group.querySelector('radio[value="' + name + '"]');
+      grid.append(makeStrip(name, card, card.getAttribute("label")));
+    }
+    function refresh(name) {
+      if (!controls.has(name)) return;
+      const { card, input, number } = controls.get(name);
+      const value = strengths.get(name);
+      if (Math.round(input.valueAsNumber * 100) !== value) input.value = String(value / 100);
+      const text = Math.round(value / 100) + "%";
+      if (number.textContent !== text) {
+        number.textContent = text;
+        input.setAttribute("aria-valuetext", text);
+      }
+      paintStrength(card, value);
+    }
+    let frame = null, pending = null;
+    function cancel() {
+      if (frame !== null) win.cancelAnimationFrame(frame);
+      pending = frame = null;
+    }
+    function preview() {
+      frame = null;
+      if (!pending || !live() || !host.isConnected || palette !== pending) return;
+      refreshStrength(pending);
+    }
+    function adjust(event) {
+      const input = event.target;
+      const name = input.dataset?.palette;
+      if (!live() || !host.isConnected || !palette || controls.get(name)?.input !== input) return;
+      if (event.type === "input") {
+        // Selecting another card invalidates any uncommitted drag via settings.
+        if (palette !== name) selectCard(name);
+        if (palette !== name) return;
+        pending = name;
+        strengths.set(name, Math.round(input.valueAsNumber * 100));
+        if (frame === null) frame = win.requestAnimationFrame(preview);
+      } else if (pending === name && palette === name) {
+        cancel();
+        refreshStrength(name);
+        if (readStrength(name) !== strengths.get(name)) {
+          prefs.setIntPref(STRENGTH + name, strengths.get(name));
+        }
+      }
+    }
+    host.addEventListener("input", adjust);
+    host.addEventListener("change", adjust);
+    group.after(grid);
+    const editor = custom.mountCustom(host, {
+      live, create, makeStrip, forgetStrip: name => controls.delete(name), select: selectCard, store: storeCards,
+      getSprite: () => Zotero.File.getContentsFromURLAsync("chrome://zotero-themes/content/previews.svg"),
+      copyText: text => Zotero.Utilities.Internal.copyTextToClipboard(text),
+    });
+    editor.update(cards, palette, customMode);
+    record.sliders = {
+      host, refresh,
+      update() { editor.update(cards, palette, customMode); },
+      invalidate(name) {
+        if (!pending || pending !== name) return;
+        cancel();
+        strengths.set(name, readStrength(name));
+        refreshStrength(name);
+      },
+      dispose() {
+        host.removeEventListener("input", adjust);
+        host.removeEventListener("change", adjust);
+        if (pending) this.invalidate(pending);
+        editor.dispose();
+        grid.remove();
+        for (const { card } of controls.values()) paintStrength(card, 10000);
+      },
+    };
+  }
 
   function choice(key, options, fallback = "native") {
     const value = Services.prefs.getStringPref(BRANCH + key, fallback);
@@ -78,7 +242,7 @@ function createTheme({ id, version }) {
 
   function updatePreview(doc, record) {
     const native = record.scheme.matches ? "dark" : "light";
-    setAttribute(doc.documentElement, "data-zt-preview", palette || "original-" + native);
+    setAttribute(doc.documentElement, "data-zt-preview", cards.has(palette) ? "custom" : palette || "original-" + native);
     for (const side of ["light", "dark"]) {
       const card = doc.getElementById("zt-" + side);
       if (card) setAttribute(card, "aria-pressed", String(side === native));
@@ -150,6 +314,7 @@ function createTheme({ id, version }) {
       }
       if (event.target.id !== "zt-theme" || !live()) return;
       record.onScheme();
+      bindStrengths(event.target, record, live);
       const language = helpLanguage(Zotero.locale || Services.locale.appLocaleAsBCP47);
       if (!language || record.help?.host === event.target) return;
       record.help?.dispose();
@@ -168,6 +333,8 @@ function createTheme({ id, version }) {
     doc.addEventListener("load", record.onLoad, true);
     doc.addEventListener("click", record.onCard);
     bindGeneral(doc, record, live);
+    const host = doc.getElementById("zt-theme");
+    if (host) bindStrengths(host, record, live);
   }
 
   function setAttribute(root, name, value) {
@@ -205,7 +372,10 @@ function createTheme({ id, version }) {
     }
     if (style === "manager") return;
     const root = doc.documentElement;
-    setAttribute(root, "data-zt-palette", palette);
+    const card = cards.get(palette);
+    applyCustom(root, record, card);
+    setAttribute(root, "data-zt-palette", card ? (card.dark ? "dark" : "custom") : palette);
+    paintStrength(root, palette ? strengths.get(palette) : 10000);
     sheet(record, "palette", Boolean(palette));
     if (style === "main") {
       setAttribute(root, "data-zt-list", list);
@@ -218,6 +388,7 @@ function createTheme({ id, version }) {
       sheet(record, "windows", Boolean(palette));
       if (style === "prefs") {
         record.general?.refresh();
+        record.sliders?.update();
         updatePreview(doc, record);
       }
     }
@@ -229,6 +400,7 @@ function createTheme({ id, version }) {
     attached.delete(doc);
     const { win, unload, sheets, style } = record;
     if (style === "prefs") {
+      record.sliders?.dispose();
       record.general?.dispose();
       record.help?.dispose();
       record.scheme.removeEventListener("change", record.onScheme);
@@ -239,6 +411,8 @@ function createTheme({ id, version }) {
     if (win.closed || win.document !== doc) return;
     if (style === "prefs") doc.documentElement?.removeAttribute("data-zt-preview");
     if (style !== "manager") {
+      applyCustom(doc.documentElement, record, undefined);
+      doc.documentElement?.style.removeProperty("--zt-strength");
       doc.documentElement?.removeAttribute("data-zt-palette");
       doc.documentElement?.removeAttribute(style === "main" ? "data-zt-list" : "data-zt-window");
     }
@@ -319,7 +493,7 @@ function createTheme({ id, version }) {
       }
       return;
     }
-    const target = selected === "dark" ? 0 : 1;
+    const target = darkPalette(selected) ? 0 : 1;
     if (current === target || ![0, 1, 2].includes(current)) return;
     const original = saved ? saved[1] : prefs.prefHasUserValue(NATIVE_SCHEME) ? current : "default";
     prefs.setStringPref(backupKey, original + ":" + target);
@@ -338,13 +512,36 @@ function createTheme({ id, version }) {
   const settings = {
     observe(subject, topic, key) {
       if (!active || key === backupKey) return;
+      if (key?.startsWith(STRENGTH)) {
+        const name = key.slice(STRENGTH.length);
+        if (!strengths.has(name)) return;
+        for (const record of attached.values()) record.sliders?.invalidate(name);
+        const value = readStrength(name);
+        if (strengths.get(name) !== value) {
+          strengths.set(name, value);
+          refreshStrength(name);
+        }
+        return;
+      }
       const previousPalette = palette;
+      if (!key || key === CUSTOM_CARDS) loadCards();
       icons = Services.prefs.getBoolPref(BRANCH + "enabled", true);
-      palette = Services.prefs.getStringPref(BRANCH + "family", "zotero") === "common"
+      const family = prefs.getStringPref(BRANCH + "family", "zotero");
+      customMode = family === "custom";
+      palette = family === "common"
         ? choice("commonPalette", PALETTES, "blue") : null;
+      if (customMode) {
+        const selected = prefs.getStringPref(CUSTOM_SELECTION, "");
+        palette = cards.has(selected) ? selected : cards.keys().next().value || null;
+      }
       list = Services.prefs.getStringPref(BRANCH + "listFamily", "zotero") === "plugin"
         ? choice("pluginList", LIST_STYLES, "stripe") : null;
-      if (previousPalette !== palette) syncScheme(palette);
+      if (previousPalette !== palette || (customMode && key === CUSTOM_CARDS)) {
+        if (previousPalette && previousPalette !== palette) {
+          for (const record of attached.values()) record.sliders?.invalidate(previousPalette);
+        }
+        syncScheme(palette);
+      }
       for (const [doc, record] of attached) update(doc, record);
     },
   };
@@ -352,6 +549,7 @@ function createTheme({ id, version }) {
   return {
     start() {
       migrate();
+      for (const name of PALETTES) strengths.set(name, readStrength(name));
       active = true;
       prefs.addObserver(NATIVE_SCHEME, nativeScheme);
       prefs.addObserver(BRANCH, settings);

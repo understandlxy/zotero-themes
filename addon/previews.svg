@@ -8,6 +8,8 @@
     }
     #original-light:target ~ .sheets { --bar:#e8e8e8; --rail:#f2f2f2; --bg:#fff; --stripe:#f5f5f5; --focus:#d6e5fe; --accent:#4072e5; --line:#ddd; --sub:#66758b; }
     #original-dark:target ~ .sheets { --bar:#242424; --rail:#303030; --bg:#202020; --stripe:#292929; --focus:#374d72; --accent:#85afff; --line:#494949; --sub:#bcc3cf; }
+    #neutral-light:target ~ .sheets { --bar:#fff; --rail:#fff; --bg:#fff; --stripe:#f5f5f5; --line:#d9d9d9; --focus:#e7e9ed; --accent:#526071; --ink:#262626; --sub:#60646a; }
+    #neutral-dark:target ~ .sheets { --bar:#242424; --rail:#303030; --bg:#202020; --stripe:#292929; --line:#494949; --focus:#374d72; --accent:#85afff; --ink:#f3f5fa; --sub:#bcc3cf; }
     #blue:target ~ .sheets { --bar:#d6e6f9; --rail:#e9f2fc; --tools:#f1f7ff; --bg:#ffffff; --stripe:#f2f7fd; --line:#c9daed; --focus:#cce3ff; --accent:#346db5; --ink:#20344b; --sub:#536b86; --strong:#154a8c; }
     #mint:target ~ .sheets { --bar:#cde8df; --rail:#e5f3eb; --tools:#eef9f4; --bg:#fefffd; --stripe:#f0f8f3; --line:#c5dfd5; --focus:#bde7d8; --accent:#258067; --ink:#1d3a36; --sub:#496c64; --strong:#125742; }
     #cream:target ~ .sheets { --bar:#efdec3; --rail:#f7efdf; --tools:#fbf5e9; --bg:#fffdf6; --stripe:#faf4e8; --line:#e3d3b9; --focus:#f5deae; --accent:#a76221; --ink:#403328; --sub:#78634c; --strong:#79400d; }
@@ -26,6 +28,7 @@
     <path id="file" d="M1 0H5L8 3V10Q8 11 7 11H1Q0 11 0 10V1Q0 0 1 0Z"/>
   </defs>
   <g id="original-light"/><g id="original-dark"/>
+  <g id="neutral-light"/><g id="neutral-dark"/>
   <g id="blue"/><g id="mint"/><g id="cream"/><g id="iris"/><g id="rose"/><g id="dark"/>
   <g class="sheets">
     <!-- The upper quarter represents the library window. -->
