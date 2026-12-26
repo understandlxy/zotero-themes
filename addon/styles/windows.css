@@ -46,7 +46,7 @@
       border-color: var(--zt-line) !important;
     }
     & #zt-theme { --zt-border: var(--zt-line) !important; }
-    & #zt-theme :is(summary, #zt-help-open) {
+    & #zt-theme :is(summary, #zt-help-row) {
       background-color: var(--zt-rail) !important;
       color: var(--zt-strong) !important;
     }

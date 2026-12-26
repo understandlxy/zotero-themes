@@ -2,12 +2,40 @@
   <html:link rel="localization" href="zotero-themes.ftl"/>
 </linkset>
 <html:style>
-  #zt-theme { container-type: inline-size; line-height: 1.5; padding: 0 1px 10px;
-    --zt-border: color-mix(in srgb, currentColor 18%, transparent); }
-  #zt-theme details { margin: 0 0 10px; border: 1px solid var(--zt-border); border-radius: 8px; }
+  #zt-theme {
+    container-type: inline-size; line-height: 1.5; padding: 0 1px 10px;
+    --zt-card-radius: 8px;
+    --zt-border: color-mix(in srgb, currentColor 18%, transparent);
+  }
+  #zt-help-row {
+    display: flex; flex-wrap: wrap; align-items: center;
+    border: 1px solid var(--zt-border); border-radius: var(--zt-card-radius);
+    background: color-mix(in srgb, currentColor 2%, transparent);
+  }
+  #zt-update:not([hidden]) {
+    display: flex; align-items: center; margin-inline-start: auto;
+    padding-inline: 6px; min-height: 40px;
+    color: var(--zt-sub, var(--fill-secondary)); font-size: 12px;
+  }
+  #zt-update button {
+    appearance: none; display: inline-flex; align-items: center; justify-content: center;
+    font: inherit; background: transparent; color: inherit; border: none; box-shadow: none;
+    margin: 0; padding: 0; min-width: 0; min-height: 30px; border-radius: 6px;
+  }
+  #zt-update button:enabled { cursor: pointer; }
+  #zt-update button:enabled:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+  #zt-update button:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: -2px; }
+  #zt-update #zt-update-action { padding: 0 10px; opacity: 1; }
+  #zt-update[data-state="current"] #zt-update-action { color: light-dark(#24734b, #86dfad); }
+  #zt-update[data-state="available"] #zt-update-action { color: var(--zt-strong, LinkText); font-weight: 600; }
+  #zt-update[data-state="error"] #zt-update-action { color: light-dark(#a83c27, #ffa996); }
+  #zt-update .divider { height: 14px; border-inline-start: 1px solid var(--zt-line, var(--zt-border)); }
+  #zt-update-check { width: 32px; }
+  #zt-update-check:disabled { opacity: .55; }
+  #zt-theme details { margin: 0 0 10px; border: 1px solid var(--zt-border); border-radius: var(--zt-card-radius); }
   #zt-theme :is(summary, #zt-help-open) { display: flex; align-items: center; gap: 10px; min-height: 40px;
-    padding: 0 15px; list-style: none; cursor: pointer; border-radius: 7px;
-    background: color-mix(in srgb, currentColor 2%, transparent); }
+    padding: 0 15px; list-style: none; cursor: pointer; border-radius: 7px; }
+  #zt-theme summary { background: color-mix(in srgb, currentColor 2%, transparent); }
   #zt-theme :is(summary, #zt-help-open):hover { background: color-mix(in srgb, currentColor 6%, transparent); }
   #zt-theme :is(summary, #zt-help-open):focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 1px; }
   #zt-theme :is(summary, #zt-help-open) svg { flex: none; opacity: .72; }
@@ -140,10 +168,11 @@
   #zt-icons div { display: flex; align-items: center; gap: 8px; padding: 6px 8px; line-height: 1.3;
     background: color-mix(in srgb, currentColor 5%, transparent); border-radius: 6px; }
   #zt-theme #zt-help-open {
-    appearance: none; box-sizing: border-box; width: 100%; min-width: 0; min-height: 42px; height: auto;
+    appearance: none; flex: 1 1 auto; min-width: 0; height: auto;
     font: inherit; font-weight: 600; color: inherit; justify-content: flex-start; text-align: start;
-    border: 1px solid var(--zt-border); border-radius: 8px; margin: 0; box-shadow: none;
+    border: none; margin: 0; box-shadow: none;
   }
+  #zt-theme #zt-help-open:not(:hover) { background: transparent; }
   #zt-help a:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
   #zt-help-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 9px;
     font-size: .93em; color: var(--zt-sub, var(--fill-secondary)); }
@@ -264,6 +293,18 @@
       </html:div>
     </html:div>
   </html:details>
+  <html:div id="zt-update" hidden="hidden">
+    <html:span id="zt-update-version"></html:span>
+    <html:button type="button" id="zt-update-action" aria-live="polite" disabled="disabled"></html:button>
+    <html:span class="divider" aria-hidden="true"></html:span>
+    <html:button type="button" id="zt-update-check" disabled="disabled">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20"
+           fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+           aria-hidden="true">
+        <path d="M16.5 3.5v5h-5 M16.3 8a6.6 6.6 0 1 0-.7 5.5"/>
+      </svg>
+    </html:button>
+  </html:div>
   <html:footer>
     <label id="zt-star" is="zotero-text-link" href="https://github.com/understandlxy/zotero-themes" data-l10n-id="zt-star" value="⭐ Star Zotero Themes on GitHub"/>
     <label is="zotero-text-link" href="https://github.com/understandlxy/zotero-themes/issues/new" data-l10n-id="zt-request" value="🎨 Request an icon"/>

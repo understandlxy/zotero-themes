@@ -38,7 +38,11 @@ function mountHelp(host, { id, version, language, AddonManager, live, openURL })
   const section = add(host, "section", "", "help");
   section.lang = language;
   add(section, "h3", t("帮助与交流", "說明與交流"));
-  const open = add(section, "button", "", "help-open");
+  // Keep the dialog trigger and update controls as independent keyboard targets.
+  const row = add(section, "div", "", "help-row");
+  const open = add(row, "button", "", "help-open");
+  const bar = host.querySelector("#zt-update");
+  row.appendChild(bar);
   open.setAttribute("aria-haspopup", "dialog");
   const svgNS = "http://www.w3.org/2000/svg";
   const icon = doc.createElementNS(svgNS, "svg");
@@ -109,7 +113,7 @@ function mountHelp(host, { id, version, language, AddonManager, live, openURL })
 
 
   const url = "chrome://zotero-themes/content/help/window.xhtml";
-  let dialog, pending, disposed = false;
+  let dialog, disposed = false;
   function show() {
     if (disposed || !live()) return;
     if (dialog && !dialog.closed) {
@@ -131,8 +135,6 @@ function mountHelp(host, { id, version, language, AddonManager, live, openURL })
   function populate(win) {
     const page = win.document;
     const get = key => page.getElementById("zt-" + key);
-    const valid = () => !disposed && dialog === win && !win.closed && live() &&
-      win.document === page && host.isConnected;
     win.addEventListener("unload", () => {
       if (dialog === win) dialog = null;
     }, { once: true });
@@ -157,68 +159,66 @@ function mountHelp(host, { id, version, language, AddonManager, live, openURL })
     }
     get("help-hint").textContent = t("从左到右扫码加入 QQ 交流群、进入闲鱼店铺或关注小红书",
       "由左至右掃碼加入 QQ 交流群、前往閒魚店鋪或追蹤小紅書");
-
-    const bar = get("help-update");
-    const installed = get("update-version");
-    const action = get("update-action");
-    const check = get("update-check");
-    installed.textContent = "v" + version;
-    check.title = t("检查更新", "檢查更新");
-    check.setAttribute("aria-label", check.title);
-    let available;
-    function render(state, label, hint = label) {
-      bar.dataset.state = state;
-      action.textContent = label;
-      action.title = hint;
-      action.disabled = state !== "available" && state !== "error";
-      check.disabled = state === "busy";
-    }
-
-    // A reopened window can join an in-flight check. Only the live window
-    // owns its controls, and only the explicit update action starts an install.
-    async function run(install) {
-      if (!valid()) return;
-      available = null;
-      try {
-        if (!pending) {
-          const task = install ? install.install() : checkThemeUpdate(AddonManager, id);
-          pending = { install, task };
-        }
-        const job = pending;
-        render("busy", job.install ? t("正在安装…", "正在安裝…") : t("正在检查…", "正在檢查…"));
-        const result = await job.task;
-        if (!valid()) return;
-        if (job.install) {
-          installed.textContent = "v" + job.install.version;
-          render("current", "✓ 已更新");
-        } else if (result) {
-          available = result;
-          render("available", "立即更新 " + result.version);
-        } else {
-          render("current", "✓ 已是最新");
-        }
-      } catch {
-        if (valid()) {
-          const message = pending?.install ? t("安装失败", "安裝失敗") : t("检查失败", "檢查失敗");
-          render("error", message + t(" · 重试", " · 重試"), t("请检查网络后重试", "請檢查網路後重試"));
-        }
-      } finally {
-        pending = null;
-      }
-    }
-    check.addEventListener("click", () => void run());
-    action.addEventListener("click", () => void run(available));
-    void run();
   }
 
+  // A pane can be preloaded on hover or during a preferences search.
+  const installed = bar.querySelector("#zt-update-version");
+  const action = bar.querySelector("#zt-update-action");
+  const check = bar.querySelector("#zt-update-check");
+  const valid = () => !disposed && live() && host.isConnected && bar.isConnected;
+  installed.textContent = "v" + version;
+  check.title = t("检查更新", "檢查更新");
+  check.setAttribute("aria-label", check.title);
+  let available;
+  function render(state, label, hint = label) {
+    bar.dataset.state = state;
+    action.textContent = label;
+    action.title = hint;
+    action.disabled = state !== "available" && state !== "error";
+    check.disabled = state === "busy";
+  }
+
+  // Only an explicit click on the offered version may start installation.
+  async function run(install) {
+    if (!valid() || bar.dataset.state === "busy") return;
+    available = null;
+    render("busy", install ? t("正在安装…", "正在安裝…") : t("正在检查…", "正在檢查…"));
+    try {
+      const result = await (install ? install.install() : checkThemeUpdate(AddonManager, id));
+      if (!valid()) return;
+      if (install) {
+        installed.textContent = "v" + install.version;
+        render("current", "✓ 已更新");
+      } else if (result) {
+        available = result;
+        render("available", "立即更新 " + result.version);
+      } else {
+        render("current", "✓ 已是最新");
+      }
+    } catch {
+      if (!valid()) return;
+      const message = install ? t("安装失败", "安裝失敗") : t("检查失败", "檢查失敗");
+      render("error", message + t(" · 重试", " · 重試"), t("请检查网络后重试", "請檢查網路後重試"));
+    }
+  }
+  listen(check, "click", () => void run());
+  listen(action, "click", () => void run(available));
+  listen(host, "showing", () => {
+    if (!valid() || !doc.getElementById("prefs-navigation")?.value) return;
+    if (bar.hidden) {
+      bar.hidden = false;
+      void run();
+    }
+  });
   listen(open, "click", show);
   function dispose() {
     if (disposed) return;
     disposed = true;
     events.abort();
+    bar.hidden = true;
     if (dialog && !dialog.closed) dialog.close();
     dialog = null;
-    host.appendChild(footer);
+    host.append(bar, footer);
     section.remove();
   }
   listen(host, "unload", dispose);
