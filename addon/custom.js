@@ -116,13 +116,53 @@ function nextPrompt(el, tone) {
   return { text: text(tone) + "\n" + prompt, hue };
 }
 
-function bindEditor(el, listen, copyText, save, focusCard) {
+function bindEditor(el, listen, copyText, save, focusCard, sample, valid) {
   const editor = el("editor"), pad = el("pad"), hue = el("hue"), code = el("hex");
   const ai = el("ai"), reply = el("ai-input"), name = el("name");
   const copied = el("ai-copied");
+  const dropper = el("eyedropper"), failure = el("sample-error");
+  const win = editor.ownerDocument.defaultView;
+  let sampling;
+  dropper.hidden = !sample;
+  function stopSampling() {
+    if (!failure.hidden) failure.hidden = true;
+    if (!sampling) return;
+    sampling.abort();
+    sampling = null;
+    dropper.removeAttribute("aria-busy");
+  }
+  listen(dropper, "click", async () => {
+    if (!sample || sampling || editor.hidden || !ai.hidden) return;
+    const request = sampling = new win.AbortController();
+    failure.hidden = true;
+    dropper.setAttribute("aria-busy", "true");
+    const timer = win.setTimeout(stopSampling, 120000);
+    request.signal.addEventListener("abort", () => win.clearTimeout(timer), { once: true });
+    const current = () => sampling === request && valid() && !editor.hidden && ai.hidden &&
+      dropper.getClientRects().length > 0;
+    try {
+      const hex = await sample(request.signal);
+      if (!current() || !hex) return;
+      sampling = null;
+      dropper.removeAttribute("aria-busy");
+      code.value = hex;
+      parse();
+    } catch {
+      if (current()) failure.hidden = false;
+    } finally {
+      win.clearTimeout(timer);
+      if (sampling === request) {
+        sampling = null;
+        dropper.removeAttribute("aria-busy");
+      }
+    }
+  });
+  listen(el("appearance"), "toggle", () => { if (!el("appearance").open) stopSampling(); });
+  listen(editor.closest("#zt-theme"), "unload", stopSampling);
   let manualDraft, promptTone, editing;
   let h = 0, s = 0, v = 1, pointer = null;
   function render(typing = false) {
+    stopSampling();
     const hex = fromHSV(h, s, v);
     if (!typing) code.value = hex;
     el("invalid").hidden = true;
@@ -138,6 +178,7 @@ function bindEditor(el, listen, copyText, save, focusCard) {
   function parse() {
     const hex = normalizeHex(code.value);
     if (!hex) {
+      stopSampling();
       el("invalid").hidden = false;
       el("add").disabled = true;
       code.setAttribute("aria-invalid", "true");
@@ -205,6 +246,8 @@ function bindEditor(el, listen, copyText, save, focusCard) {
     }
   }
   function setAI(enabled) {
+    stopSampling();
+    dropper.hidden = enabled || !sample;
     ai.hidden = !enabled;
     el("picker").hidden = enabled;
     editor.toggleAttribute("data-ai", enabled);
@@ -276,6 +319,7 @@ function bindEditor(el, listen, copyText, save, focusCard) {
     field.select();
   }
   function close() {
+    stopSampling();
     editor.hidden = true;
     editing = null;
   }
@@ -287,7 +331,8 @@ function bindEditor(el, listen, copyText, save, focusCard) {
   });
   listen(editor, "keydown", e => {
     if (e.isComposing || e.keyCode === 229) return;
-    if (e.key === "Escape") el("cancel").click();
+    if (e.key === "Escape" && sampling) stopSampling();
+    else if (e.key === "Escape") el("cancel").click();
     else if (e.key === "Enter" && e.target.type === "text") el("add").click();
     else return;
     e.preventDefault();
@@ -310,7 +355,7 @@ function artwork(sprite, colors) {
   return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
 }
 
-function mountCustom(host, { live, create, makeStrip, forgetStrip, select, store, getSprite, copyText }) {
+function mountCustom(host, { live, create, makeStrip, forgetStrip, select, store, getSprite, copyText, sample }) {
   const doc = host.ownerDocument, win = doc.defaultView;
   const el = id => host.querySelector("#zt-" + id);
   const grid = el("custom-grid"), list = el("list"), summary = host.querySelector(".zt-custom-summary");
@@ -338,7 +383,7 @@ function mountCustom(host, { live, create, makeStrip, forgetStrip, select, store
     }
     focusCard(card.id);
   }
-  const editor = bindEditor(el, listen, copyText, saveCard, focusCard);
+  const editor = bindEditor(el, listen, copyText, saveCard, focusCard, sample, valid);
   function preview() {
     const active = buttons.get(selected);
     if (active) list.style.setProperty("--art", active.style.getPropertyValue("--art"));

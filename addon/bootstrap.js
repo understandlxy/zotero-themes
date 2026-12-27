@@ -1,5 +1,6 @@
 const BRANCH = "extensions.zoterothemes.";
 const NATIVE_SCHEME = "browser.theme.toolbar-theme";
+const STYLE_PALETTE = "extensions.zotero.zoterostyle.appearance.palette";
 const PALETTES = ["blue", "mint", "cream", "iris", "rose", "dark"];
 const STRENGTH = BRANCH + "strength.";
 const CUSTOM_CARDS = BRANCH + "customCards";
@@ -30,6 +31,35 @@ function helpLanguage(tag) {
   if (parts[1] === "hans") return "zh-CN";
   if (parts[1] === "hant" || ["tw", "hk", "mo"].includes(parts[1])) return "zh-TW";
   return "zh-CN";
+}
+
+// Only bundled, static code is passed to the platform tool. Neither theme
+// names nor user input become command-line arguments.
+async function sampleScreen(signal) {
+  const { Subprocess } = ChromeUtils.importESModule("resource://gre/modules/Subprocess.sys.mjs");
+  const mac = Services.appinfo.OS === "Darwin";
+  const script = await Zotero.File.getContentsFromURLAsync(
+    "chrome://zotero-themes/content/picker/" + (mac ? "macos.js" : "windows.ps1"));
+  if (signal.aborted) return null;
+  const process = await Subprocess.call(mac ? {
+    command: "/usr/bin/osascript", arguments: ["-l", "JavaScript", "-e", script],
+  } : {
+    command: PathUtils.join(Services.dirsvc.get("SysD", Ci.nsIFile).path, "WindowsPowerShell", "v1.0", "powershell.exe"),
+    arguments: ["-NoLogo", "-NoProfile", "-NonInteractive", "-STA", "-Command", script],
+  });
+  const stop = () => process.kill(0).catch(() => {});
+  signal.addEventListener("abort", stop, { once: true });
+  if (signal.aborted) stop();
+  try {
+    const { exitCode } = await process.wait();
+    if (signal.aborted) return null;
+    const value = (await process.stdout.readString()).trim();
+    if (!exitCode && value === "cancel") return null;
+    if (exitCode || !/^#[0-9a-f]{6}$/i.test(value)) throw new Error("Color sampling failed");
+    return value.toUpperCase();
+  } finally {
+    signal.removeEventListener("abort", stop);
+  }
 }
 
 function createTheme({ id, version }) {
@@ -173,6 +203,7 @@ function createTheme({ id, version }) {
     host.addEventListener("change", adjust);
     group.after(grid);
     const editor = custom.mountCustom(host, {
+      sample: ["WINNT", "Darwin"].includes(Services.appinfo.OS) ? sampleScreen : null,
       live, create, makeStrip, forgetStrip: name => controls.delete(name), select: selectCard, store: storeCards,
       getSprite: () => Zotero.File.getContentsFromURLAsync("chrome://zotero-themes/content/previews.svg"),
       copyText: text => Zotero.Utilities.Internal.copyTextToClipboard(text),
@@ -282,8 +313,7 @@ function createTheme({ id, version }) {
       } else if (live() && palette && group.value === String(hostScheme())) {
         // Mint -> Light and Graphite -> Dark won't notify a pref observer.
         // This explicit selection supersedes the backed-up native scheme.
-        forgetScheme();
-        prefs.setStringPref(BRANCH + "family", "zotero");
+        releasePalette(true);
       }
     }
     const events = ["command", "input", "change"];
@@ -326,8 +356,21 @@ function createTheme({ id, version }) {
       });
     };
     record.onCard = event => {
-      const card = event.target.closest?.("#zt-original button[data-mode]");
-      if (card && event.button === 0 && live()) useZotero(card.dataset.mode === "dark");
+      if (event.button !== 0 || !live()) return;
+      const target = event.target;
+      const card = target.closest?.("#zt-original button[data-mode]");
+      if (card) useZotero(card.dataset.mode === "dark");
+      // Re-selecting a checked Style radio produces no preference change.
+      // Observe its normal activation without taking over the control.
+      if (!palette || target.localName !== "input" || target.type !== "radio" ||
+          !target.checked || target.disabled || event.defaultPrevented) return;
+      if (target.matches('#tab-appearance .appearance-palettes input[name="zoterostyle-palette"]') &&
+          target.value === stylePalette()) {
+        releasePalette();
+      } else if (target.matches('#tab-appearance .appearance-schemes input[name="zoterostyle-scheme"]') &&
+          target.value === ["dark", "light", "auto"][hostScheme()]) {
+        releasePalette(true);
+      }
     };
     record.scheme.addEventListener("change", record.onScheme);
     doc.addEventListener("load", record.onLoad, true);
@@ -466,6 +509,29 @@ function createTheme({ id, version }) {
     if (prefs.prefHasUserValue(backupKey)) prefs.clearUserPref(backupKey);
   }
 
+  // Only change our own family. Keep both saved color cards, list and icons.
+  // A color-only choice restores the user's native light/dark/auto preference.
+  function releasePalette(explicitScheme = false) {
+    if (!active || !palette) return;
+    if (explicitScheme) forgetScheme();
+    prefs.setStringPref(BRANCH + "family", "zotero");
+  }
+
+  function stylePalette() {
+    return prefs.getStringPref(STYLE_PALETTE, "original");
+  }
+
+  let lastStylePalette;
+  const styleChoice = {
+    observe(subject, topic, key) {
+      if (!active || key !== STYLE_PALETTE) return;
+      const next = stylePalette();
+      if (next === lastStylePalette) return;
+      lastStylePalette = next;
+      releasePalette();
+    },
+  };
+
   function writeScheme(value) {
     writingScheme = true;
     try {
@@ -503,9 +569,7 @@ function createTheme({ id, version }) {
   // Observe Zotero, without intercepting or replacing any add-on button.
   const nativeScheme = {
     observe(subject, topic, key) {
-      if (!active || writingScheme || key !== NATIVE_SCHEME || !palette) return;
-      forgetScheme();
-      prefs.setStringPref(BRANCH + "family", "zotero");
+      if (!writingScheme && key === NATIVE_SCHEME) releasePalette(true);
     },
   };
 
@@ -551,6 +615,8 @@ function createTheme({ id, version }) {
       migrate();
       for (const name of PALETTES) strengths.set(name, readStrength(name));
       active = true;
+      lastStylePalette = stylePalette();
+      prefs.addObserver(STYLE_PALETTE, styleChoice);
       prefs.addObserver(NATIVE_SCHEME, nativeScheme);
       prefs.addObserver(BRANCH, settings);
       settings.observe();
@@ -561,6 +627,7 @@ function createTheme({ id, version }) {
     },
     stop() {
       active = false;
+      prefs.removeObserver(STYLE_PALETTE, styleChoice);
       prefs.removeObserver(NATIVE_SCHEME, nativeScheme);
       prefs.removeObserver(BRANCH, settings);
       Services.obs.removeObserver(documents, "document-element-inserted");

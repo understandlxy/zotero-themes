@@ -114,13 +114,21 @@
     & #zotero-tb-search-textbox input::placeholder { color: var(--zt-sub) !important; }
   }
 
-  /* List-only mode uses Zotero's own light or dark system colors. */
-  :root[data-zt-list]:not([data-zt-palette]) {
+  /* The glass preset paints an extra panel behind the inspector. */
+  :root[data-zt-palette][data-zoterostyle-palette="mac"]
+    :is(#zotero-item-pane, .zotero-item-pane) {
+    background: transparent !important;
+  }
+
+  /* Resolve list colors where Style supplies its library variables. */
+  :root[data-zt-list]:not([data-zt-palette]),
+  :root[data-zt-list][data-zoterostyle-palette]:not([data-zt-palette])
+    :is(#zotero-items-tree, library-view .zotero-items-tree) {
     --zt-bg: var(--color-background);
-    --zt-line: color-mix(in srgb, var(--fill-primary) 22%, transparent);
     --zt-accent: var(--color-accent);
-    --zt-focus: color-mix(in srgb, var(--zt-accent) 22%, var(--zt-bg));
     --zt-strong: var(--fill-primary);
+    --zt-line: color-mix(in srgb, var(--zt-strong) 22%, transparent);
+    --zt-focus: color-mix(in srgb, var(--zt-accent) 22%, var(--zt-bg));
     --zt-stripe: color-mix(in srgb, var(--zt-accent) 6%, var(--zt-bg));
   }
 

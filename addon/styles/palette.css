@@ -1,5 +1,28 @@
 /* Reuse one palette across the library and supported secondary windows. */
 @media not (forced-colors: active) {
+  /* Style also colors descendants of the library and reader. Supply the
+     active Themes colors only while both palettes are present. Leave the
+     Style preview cards and the saved Style palette untouched. */
+  :root[data-zt-palette][data-zoterostyle-palette] {
+    --zs-library-paper: var(--zt-bg) !important;
+    --zs-library-side: var(--zt-rail) !important;
+    --zs-library-toolbar: var(--zt-toolbar) !important;
+    --zs-library-text: var(--zt-ink) !important;
+    --zs-library-muted: var(--zt-sub) !important;
+    --zs-library-selection: var(--zt-accent) !important;
+    --zs-library-selectedText: var(--zt-bg) !important;
+    --zs-library-selected-icon: none !important;
+    --zs-library-link: var(--zt-accent) !important;
+    --zs-library-swatch: var(--zt-accent) !important;
+    --zs-library-list: var(--zt-bg) !important;
+    --zs-library-inspector: var(--zt-rail) !important;
+    --zs-library-stripe: var(--zt-stripe) !important;
+    --zs-library-field: var(--zt-tile) !important;
+    --zs-glass-surface: var(--zt-bar) !important;
+    --zs-glass-detail: var(--zt-rail) !important;
+    --zs-glass-window: var(--zt-rail) !important;
+    --zs-glass-native: none !important;
+  }
   :root[data-zt-palette="custom"] { --zt-mode: light; }
   :root[data-zt-palette="blue"] {
     --zt-src-bar: #d6e6f9;

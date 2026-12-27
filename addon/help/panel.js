@@ -22,7 +22,9 @@ function mountHelp(host, { id, version, language, AddonManager, live, openURL })
   const doc = host.ownerDocument;
   const traditional = language === "zh-TW";
   const t = (cn, tw) => traditional ? tw : cn;
-  const title = t("Zotero 插件使用答疑交流群", "Zotero 外掛使用答疑交流群");
+  const titlePrefix = t("Zotero 插件使用答疑", "Zotero 外掛使用答疑");
+  const groupLabel = "交流群";
+  const title = titlePrefix + groupLabel;
   const events = new doc.defaultView.AbortController();
   const listen = (el, name, fn) => el.addEventListener(name, fn, { signal: events.signal });
   function add(parent, tag, text = "", key = "") {
@@ -34,10 +36,9 @@ function mountHelp(host, { id, version, language, AddonManager, live, openURL })
     return el;
   }
 
-  const footer = host.querySelector("footer");
-  const section = add(host, "section", "", "help");
+  const section = host.querySelector("#zt-help");
+  const footer = section.querySelector("footer");
   section.lang = language;
-  add(section, "h3", t("帮助与交流", "說明與交流"));
   // Keep the dialog trigger and update controls as independent keyboard targets.
   const row = add(section, "div", "", "help-row");
   const open = add(row, "button", "", "help-open");
@@ -59,7 +60,7 @@ function mountHelp(host, { id, version, language, AddonManager, live, openURL })
   bubble.setAttribute("stroke-linejoin", "round");
   icon.appendChild(bubble);
   open.append(icon, title);
-  section.appendChild(footer);
+  section.insertBefore(row, footer);
   const links = add(section, "div", "", "help-links");
   const shop = t("闲鱼", "閒魚"), red = t("小红书", "小紅書");
   // Local decorative marks. The visible site names provide the accessible labels.
@@ -74,10 +75,12 @@ function mountHelp(host, { id, version, language, AddonManager, live, openURL })
       ["#fff", "M4 6q4-.8 7 1.4V18q-3-2.2-7-1.4zm16 0q-4-.8-7 1.4V18q3-2.2 7-1.4z"],
     ],
   };
+  const shopURL = "https://www.goofish.com/personal?userId=3974928764";
+  const redURL = "https://www.xiaohongshu.com/user/profile/68c19e9a000000000803abbe";
   const profiles = [
-    ["fish", shop, "阿赟远程", "https://www.goofish.com/personal?userId=3974928764"],
+    ["fish", shop, "阿赟远程", shopURL],
     ["tv", "B站", "understandlxy", "https://b23.tv/ADZyB1p"],
-    ["book", red, "阿赟远程", "https://www.xiaohongshu.com/user/profile/68c19e9a000000000803abbe"],
+    ["book", red, "阿赟远程", redURL],
   ];
   for (const [mark, site, user, url] of profiles) {
     const line = add(links, "span", site + "ID：");
@@ -145,10 +148,12 @@ function mountHelp(host, { id, version, language, AddonManager, live, openURL })
     page.documentElement.lang = language;
     const heading = get("help-title");
     const storeName = shop + t("店铺", "店鋪");
-    heading.append(title + " / ");
-    addLink(heading, storeName, profiles[0][2]);
+    heading.append(titlePrefix);
+    addLink(heading, groupLabel, "https://qm.qq.com/q/9CU25yUl7G");
     heading.append(" / ");
-    addLink(heading, red, profiles[2][2]);
+    addLink(heading, storeName, shopURL);
+    heading.append(" / ");
+    addLink(heading, red, redURL);
     page.title = heading.textContent;
     for (const [key, name] of [["qq", "QQ 交流群"], ["goofish", storeName], ["xiaohongshu", red]]) {
       const card = add(get("help-grid"), "figure");
@@ -218,8 +223,10 @@ function mountHelp(host, { id, version, language, AddonManager, live, openURL })
     bar.hidden = true;
     if (dialog && !dialog.closed) dialog.close();
     dialog = null;
-    host.append(bar, footer);
-    section.remove();
+    host.insertBefore(bar, section);
+    row.remove();
+    links.remove();
+    section.removeAttribute("lang");
   }
   listen(host, "unload", dispose);
   return { host, dispose };

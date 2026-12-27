@@ -129,6 +129,8 @@
     padding: 4px 12px; min-width: 0; min-height: 28px; border-radius: 6px; }
   #zt-custom button:enabled:hover { border-color: var(--accent-blue); background-color: color-mix(in srgb, var(--accent-blue) 8%, transparent); }
   #zt-custom button:focus-visible, #zt-custom #zt-pad:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 1px; }
+  /* macOS caps ordinary buttons at control height. Both card buttons need the full preview. */
+  #zt-custom #zt-new, #zt-custom .zt-pick { max-height: none; }
   #zt-custom #zt-new, #zt-custom .zt-item { height: calc(var(--preview-h) + 30px); min-width: 0; }
   #zt-custom #zt-new { display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 3px; border: 1px dashed color-mix(in srgb, currentColor 42%, transparent); }
@@ -216,7 +218,9 @@
     font: inherit; background: var(--zt-bg, Canvas); color: inherit; }
   #zt-editor #zt-swatch { width: 32px; height: 27px; border-radius: 5px; flex: none; border: 1px solid var(--zt-border); }
   #zt-editor #zt-hex { direction: ltr; font-family: monospace; }
-  #zt-editor #zt-invalid { color: light-dark(#aa2626,#ffabab); font-size: 12px; }
+  #zt-editor #zt-eyedropper { flex: none; display: grid; place-items: center; padding: 0; width: 32px; height: var(--zt-field-height); }
+  #zt-editor #zt-eyedropper[aria-busy="true"] { border-color: var(--accent-blue); cursor: progress; }
+  #zt-editor :is(#zt-invalid, #zt-sample-error) { color: light-dark(#aa2626,#ffabab); font-size: 12px; }
   #zt-custom #zt-confirm { margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   #zt-editor .zt-actions { display: contents; }
   #zt-appearance #zt-tone { margin: 0; align-self: center; padding: 0; border: 0; }
@@ -414,7 +418,22 @@
             <html:label for="zt-hex" data-l10n-id="zt-custom-hex"/>
             <html:div style="display:flex;align-items:center;gap:7px">
               <html:span id="zt-swatch"/><html:input type="text" id="zt-hex" spellcheck="false" placeholder="#258067" aria-describedby="zt-invalid"/>
+              <html:button id="zt-eyedropper" type="button" hidden="hidden" data-l10n-id="zt-eyedropper">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 32 32" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path fill="#ffce50" stroke="#ee9a26" stroke-width=".85" d="M6.5 2.1Q7.2 5.9 11 6.6Q7.2 7.3 6.5 11.1Q5.8 7.3 2 6.6Q5.8 5.9 6.5 2.1Z"/>
+                  <g transform="translate(18.5 13.5) rotate(45)" stroke-width="1.6">
+                    <path fill="#eafaff" stroke="#5279ab" d="M-4.2 0v10.8q0 1.6 1.2 2.8l1.9 1.9q1.1 1.1 2.2 0L3 13.6q1.2-1.2 1.2-2.8V0Z"/>
+                    <path fill="#36cbb6" d="M-3.35 8.6q1.4-2.4 3.35-2.4t3.35-2.4v7q0 1.2-.95 2.2L.5 14.9q-.5.5-1 0L-2.4 13q-.95-1-.95-2.2Z"/>
+                    <path stroke="#fff" stroke-width="1.4" d="M-1.8 3.6v6.8"/>
+                    <path fill="#ff9b47" stroke="#cd5f25" d="M-4-1c0-3-1.7-4.5-1.7-7a5.7 5.7 0 0 1 11.4 0C5.7-5.5 4-4 4-1Z"/>
+                    <path fill="none" stroke="#fff1b1" stroke-width="2" d="M-3-8a3 3 0 0 1 2.4-3"/>
+                    <rect x="-7.2" y="-2.4" width="14.4" height="4" rx="2" fill="#a897ff" stroke="#6551b6"/>
+                  </g>
+                  <path fill="#3dd5bc" stroke="#168c85" stroke-width="1.2" d="M4.1 24.9Q6.7 27.2 6.7 28.4a2.6 2.6 0 0 1-5.2 0q0-1.2 2.6-3.5Z"/>
+                </svg>
+              </html:button>
             </html:div>
+            <html:span id="zt-sample-error" role="alert" hidden="hidden" data-l10n-id="zt-sample-error"/>
             <html:span id="zt-invalid" role="alert" hidden="hidden" data-l10n-id="zt-custom-invalid"/>
             <html:label for="zt-name" data-l10n-id="zt-custom-name"/>
             <html:input type="text" id="zt-name" maxlength="32" placeholder="#258067"/>
@@ -525,8 +544,11 @@
       </svg>
     </html:button>
   </html:div>
-  <html:footer>
-    <label id="zt-star" is="zotero-text-link" href="https://github.com/understandlxy/zotero-themes" data-l10n-id="zt-star" value="⭐ Star Zotero Themes on GitHub"/>
-    <label is="zotero-text-link" href="https://github.com/understandlxy/zotero-themes/issues/new" data-l10n-id="zt-request" value="🎨 Request an icon"/>
-  </html:footer>
+  <html:section id="zt-help">
+    <html:h3 data-l10n-id="zt-help-heading">Help &amp; Community</html:h3>
+    <html:footer>
+      <label id="zt-star" is="zotero-text-link" href="https://github.com/understandlxy/zotero-themes" data-l10n-id="zt-star" value="Star Zotero Themes on GitHub"/>
+      <label is="zotero-text-link" href="https://github.com/understandlxy/zotero-themes/issues/new" data-l10n-id="zt-request" value="🎨 Request an icon"/>
+    </html:footer>
+  </html:section>
 </html:section>

@@ -23,7 +23,7 @@
 
 ![浅海蓝主题和隔行浅色列表在 Zotero 文库中的效果](docs/library-blue.png)
 
-*浅海蓝 · 隔行浅色。文库、阅读器和笔记截图来自 Windows 版 Zotero 10.0.11，使用演示资料。设置截图来自 Zotero 11.0 和 Zotero Themes 1.1.29。*
+*浅海蓝 · 隔行浅色。文库、阅读器和笔记截图来自 Windows 版 Zotero 10.0.11，使用演示资料。设置截图来自 Zotero 11.0，取色笔示例使用 Zotero Themes 1.1.35，其余设置截图使用 1.1.29。*
 
 ## 安装与使用
 
@@ -52,6 +52,10 @@
 1. 拖动彩虹条选择色相，在色块中调整明暗和饱和度。也可以输入色码，如 `#346CB1`。
 2. 选择「浅色」或「深色」，新主题默认为浅色。名称可留空，卡片会显示色码。
 3. 点击「添加主题」保存并应用。插件会根据主色生成工具栏、侧栏和选中项的配色。
+
+**从屏幕取色（1.1.35 起）** 在 Windows 或 macOS 上，先把想取色的区域放在屏幕可见处，再点「颜色代码」右侧的吸管。移到目标像素并单击，色码、色块和调色板会同步更新。按 Esc 可取消。新建和编辑时均可使用，保存前仍能微调。使用 AI 设计时，先切回「手动选色」。
+
+Windows 取色时短暂定格屏幕，画面只在内存中使用。macOS 使用系统取色器。取色无需上传图片。若系统限制取色，仍可手动选色或输入色码。
 
 ![手动选色创建远山蓝，已有的雨后青竹和暮光紫保留在上方](docs/theme-custom.png)
 
@@ -96,6 +100,7 @@
 - 从 1.1.13 起，在「设置 → 常规 → 配色方案」中选择「插件主题」，可以恢复上次使用的插件配色。首次使用默认选中浅海蓝。选择「自动」「浅色」或「深色」会退出插件配色，保留列表样式和图标设置。
 - 浅色主题会暂时将 Zotero 切至浅色，石墨夜蓝和深色自定义主题会切至深色。设置窗口、支持的菜单、插件市场主窗口和快捷设置的「弹窗管理」也会使用主题配色。系统绘制的菜单和标题栏可能保留原色。
 - 直接切回「系统主题」可恢复之前的浅色、深色或自动设置。点击系统主题卡片、使用日月按钮或在 Zotero 设置中手动切换明暗时，插件会尊重新的选择。要重新跟随操作系统，请在 Zotero 常规设置中选择「自动」。
+- 与 Style 6.1.16 同时使用时，文库配色跟随最近一次选择。在 Style 中点选配色或切换明暗，即可交回给 Style。重新选择 Zotero Themes 的内置或自定义主题，即可切回来。两边的配色选择都会保留。
 - 切换主题不会重置列表样式和图标开关。图标随安装包提供，插件不会改写文献、分类、附件、PDF 或笔记。
 
 > [!NOTE]
@@ -135,8 +140,10 @@ Starting with 1.1.6, the first installation or upgrade switches this add-on’s 
 - **Plugin themes** offers Ocean blue, Mint, Cream, Misty violet, Cherry pink and Graphite blue. The palette also applies to supported menus, settings, the PDF reader controls, note toolbar and Better Notes outline. Zotero controls the colors of PDF pages and note content.
 - **[Theme intensity](docs/theme-opacity.png)** is saved separately for each built-in and custom card. Hover over its name and drag left to fade toward white or dark gray. Drag right to 100% for the original colors.
 - **[Custom themes](docs/theme-custom.png)** → **New theme** opens the color picker. Drag to choose a color or enter a hex code, choose Light or Dark and optionally add a name. Click **Add theme** to apply it. The pencil lets you edit an existing card without losing its intensity. Click × and confirm to delete it.
+- **Screen eyedropper (1.1.35+)**. In the manual editor, click the eyedropper beside the hex field, then click a visible pixel anywhere on screen. Press Esc to cancel. You can adjust the sampled color before saving. Windows briefly freezes the screen using an in-memory snapshot. macOS uses the system color sampler. No image is uploaded.
 - **[Design with AI](docs/theme-ai.png)** copies a prompt for the selected mode. Send it to an AI of your choice and paste its two-line reply into the left box. Review the name and color on the right before saving. **Copy new idea** changes the color family and scene. The add-on handles prompts and replies locally and requires no API key.
 - **System themes** restores the previous light, dark or automatic setting. Graphite blue and [dark custom themes](docs/theme-dark.png) temporarily switch Zotero to dark mode. Manually switching modes exits the plugin palette and keeps your new choice. Select Automatic in Zotero’s General settings to follow your operating system again.
+- **Using Style 6.1.16 alongside Zotero Themes**. The last palette you select takes effect. Style’s light/dark toggle also restores its palette. Select a built-in or custom theme in Zotero Themes to switch back.
 - **Plugin list styles** offers Striped, Fine dividers and Solid selection. Choose **System list style** to keep the native layout with any theme.
 - **Add-on icons** shows [all 19 supported add-ons](docs/appearance-settings.png). Icons appear only at supported entry points for installed add-ons. Turn them off independently of the theme and list style.
 
