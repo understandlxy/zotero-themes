@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Zotero Themes",
-  "version": "1.1.35",
+  "version": "1.1.37",
   "description": "__MSG_description__",
   "default_locale": "en",
   "author": "understandlxy",
@@ -15,7 +15,7 @@
       "id": "zotero-themes@understandlxy.github.io",
       "strict_min_version": "10.0",
       "strict_max_version": "11.*",
-      "update_url": "https://raw.githubusercontent.com/understandlxy/zotero-themes/main/updates.json"
+      "update_url": "https://raw.giteeusercontent.com/understandlxy/zotero-themes/raw/master/updates.json"
     }
   }
 }

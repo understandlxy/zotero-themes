@@ -53,6 +53,13 @@ async function sampleScreen(signal) {
   try {
     const { exitCode } = await process.wait();
     if (signal.aborted) return null;
+    if (!mac) {
+      // Windows returns 0 on cancel or 0x5ARRGGBB on selection. Never
+      // interpret an ordinary PowerShell error or a killed process as RGB.
+      if (exitCode === 0) return null;
+      if ((exitCode >>> 24) !== 0x5A) throw new Error("Windows color sampler exited with " + exitCode);
+      return "#" + (exitCode & 0xFFFFFF).toString(16).padStart(6, "0").toUpperCase();
+    }
     const value = (await process.stdout.readString()).trim();
     if (!exitCode && value === "cancel") return null;
     if (exitCode || !/^#[0-9a-f]{6}$/i.test(value)) throw new Error("Color sampling failed");
@@ -69,6 +76,19 @@ function createTheme({ id, version }) {
   const custom = {};
   Services.scriptloader.loadSubScript("chrome://zotero-themes/content/custom.js", custom);
   let cards = new Map();
+  let draft, draftOwner;
+  function previewDraft(owner, card) {
+    if (card ? !active || !customMode : owner !== draftOwner) return;
+    draft = card;
+    draftOwner = card ? owner : null;
+    if (!active) return;
+    for (const [doc, record] of attached) {
+      if ((record.style === "main" || record.style === "prefs") &&
+          !record.win.closed && record.win.document === doc && doc.documentElement) {
+        paintPalette(doc, record);
+      }
+    }
+  }
   const darkPalette = name => name === "dark" || cards.get(name)?.dark;
   function selectCard(name) {
     if (customMode && cards.has(name)) prefs.setStringPref(CUSTOM_SELECTION, name);
@@ -118,7 +138,7 @@ function createTheme({ id, version }) {
   function refreshStrength(name) {
     for (const [doc, record] of attached) {
       if (record.win.closed || record.win.document !== doc || !doc.documentElement) continue;
-      if (name === palette && record.style !== "manager") {
+      if (name === palette && record.style !== "manager" && !draftFor(record)) {
         paintStrength(doc.documentElement, strengths.get(name));
       }
       record.sliders?.refresh(name);
@@ -203,6 +223,7 @@ function createTheme({ id, version }) {
     host.addEventListener("change", adjust);
     group.after(grid);
     const editor = custom.mountCustom(host, {
+      previewDraft: card => previewDraft(host, card),
       sample: ["WINNT", "Darwin"].includes(Services.appinfo.OS) ? sampleScreen : null,
       live, create, makeStrip, forgetStrip: name => controls.delete(name), select: selectCard, store: storeCards,
       getSprite: () => Zotero.File.getContentsFromURLAsync("chrome://zotero-themes/content/previews.svg"),
@@ -351,8 +372,9 @@ function createTheme({ id, version }) {
       const scope = {};
       Services.scriptloader.loadSubScript("chrome://zotero-themes/content/help/panel.js", scope);
       const { AddonManager } = ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs");
+      const { AddonUpdateChecker } = ChromeUtils.importESModule("resource://gre/modules/addons/AddonUpdateChecker.sys.mjs");
       record.help = scope.mountHelp(event.target, {
-        id, version, language, AddonManager, live, openURL: url => Zotero.launchURL(url),
+        id, version, language, AddonManager, AddonUpdateChecker, live, openURL: url => Zotero.launchURL(url),
       });
     };
     record.onCard = event => {
@@ -362,7 +384,7 @@ function createTheme({ id, version }) {
       if (card) useZotero(card.dataset.mode === "dark");
       // Re-selecting a checked Style radio produces no preference change.
       // Observe its normal activation without taking over the control.
-      if (!palette || target.localName !== "input" || target.type !== "radio" ||
+      if ((!palette && !draft) || target.localName !== "input" || target.type !== "radio" ||
           !target.checked || target.disabled || event.defaultPrevented) return;
       if (target.matches('#tab-appearance .appearance-palettes input[name="zoterostyle-palette"]') &&
           target.value === stylePalette()) {
@@ -404,6 +426,28 @@ function createTheme({ id, version }) {
     }
   }
 
+  function draftFor(record) {
+    return customMode && (record.style === "main" || record.style === "prefs") && draft;
+  }
+
+  // Dragging changes only the library and preferences windows, without
+  // touching saved cards, the native scheme or the contents of reader tabs.
+  function paintPalette(doc, record) {
+    const root = doc.documentElement, temporary = draftFor(record);
+    const card = temporary || cards.get(palette);
+    const enabled = Boolean(temporary || palette);
+    applyCustom(root, record, card);
+    setAttribute(root, "data-zt-palette", card ? (card.dark ? "dark" : "custom") : palette);
+    paintStrength(root, temporary || !palette ? 10000 : strengths.get(palette));
+    sheet(record, "palette", enabled);
+    if (record.style === "main") {
+      sheet(record, "appearance", enabled || Boolean(list));
+    } else if (record.style === "prefs") {
+      setAttribute(root, "data-zt-window", enabled ? "prefs" : null);
+      sheet(record, "windows", enabled);
+    }
+  }
+
   function update(doc, record) {
     const { win, style } = record;
     if (win.closed || win.document !== doc || !doc.documentElement) {
@@ -415,25 +459,19 @@ function createTheme({ id, version }) {
     }
     if (style === "manager") return;
     const root = doc.documentElement;
-    const card = cards.get(palette);
-    applyCustom(root, record, card);
-    setAttribute(root, "data-zt-palette", card ? (card.dark ? "dark" : "custom") : palette);
-    paintStrength(root, palette ? strengths.get(palette) : 10000);
-    sheet(record, "palette", Boolean(palette));
+    paintPalette(doc, record);
     if (style === "main") {
       setAttribute(root, "data-zt-list", list);
-      sheet(record, "appearance", Boolean(palette || list));
+    } else if (style === "prefs") {
+      record.general?.refresh();
+      record.sliders?.update();
+      updatePreview(doc, record);
     } else if (style === "outline" || READING_FRAMES.has(doc.documentURI)) {
       setAttribute(root, "data-zt-window", palette ? style : null);
       sheet(record, "reading", Boolean(palette));
     } else {
       setAttribute(root, "data-zt-window", palette ? style : null);
       sheet(record, "windows", Boolean(palette));
-      if (style === "prefs") {
-        record.general?.refresh();
-        record.sliders?.update();
-        updatePreview(doc, record);
-      }
     }
   }
 
@@ -512,7 +550,7 @@ function createTheme({ id, version }) {
   // Only change our own family. Keep both saved color cards, list and icons.
   // A color-only choice restores the user's native light/dark/auto preference.
   function releasePalette(explicitScheme = false) {
-    if (!active || !palette) return;
+    if (!active || (!palette && !draft)) return;
     if (explicitScheme) forgetScheme();
     prefs.setStringPref(BRANCH + "family", "zotero");
   }

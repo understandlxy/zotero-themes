@@ -56,6 +56,7 @@ zt-dark-summary = Zotero 深色
 zt-mode-custom =
     .label = 自定义主题
 zt-custom-new = 新建主题
+zt-custom-preview = 预览
 zt-custom-name = 主题名称（选填）
 zt-custom-hex = 颜色代码
 zt-eyedropper =

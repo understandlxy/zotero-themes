@@ -1,24 +1,32 @@
-// Loaded only for a Chinese Zotero preferences pane. Use the built-in
-// updater so compatibility and integrity checks match the plugin manager.
-async function checkThemeUpdate(manager, id) {
-  const addon = await manager.getAddonByID(id);
-  if (!addon?.isActive || addon.id !== id) throw new Error("Inactive plugin");
+// Only the preferences pane has a secondary feed. Keep the plugin manager
+// and its background scheduler on the single URL in manifest.json.
+const gitee = "https://raw.giteeusercontent.com/understandlxy/zotero-themes/raw/master/";
+const github = "https://raw.githubusercontent.com/understandlxy/zotero-themes/main/";
+
+function readUpdates(checker, id, source, win, signal) {
+  let cleanup = () => {};
   return new Promise((resolve, reject) => {
-    let available;
-    addon.findUpdates({
-      onUpdateAvailable(target, install) {
-        if (target.id === id) available = install;
-      },
-      onNoUpdateAvailable() {},
-      onUpdateFinished(target, code) {
-        if (target.id !== id || code !== 0) reject(new Error("Update check failed"));
-        else resolve(available);
-      },
-    }, manager.UPDATE_WHEN_USER_REQUESTED);
-  });
+    const request = checker.checkForUpdates(id, source + "updates.json", {
+      onUpdateCheckComplete: resolve,
+      onUpdateCheckError: code => reject(new Error("Update check failed: " + code)),
+    });
+    const cancel = () => request.cancel();
+    const timer = win.setTimeout(cancel, 8000);
+    signal.addEventListener("abort", cancel, { once: true });
+    cleanup = () => {
+      win.clearTimeout(timer);
+      signal.removeEventListener("abort", cancel);
+    };
+  }).finally(() => cleanup());
 }
 
-function mountHelp(host, { id, version, language, AddonManager, live, openURL }) {
+function releaseURL(source, version) {
+  const base = source === gitee ? gitee :
+    "https://github.com/understandlxy/zotero-themes/releases/download/v" + version + "/";
+  return base + "zotero-themes-" + version + ".xpi";
+}
+
+function mountHelp(host, { id, version, language, AddonManager, AddonUpdateChecker, live, openURL }) {
   const doc = host.ownerDocument;
   const traditional = language === "zh-TW";
   const t = (cn, tw) => traditional ? tw : cn;
@@ -183,13 +191,68 @@ function mountHelp(host, { id, version, language, AddonManager, live, openURL })
     check.disabled = state === "busy";
   }
 
+  async function checkThemeUpdate() {
+    const addon = await AddonManager.getAddonByID(id);
+    if (!addon?.isActive || addon.version !== version) throw new Error("Inactive plugin");
+    for (const source of [gitee, github]) {
+      if (!valid()) return;
+      let updates;
+      try {
+        updates = await readUpdates(AddonUpdateChecker, id, source, doc.defaultView, events.signal);
+        if (!updates.length || updates.some(u => u.id !== id || u.uninstall ||
+          !/^\d+\.\d+\.\d+$/.test(u.version) || !/^sha256:[a-f0-9]{64}$/.test(u.updateHash) ||
+          u.updateURL !== releaseURL(source, u.version))) throw new Error("Invalid update feed");
+      } catch (error) {
+        if (source === github) throw error;
+        continue;
+      }
+      // A valid response with no compatible upgrade is conclusive.
+      const update = await AddonUpdateChecker.getNewestCompatibleUpdate(updates, addon);
+      return update && { ...update, source };
+    }
+  }
+
+  async function installThemeUpdate(update) {
+    const sources = update.source === gitee ? [gitee, github] : [github];
+    for (const source of sources) {
+      // Both platforms publish identical bytes. Never change the accepted
+      // version or digest when retrying a failed download.
+      const task = await AddonManager.getInstallForURL(releaseURL(source, update.version), {
+        hash: update.updateHash,
+      });
+      const addon = await AddonManager.getAddonByID(id);
+      if (!valid() || !addon?.isActive || addon.version !== version) {
+        task.cancel();
+        throw new Error("Inactive plugin");
+      }
+      const listener = {
+        onDownloadEnded(install) {
+          if (!valid() || install.existingAddon?.id !== id || install.existingAddon.version !== version ||
+              install.addon?.id !== id || install.addon.version !== update.version ||
+              install.addon.type !== "extension" || install.addon.appDisabled) {
+            install.cancel();
+            return false;
+          }
+        },
+      };
+      task.addListener(listener);
+      try {
+        return await task.install();
+      } catch (error) {
+        if (!valid() || source !== gitee || task.error !== AddonManager.ERROR_NETWORK_FAILURE) throw error;
+      } finally {
+        task.removeListener(listener);
+      }
+    }
+  }
+
   // Only an explicit click on the offered version may start installation.
   async function run(install) {
     if (!valid() || bar.dataset.state === "busy") return;
     available = null;
     render("busy", install ? t("正在安装…", "正在安裝…") : t("正在检查…", "正在檢查…"));
     try {
-      const result = await (install ? install.install() : checkThemeUpdate(AddonManager, id));
+      const result = await (install ? installThemeUpdate(install) : checkThemeUpdate());
       if (!valid()) return;
       if (install) {
         installed.textContent = "v" + install.version;

@@ -116,7 +116,7 @@ function nextPrompt(el, tone) {
   return { text: text(tone) + "\n" + prompt, hue };
 }
 
-function bindEditor(el, listen, copyText, save, focusCard, sample, valid) {
+function bindEditor(el, listen, copyText, save, focusCard, sample, valid, previewDraft) {
   const editor = el("editor"), pad = el("pad"), hue = el("hue"), code = el("hex");
   const ai = el("ai"), reply = el("ai-input"), name = el("name");
   const copied = el("ai-copied");
@@ -147,8 +147,11 @@ function bindEditor(el, listen, copyText, save, focusCard, sample, valid) {
       dropper.removeAttribute("aria-busy");
       code.value = hex;
       parse();
-    } catch {
-      if (current()) failure.hidden = false;
+    } catch (error) {
+      if (current()) {
+        failure.hidden = false;
+        win.Zotero?.debug?.("[Zotero Themes] Eyedropper: " + error.message, 2);
+      }
     } finally {
       win.clearTimeout(timer);
       if (sampling === request) {
@@ -157,10 +160,49 @@ function bindEditor(el, listen, copyText, save, focusCard, sample, valid) {
       }
     }
   });
-  listen(el("appearance"), "toggle", () => { if (!el("appearance").open) stopSampling(); });
-  listen(editor.closest("#zt-theme"), "unload", stopSampling);
   let manualDraft, promptTone, editing;
   let h = 0, s = 0, v = 1, pointer = null;
+  const draft = el("draft"), title = draft.querySelector(".zt-title");
+  let frame = null, last;
+  function paint() {
+    frame = null;
+    if (!valid() || editor.hidden || editing) return;
+    const hex = normalizeHex(code.value);
+    if (!hex || code.disabled) return;
+    const dark = el("tone").value === "dark";
+    const label = name.value.trim() || hex;
+    if (title.textContent !== label) title.textContent = label;
+    if (last?.hex === hex && last.dark === dark) return;
+    const colors = paletteFor(hex, dark);
+    draft.style.setProperty("--zt-sample", hex);
+    for (const [key, color] of Object.entries(colors)) draft.style.setProperty("--draft-" + key, color);
+    el("new").hidden = true;
+    draft.hidden = false;
+    last = { hex, dark, colors };
+    previewDraft(last);
+  }
+  function queuePaint() {
+    if (editing || editor.hidden || frame !== null) return;
+    if (!last) paint();
+    else frame = win.requestAnimationFrame(paint);
+  }
+  function clearDraft() {
+    if (frame !== null) win.cancelAnimationFrame(frame);
+    frame = null;
+    if (!last) return;
+    last = null;
+    draft.hidden = true;
+    el("new").hidden = false;
+    previewDraft(null);
+  }
+  const leave = () => {
+    stopSampling();
+    if (!editing && !editor.hidden) close();
+  };
+  listen(el("appearance"), "toggle", () => { if (!el("appearance").open) leave(); });
+  listen(editor.closest("#zt-theme"), "unload", leave);
+  const navigation = editor.ownerDocument.getElementById("prefs-navigation");
+  if (navigation) listen(navigation, "select", leave);
   function render(typing = false) {
     stopSampling();
     const hex = fromHSV(h, s, v);
@@ -174,6 +216,7 @@ function bindEditor(el, listen, copyText, save, focusCard, sample, valid) {
     pad.style.setProperty("--s", s * 100 + "%");
     pad.style.setProperty("--v", (1 - v) * 100 + "%");
     pad.setAttribute("aria-description", hex);
+    queuePaint();
   }
   function parse() {
     const hex = normalizeHex(code.value);
@@ -273,6 +316,8 @@ function bindEditor(el, listen, copyText, save, focusCard, sample, valid) {
   listen(el("ai-toggle"), "click", () => setAI(ai.hidden));
   listen(el("ai-copy"), "click", copyPrompt);
   listen(el("tone"), "select", showCopyStatus);
+  listen(el("tone"), "select", queuePaint);
+  listen(name, "input", queuePaint);
   listen(reply, "input", readReply);
   listen(code, "input", parse);
   listen(hue, "input", () => { h = hue.valueAsNumber; render(); });
@@ -306,12 +351,12 @@ function bindEditor(el, listen, copyText, save, focusCard, sample, valid) {
   function open(card) {
     editing = card;
     el("confirm").hidden = true;
-    editor.hidden = false;
     if (!ai.hidden) setAI(false);
     editor.ownerDocument.l10n.setAttributes(el("add"), card ? "zt-custom-save" : "zt-custom-add");
     name.value = card && card.name !== card.hex ? card.name : "";
     el("tone").value = card?.dark ? "dark" : "light";
     code.value = card?.hex ?? "#258067";
+    editor.hidden = false;
     parse();
     editor.scrollIntoView({ block: "nearest" });
     const field = card ? name : code;
@@ -320,6 +365,7 @@ function bindEditor(el, listen, copyText, save, focusCard, sample, valid) {
   }
   function close() {
     stopSampling();
+    clearDraft();
     editor.hidden = true;
     editing = null;
   }
@@ -355,7 +401,7 @@ function artwork(sprite, colors) {
   return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
 }
 
-function mountCustom(host, { live, create, makeStrip, forgetStrip, select, store, getSprite, copyText, sample }) {
+function mountCustom(host, { live, create, makeStrip, forgetStrip, select, store, getSprite, copyText, sample, previewDraft }) {
   const doc = host.ownerDocument, win = doc.defaultView;
   const el = id => host.querySelector("#zt-" + id);
   const grid = el("custom-grid"), list = el("list"), summary = host.querySelector(".zt-custom-summary");
@@ -383,7 +429,7 @@ function mountCustom(host, { live, create, makeStrip, forgetStrip, select, store
     }
     focusCard(card.id);
   }
-  const editor = bindEditor(el, listen, copyText, saveCard, focusCard, sample, valid);
+  const editor = bindEditor(el, listen, copyText, saveCard, focusCard, sample, valid, previewDraft);
   function preview() {
     const active = buttons.get(selected);
     if (active) list.style.setProperty("--art", active.style.getPropertyValue("--art"));

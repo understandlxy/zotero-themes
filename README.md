@@ -31,6 +31,8 @@
 2. 在 Zotero 10 或 11 中打开「工具 → 插件」，点击齿轮，选择「从文件安装插件」，选中下载的 XPI。已安装的用户也可以在齿轮菜单里选择「检查更新」。
 3. 打开「设置 → Zotero Themes」。展开「文库外观」调整主题和列表，展开「插件图标」查看或关闭卡通图标。设置立即生效。
 
+从 1.1.37 起，中文设置页优先通过 Gitee 检查更新，失败时自动尝试 GitHub。插件管理器和自动更新使用 Gitee。旧版若无法连接 GitHub，可从 [Gitee 发行版](https://gitee.com/understandlxy/zotero-themes/releases) 下载新版 XPI，直接覆盖安装一次，无需卸载。
+
 从 1.1.6 起，首次安装或从旧版升级时，如果插件的自动更新为「默认」，会将其设为「开启」。已选「关闭」的用户保留原选择。可在插件管理器中随时更改。
 
 **新安装时只默认开启卡通图标。** 文库沿用 Zotero 当前的明暗模式和原生列表样式。升级会保留已有选择。想只换图标，保持「系统主题」和「系统列表样式」即可。
@@ -47,7 +49,7 @@
 
 ### 创建自己的主题
 
-在「设置 → Zotero Themes → 文库外观」选择 **自定义主题**，点击 **新建主题**。已有卡片保留在上方，选色面板在下方展开。
+在「设置 → Zotero Themes → 文库外观」选择 **自定义主题**，点击 **新建主题**。「新建主题」会变成临时预览卡片，选色面板在下方展开。拖动选色、输入有效色码、切换明暗或用取色笔取色后，卡片和文库同步变色。点击「取消」、按 Esc 或收起「文库外观」会恢复原配色。
 
 1. 拖动彩虹条选择色相，在色块中调整明暗和饱和度。也可以输入色码，如 `#346CB1`。
 2. 选择「浅色」或「深色」，新主题默认为浅色。名称可留空，卡片会显示色码。
@@ -133,13 +135,15 @@ Windows 取色时短暂定格屏幕，画面只在内存中使用。macOS 使用
 2. In Zotero 10 or 11, open **Tools → Plugins → gear → Install Plugin From File**. Select the XPI. To upgrade, choose **Check for Updates** in the same menu.
 3. Open **Settings → Zotero Themes**. Expand **Library appearance** or **Add-on icons**. Changes take effect immediately.
 
+As of 1.1.37, the Plugins Manager and automatic updates use Gitee. The update button in the Chinese settings pane tries Gitee first and falls back to GitHub on failure. If an older version cannot reach GitHub, install the latest XPI from [Gitee](https://gitee.com/understandlxy/zotero-themes/releases) over the existing version once.
+
 Starting with 1.1.6, the first installation or upgrade switches this add-on’s automatic updates from Default to On. An explicit Off is preserved. You can change this later in the Plugins Manager.
 
 **Only cartoon icons are enabled on a fresh install.** Zotero keeps its current appearance and native list style. Upgrades preserve your choices.
 
 - **Plugin themes** offers Ocean blue, Mint, Cream, Misty violet, Cherry pink and Graphite blue. The palette also applies to supported menus, settings, the PDF reader controls, note toolbar and Better Notes outline. Zotero controls the colors of PDF pages and note content.
 - **[Theme intensity](docs/theme-opacity.png)** is saved separately for each built-in and custom card. Hover over its name and drag left to fade toward white or dark gray. Drag right to 100% for the original colors.
-- **[Custom themes](docs/theme-custom.png)** → **New theme** opens the color picker. Drag to choose a color or enter a hex code, choose Light or Dark and optionally add a name. Click **Add theme** to apply it. The pencil lets you edit an existing card without losing its intensity. Click × and confirm to delete it.
+- **[Custom themes](docs/theme-custom.png)** → **New theme** opens the color picker and a temporary preview card. The card and library change together as you adjust the color or use the eyedropper. Cancel restores the original palette. Drag to choose a color or enter a hex code, choose Light or Dark and optionally add a name. Click **Add theme** to apply it. The pencil lets you edit an existing card without losing its intensity. Click × and confirm to delete it.
 - **Screen eyedropper (1.1.35+)**. In the manual editor, click the eyedropper beside the hex field, then click a visible pixel anywhere on screen. Press Esc to cancel. You can adjust the sampled color before saving. Windows briefly freezes the screen using an in-memory snapshot. macOS uses the system color sampler. No image is uploaded.
 - **[Design with AI](docs/theme-ai.png)** copies a prompt for the selected mode. Send it to an AI of your choice and paste its two-line reply into the left box. Review the name and color on the right before saving. **Copy new idea** changes the color family and scene. The add-on handles prompts and replies locally and requires no API key.
 - **System themes** restores the previous light, dark or automatic setting. Graphite blue and [dark custom themes](docs/theme-dark.png) temporarily switch Zotero to dark mode. Manually switching modes exits the plugin palette and keeps your new choice. Select Automatic in Zotero’s General settings to follow your operating system again.

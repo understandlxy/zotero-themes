@@ -135,6 +135,16 @@
   #zt-custom #zt-new { display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 3px; border: 1px dashed color-mix(in srgb, currentColor 42%, transparent); }
   #zt-new::before { content: "+"; font-size: 25px; line-height: 1; color: var(--accent-blue); }
+  #zt-draft { position: relative; box-sizing: border-box; height: calc(var(--preview-h) + 30px);
+    min-width: 0; overflow: hidden; border-radius: 6px; border: 1px solid var(--draft-accent);
+    box-shadow: 0 0 0 1px var(--draft-accent); }
+  #zt-draft svg { display: block; width: 100%; height: var(--preview-h); }
+  #zt-draft .zt-live { position: absolute; top: 5px; inset-inline-end: 5px; font-size: 11px;
+    line-height: 17px; border-radius: 9px; padding: 0 7px; background: var(--draft-accent);
+    color: var(--draft-bg); font-weight: 600; }
+  #zt-custom-grid:has(#zt-draft:not([hidden])) .zt-pick[aria-pressed="true"] {
+    border-color: var(--zt-border); box-shadow: none; background-color: transparent; }
+  #zt-custom-grid:has(#zt-draft:not([hidden])) .zt-pick[aria-pressed="true"]::after { display: none; }
   #zt-custom .zt-item { position: relative; }
   #zt-custom .zt-pick { width: 100%; height: 100%; padding: 0; display: block; overflow: hidden; }
   #zt-custom .zt-pick[aria-pressed="true"] { border-color: var(--accent-blue);
@@ -382,6 +392,35 @@
         </html:div>
         <html:div class="zt-grid" id="zt-custom-grid">
           <html:button type="button" id="zt-new" data-l10n-id="zt-custom-new"/>
+          <html:div id="zt-draft" hidden="hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" preserveAspectRatio="none" aria-hidden="true">
+              <rect width="180" height="72" fill="var(--draft-rail)"/>
+              <rect width="180" height="15" fill="var(--draft-bar)"/>
+              <rect x="47" y="15" width="89" height="57" fill="var(--draft-bg)"/>
+              <path d="M46.5 15V72M136.5 15V72" stroke="var(--draft-line)"/>
+              <g fill="var(--draft-focus)">
+                <rect x="4" y="23" width="38" height="18" rx="4"/>
+                <rect x="52" y="23" width="79" height="18" rx="4"/>
+              </g>
+              <g fill="var(--draft-accent)">
+                <circle cx="8" cy="7.5" r="2"/><circle cx="15" cy="7.5" r="2" opacity=".66"/><circle cx="22" cy="7.5" r="2" opacity=".4"/>
+                <path d="M8 28h4l2 2h5v7H8zM60 27h5l3 3v8h-8z"/>
+                <path d="M8 49h4l2 2h5v7H8z" opacity=".66"/>
+                <rect x="23" y="30" width="15" height="4" rx="2"/>
+                <rect x="52" y="23" width="3" height="18" rx="1.5"/>
+                <rect x="73" y="30" width="46" height="4" rx="2"/>
+                <rect x="145" y="29" width="26" height="4.5" rx="2.25" opacity=".88"/>
+              </g>
+              <g fill="var(--draft-sub)" opacity=".55">
+                <rect x="23" y="51" width="11" height="4" rx="2"/>
+                <path d="M60 48h5l3 3v8h-8z"/>
+                <rect x="73" y="51" width="35" height="4" rx="2"/>
+                <rect x="145" y="41" width="19" height="3.5" rx="1.75"/>
+              </g>
+            </svg>
+            <html:span class="zt-live" data-l10n-id="zt-custom-preview"/>
+            <html:span class="zt-title"/>
+          </html:div>
         </html:div>
         <html:div id="zt-editor" hidden="hidden">
           <html:div class="zt-picker" id="zt-picker">

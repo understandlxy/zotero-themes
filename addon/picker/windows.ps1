@@ -1,5 +1,5 @@
-# Take one in-memory snapshot so the lens never samples itself. The only
-# output is an RGB value or "cancel". The image is never written to disk.
+# Keep the snapshot in memory. Return the selected RGB in the low 24 bits
+# of the Windows exit status so console output cannot corrupt the result.
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
@@ -20,7 +20,7 @@ $form.Bounds = $bounds
 $form.ShowInTaskbar = $false
 $form.TopMost = $true
 $form.KeyPreview = $true
-$form.Tag = 'cancel'
+$form.Tag = 0
 $canvas = [Windows.Forms.PictureBox]::new()
 $canvas.Dock = 'Fill'
 $canvas.Image = $image
@@ -77,7 +77,7 @@ $canvas.add_MouseMove({ param($sender,$e) Update-Lens $e.Location })
 $canvas.add_MouseClick({
     param($sender,$e)
     if ($e.Button -eq 'Left' -and $canvas.ClientRectangle.Contains($e.Location)) {
-        $form.Tag = Get-HexColor $e.Location
+        $form.Tag = 0x5A000000 -bor ($image.GetPixel($e.X, $e.Y).ToArgb() -band 0xFFFFFF)
     }
     $form.Close()
 })
@@ -94,7 +94,7 @@ try {
     $timeout.Start()
     [Windows.Forms.Cursor]::Hide()
     [void]$form.ShowDialog()
-    [Console]::WriteLine($form.Tag)
+    $result = $form.Tag
 } finally {
     [Windows.Forms.Cursor]::Show()
     $timeout.Dispose()
@@ -103,3 +103,4 @@ try {
     $outline.Dispose()
     $image.Dispose()
 }
+exit $result

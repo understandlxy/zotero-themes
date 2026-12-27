@@ -56,6 +56,7 @@ zt-dark-summary = Zotero dark
 zt-mode-custom =
     .label = Custom themes
 zt-custom-new = New theme
+zt-custom-preview = Preview
 zt-custom-name = Theme name (optional)
 zt-custom-hex = Hex color
 zt-eyedropper =
